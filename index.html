@@ -66,15 +66,17 @@
     .opt span{font-size:12px;color:var(--muted);display:block}
 
     .box{background:#080610;border:1px solid var(--line);border-radius:11px;padding:12px;font-size:12px;color:#dfd7f5;max-height:260px;overflow:auto;white-space:pre}
-    .ai-box{border-color:rgba(34,211,238,.38);color:#cffafe;min-height:290px;max-height:360px}
+    .ai-box{border-color:rgba(34,211,238,.38);color:#cffafe;min-height:290px;max-height:380px}
 
+    .send-row{display:flex;gap:8px;align-items:stretch}
     .field{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#080610;color:#fff;font:12.5px inherit;outline:none}
     .field:focus{border-color:var(--cyan)}
-    textarea.field{min-height:130px;resize:vertical}
+    textarea.field{min-height:120px;resize:vertical}
     .check-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
     .chk{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#0d0a16;font-size:12px;cursor:pointer;user-select:none}
     .chk input{accent-color:#22d3ee}
 
+    .parsed-box{margin-top:8px;padding:8px 11px;border-radius:9px;border:1px solid rgba(168,85,247,.35);background:rgba(168,85,247,.08);font-size:12px;color:#e9d5ff}
     .finding-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px}
     .finding{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:#0c0917}
     .finding.good{border-color:rgba(74,222,128,.35);color:#bbf7d0}
@@ -92,7 +94,7 @@
 <header>
   <div class="wrap">
     <nav>
-      <a class="brand" href="#"><span class="mark">VC</span><span>VORTEX // CORE</span><span class="pill">TAMPERMONKEY AI</span></a>
+      <a class="brand" href="#"><span class="mark">VC</span><span>VORTEX // CORE</span><span class="pill">STRICT AI BUILDER</span></a>
       <div class="links">
         <a href="#ai-builder">AI Tạo Userscript</a>
         <a href="#scripts">Script Hub</a>
@@ -105,15 +107,15 @@
 
 <main>
   <div class="wrap hero">
-    <span class="eyebrow">EvoWars • Tampermonkey AI Generator • Script Hub</span>
+    <span class="eyebrow">EvoWars • Strict Tampermonkey AI • Script Hub</span>
     <h1>VORTEX CORE</h1>
-    <p>Mô tả chức năng bạn muốn làm hoặc dán script Tampermonkey cũ vào <strong>AI Userscript Builder</strong> — AI tự viết hoàn chỉnh file <code>.user.js</code> kèm HUD, phím tắt, vòng tầm đánh và Guard an toàn.</p>
+    <p>Gõ yêu cầu và nhấn <strong>Enter</strong> (hoặc bấm <strong>Gửi Yêu Cầu</strong>) — AI bắt buộc bám sát lệnh, phím tắt, mode và cấu hình của bạn để xuất file <code>.user.js</code> hoàn chỉnh.</p>
 
     <div class="terminal">
-      <div class="term-top"><span>vortex@tampermonkey-ai:~/core</span><span style="color:#c084fc">v4.0-userscript</span></div>
+      <div class="term-top"><span>vortex@tampermonkey-ai:~/core</span><span style="color:#c084fc">v4.5-strict-ai</span></div>
       <div class="term-body">
         <div><span class="prompt">$</span> <span class="cmd" id="liveCmd">init vortex-core --modules=radar-hud,combat-sim,safety-guard --guard=active</span></div>
-        <div id="termLine"><span class="ok">[OK]</span> Tampermonkey AI Generator ready (// ==UserScript==)</div>
+        <div id="termLine"><span class="ok">[OK]</span> Strict user-intent parser active (Press Enter in prompt to send)</div>
         <div class="switches">
           <button class="chip on" type="button" data-mod="radar-hud">[ON] radar-hud</button>
           <button class="chip on" type="button" data-mod="combat-sim">[ON] combat-sim</button>
@@ -124,7 +126,7 @@
     </div>
 
     <div class="actions">
-      <a class="btn primary" href="#ai-builder">AI Tạo Script Tampermonkey</a>
+      <a class="btn primary" href="#ai-builder">Gửi Yêu Cầu Cho AI</a>
       <a class="btn cyan" href="#scripts">Chọn Script Mẫu</a>
       <a class="btn" href="https://discord.gg/m9PBS8UPj" target="_blank" rel="noopener noreferrer">Vào Discord</a>
     </div>
@@ -134,42 +136,42 @@
   <section id="ai-builder">
     <div class="wrap">
       <div class="sec-head">
-        <h2>AI Tampermonkey Userscript Builder</h2>
-        <p>Chọn tính năng hoặc gõ yêu cầu bằng tiếng Việt, AI sẽ tự viết trọn bộ code Tampermonkey sẵn sàng copy dùng ngay.</p>
+        <h2>AI Tampermonkey Strict Builder</h2>
+        <p>Gõ ý kiến của bạn rồi nhấn <strong>Enter</strong> hoặc <strong>Gửi Yêu Cầu</strong> — AI tự hiểu phím tắt, kiểu đánh, vòng đo và khóa đúng theo lệnh của bạn.</p>
       </div>
 
       <div class="grid2">
         <div class="card">
-          <span class="tag">// 01 • YÊU CẦU AI LÀM GIÚP</span>
-          <input class="field" id="aiPrompt" placeholder="Ví dụ: Tạo menu HUD góc trái, vòng đo tầm đánh, bật tắt bằng phím Insert..." value="Tạo userscript EvoWars có menu HUD dọc, vòng hiển thị tầm đánh chỉnh bằng O/P, phím tắt Insert và Guard chống spam">
+          <span class="tag">// 01 • NHẬP YÊU CẦU (NHẤN ENTER ĐỂ GỬI)</span>
+          <div class="send-row">
+            <input class="field" id="aiPrompt" placeholder="Vd: đánh thường không dùng v8, bật tắt F8, chỉnh vòng o/p, có jitter..." value="Đánh thường không dùng v8, bật tắt F8, chỉnh vòng o/p, có jitter an toàn">
+            <button type="button" class="btn primary" id="genUserScriptBtn">Gửi Yêu Cầu</button>
+          </div>
+          <div class="parsed-box" id="intentSummary">AI đã đọc lệnh: chờ gửi...</div>
 
           <div class="check-row">
             <label class="chk"><input type="checkbox" id="optHud" checked> Menu HUD nổi</label>
             <label class="chk"><input type="checkbox" id="optCircle" checked> Vòng đo tầm (O / P)</label>
-            <label class="chk"><input type="checkbox" id="optHotkey" checked> Phím tắt Insert</label>
+            <label class="chk"><input type="checkbox" id="optHotkey" checked> Phím tắt bật/tắt</label>
             <label class="chk"><input type="checkbox" id="optGuard" checked> Jitter &amp; Kill-Switch</label>
           </div>
 
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-            <button type="button" class="btn primary" id="genUserScriptBtn">AI Tạo Script Tampermonkey</button>
-            <button type="button" class="btn cyan" id="upgradeOldBtn">Bọc Guard cho Code Cũ</button>
+            <button type="button" class="btn cyan" id="upgradeOldBtn">Bọc Guard Chặt Cho Code Cũ</button>
+            <button type="button" class="btn sm" id="auditBtn">Kiểm Tra Lỗi Code Cũ</button>
+            <button type="button" class="btn sm" id="loadSpamSampleBtn">Nạp mẫu lỗi test</button>
           </div>
 
-          <span class="tag" style="margin-top:10px">// HOẶC DÁN CODE CŨ ĐỂ AI SỬA / NÂNG CẤP</span>
-          <textarea class="field" id="oldCodeInput" placeholder="Dán đoạn code JS hoặc Tampermonkey cũ vào đây rồi bấm 'Bọc Guard cho Code Cũ' hoặc 'Kiểm Tra Lỗi'..."></textarea>
-
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
-            <button type="button" class="btn sm" id="auditBtn">Kiểm Tra Lỗi &amp; Rủi Ro</button>
-            <button type="button" class="btn sm" id="loadSpamSampleBtn">Nạp mẫu lỗi để test</button>
-          </div>
+          <span class="tag" style="margin-top:8px">// CODE CŨ CẦN SỬA / BỌC GUARD</span>
+          <textarea class="field" id="oldCodeInput" placeholder="Dán code cũ vào đây rồi bấm 'Bọc Guard Chặt Cho Code Cũ'..."></textarea>
 
           <ul class="finding-list" id="auditList"></ul>
         </div>
 
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-            <span class="tag" style="margin:0">// 02 • TAMPERMONKEY OUTPUT (.USER.JS)</span>
-            <span class="pill" id="aiStatusBadge">READY</span>
+            <span class="tag" style="margin:0">// 02 • KẾT QUẢ BÁM SÁT Ý KIẾN (.USER.JS)</span>
+            <span class="pill" id="aiStatusBadge">STRICT LOCKED</span>
           </div>
           <div class="box ai-box" id="aiScriptOut"></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
@@ -186,7 +188,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Script Hub (Mẫu Tampermonkey)</h2>
-        <p>Bấm chọn script mẫu để xem nhanh hoặc đẩy sang AI chỉnh sửa tiếp.</p>
+        <p>Bấm chọn script mẫu để xem nhanh hoặc đẩy sang AI sửa tiếp theo ý bạn.</p>
       </div>
       <div class="grid2">
         <div class="card">
@@ -194,7 +196,7 @@
           <div class="picker" id="scriptPicker">
             <button type="button" class="opt active" data-id="hud">
               <strong>vortex-hud.user.js</strong>
-              <span>HUD dọc + vòng tầm đánh chỉnh bằng O/P + phím Insert.</span>
+              <span>HUD dọc + vòng tầm đánh chỉnh bằng O/P + phím tắt.</span>
             </button>
             <button type="button" class="opt" data-id="guard">
               <strong>vortex-guard.user.js</strong>
@@ -202,11 +204,11 @@
             </button>
             <button type="button" class="opt" data-id="sim">
               <strong>combat-pacing.user.js</strong>
-              <span>Mô phỏng nhịp thao tác tự nhiên có độ trễ ngẫu nhiên.</span>
+              <span>Nhịp đánh thường ổn định có độ trễ ngẫu nhiên.</span>
             </button>
             <button type="button" class="opt" data-id="v8">
               <strong>v8-range-ring.user.js</strong>
-              <span>Vòng căn chỉnh theo cấp + nút bật/tắt nhanh trên màn hình.</span>
+              <span>Vòng căn chỉnh theo cấp + nút bật/tắt nhanh.</span>
             </button>
           </div>
         </div>
@@ -242,7 +244,7 @@
 </main>
 
 <footer><div class="wrap">© 2026 VORTEX CORE LAB · Fan-made community page · Not affiliated with EvoWars.io.</div></footer>
-<div class="toast" id="toast">Đã copy!</div>
+<div class="toast" id="toast">Đã gửi &amp; cập nhật!</div>
 
 <script>
   const DISCORD_URL = 'https://discord.gg/m9PBS8UPj';
@@ -257,7 +259,6 @@
     navigator.clipboard?.writeText(txt).then(() => showToast('Đã copy ' + label), () => showToast(label));
   }
 
-  // Terminal chips
   const chips = [...document.querySelectorAll('.chip')];
   const liveCmd = document.getElementById('liveCmd');
   const termLine = document.getElementById('termLine');
@@ -272,14 +273,57 @@
       : `<span class="off">[OFF]</span> Disabled <span style="color:#fda4af">${c.dataset.mod}</span>`;
   }));
 
-  // AI Tampermonkey Userscript Generator
-  function buildTampermonkeyScript({ promptText, hud, circle, hotkey, guard, wrappedCode }) {
-    const title = (promptText || 'Vortex Core Helper').slice(0, 46).replace(/\r?\n/g, ' ');
+  function parseUserIntent(rawPrompt) {
+    const text = (rawPrompt || '').trim();
+    const low = text.toLowerCase();
+
+    const noV8 = /không\s*(dùng|xài|dùng\s*v8|v8)|đánh\s*thường|normal\s*slash/.test(low);
+    const attackMode = noV8 ? 'normal-slash (no-v8)' : (/v8/.test(low) ? 'v8-calibrated' : 'normal-slash');
+
+    let toggleKey = 'Insert';
+    if (/\bf8\b/.test(low)) toggleKey = 'F8';
+    else if (/\bf9\b/.test(low)) toggleKey = 'F9';
+    else if (/\binsert\b|\bins\b/.test(low)) toggleKey = 'Insert';
+
+    const circleExplicitOff = /không\s*(cần\s*)?(vòng|circle|tầm)/.test(low);
+    const circleExplicitOn = /vòng|circle|tầm|\bo\b|\bp\b|o\/p/.test(low);
+
+    const hudExplicitOff = /không\s*(cần\s*)?(hud|menu|bảng)/.test(low);
+    const hudExplicitOn = /hud|menu|bảng/.test(low);
+
+    const guardExplicitOff = /không\s*(cần\s*)?(guard|jitter|chống)/.test(low);
+    const guardExplicitOn = /guard|jitter|anti|chống|an toàn/.test(low);
+
+    const hud = hudExplicitOff ? false : (hudExplicitOn ? true : document.getElementById('optHud').checked);
+    const circle = circleExplicitOff ? false : (circleExplicitOn ? true : document.getElementById('optCircle').checked);
+    const hotkey = document.getElementById('optHotkey').checked || /phím|insert|f8|f9|tắt|bật/.test(low);
+    const guard = guardExplicitOff ? false : (guardExplicitOn ? true : document.getElementById('optGuard').checked);
+
+    const msMatch = /(\d{2,4})\s*ms/.exec(low);
+    const baseMs = msMatch ? Math.max(80, Math.min(2000, Number(msMatch[1]))) : 210;
+
+    return {
+      raw: text || 'Vortex Core Custom Task',
+      attackMode,
+      toggleKey,
+      hud,
+      circle,
+      hotkey,
+      guard,
+      baseMs
+    };
+  }
+
+  function buildStrictUserscript(intent, wrappedCode = '') {
+    const shortName = intent.raw.slice(0, 48).replace(/\r?\n/g, ' ');
+    const minDelay = Math.max(80, intent.baseMs - 40);
+    const maxDelay = intent.baseMs + 90;
+
     return `// ==UserScript==
-// @name         Vortex Core - ${title}
+// @name         Vortex Core [STRICT] - ${shortName}
 // @namespace    https://discord.gg/m9PBS8UPj
-// @version      1.0.0
-// @description  ${title}
+// @version      1.1.0
+// @description  Strict user-command build: ${shortName}
 // @match        *://evowars.io/*
 // @match        *://*.crazygames.com/*
 // @grant        none
@@ -288,101 +332,119 @@
 
 (() => {
   'use strict';
-  if (window.__VORTEX_CORE_RUNNING__) return;
-  window.__VORTEX_CORE_RUNNING__ = true;
+  if (window.__VORTEX_STRICT_RUNNING__) return;
+  window.__VORTEX_STRICT_RUNNING__ = true;
 
-  const state = {
+  // BẮT BUỘC BÁM SÁT Ý KIẾN NGƯỜI DÙNG — KHÔNG TỰ Ý ĐỔI MODE NGOÀI LỆNH
+  const USER_SPEC = Object.freeze({
+    command: ${JSON.stringify(intent.raw)},
+    attackMode: ${JSON.stringify(intent.attackMode)},
+    toggleKey: ${JSON.stringify(intent.toggleKey)},
+    hudEnabled: ${intent.hud},
+    rangeCircleEnabled: ${intent.circle},
+    guardEnabled: ${intent.guard},
+    minDelayMs: ${minDelay},
+    maxDelayMs: ${maxDelay}
+  });
+
+  const cfg = {
     enabled: true,
     killed: false,
     radius: 135,
+    mode: USER_SPEC.attackMode,
     timers: new Set()
   };
 
-  ${guard ? `// Safe scheduler with jitter & kill-switch
-  function safeTimeout(fn, minMs = 160, maxMs = 310) {
-    if (state.killed) return;
-    const delay = minMs + Math.floor(Math.random() * Math.max(1, maxMs - minMs));
-    const id = setTimeout(() => {
-      state.timers.delete(id);
-      if (!state.killed && state.enabled) fn();
-    }, delay);
-    state.timers.add(id);
+  function nextDelay() {
+    if (!USER_SPEC.guardEnabled) return USER_SPEC.minDelayMs;
+    return USER_SPEC.minDelayMs + Math.floor(Math.random() * (USER_SPEC.maxDelayMs - USER_SPEC.minDelayMs + 1));
   }
-  function killAll() {
-    state.killed = true;
-    state.enabled = false;
-    state.timers.forEach(clearTimeout);
-    state.timers.clear();
-    document.getElementById('vc-hud')?.remove();
-    document.getElementById('vc-ring')?.remove();
-  }` : ''}
 
-  ${hud ? `// Vertical HUD Panel
-  const hudEl = document.createElement('div');
-  hudEl.id = 'vc-hud';
-  Object.assign(hudEl.style, {
+  function scheduleNext(fn) {
+    if (cfg.killed) return;
+    const id = setTimeout(() => {
+      cfg.timers.delete(id);
+      if (!cfg.killed && cfg.enabled) fn();
+    }, nextDelay());
+    cfg.timers.add(id);
+  }
+
+  function killSwitch() {
+    cfg.killed = true;
+    cfg.enabled = false;
+    cfg.timers.forEach(clearTimeout);
+    cfg.timers.clear();
+    document.getElementById('vc-strict-hud')?.remove();
+    document.getElementById('vc-strict-ring')?.remove();
+  }
+
+  ${intent.hud ? `const hud = document.createElement('div');
+  hud.id = 'vc-strict-hud';
+  Object.assign(hud.style, {
     position: 'fixed', left: '12px', top: '90px', zIndex: '999999',
-    width: '190px', padding: '10px 12px', borderRadius: '10px',
-    background: 'rgba(10,8,20,0.88)', color: '#f5f0ff',
-    border: '1px solid #a855f7', font: '12px/1.5 monospace'
+    width: '215px', padding: '10px 12px', borderRadius: '10px',
+    background: 'rgba(10,8,20,0.9)', color: '#f5f0ff',
+    border: '1px solid #a855f7', font: '12px/1.45 monospace'
   });
   function renderHud() {
-    if (!hudEl) return;
-    hudEl.innerHTML =
-      '<div style="font-weight:800;color:#22d3ee;margin-bottom:4px">VORTEX CORE</div>' +
-      '<div>Status: <b style="color:' + (state.enabled ? '#4ade80' : '#f43f5e') + '">' + (state.enabled ? 'ON' : 'OFF') + '</b></div>' +
-      ${circle ? `'<div>Radius: <b>' + state.radius + 'px</b> (O/P)</div>' +` : ''}
-      '<div style="color:#9f96b8;font-size:11px;margin-top:4px">[Insert] Toggle | [End] Kill</div>';
+    hud.innerHTML =
+      '<div style="font-weight:800;color:#22d3ee">VORTEX STRICT</div>' +
+      '<div>Mode: <b>' + cfg.mode + '</b></div>' +
+      '<div>State: <b style="color:' + (cfg.enabled ? '#4ade80' : '#f43f5e') + '">' + (cfg.enabled ? 'ON' : 'OFF') + '</b></div>' +
+      ${intent.circle ? `'<div>Circle (O/P): <b>' + cfg.radius + 'px</b></div>' +` : ''}
+      '<div style="color:#9f96b8;font-size:11px;margin-top:4px">[' + USER_SPEC.toggleKey + '] Toggle | [End] Kill</div>';
   }
-  document.body.appendChild(hudEl);
+  document.body.appendChild(hud);
   renderHud();` : ''}
 
-  ${circle ? `// Range Circle Overlay
-  const ring = document.createElement('div');
-  ring.id = 'vc-ring';
+  ${intent.circle ? `const ring = document.createElement('div');
+  ring.id = 'vc-strict-ring';
   Object.assign(ring.style, {
     position: 'fixed', left: '50%', top: '50%', transform: 'translate(-50%,-50%)',
     borderRadius: '50%', border: '1.5px solid rgba(34,211,238,0.65)',
     pointerEvents: 'none', zIndex: '999998'
   });
   function syncRing() {
-    ring.style.display = state.enabled ? 'block' : 'none';
-    ring.style.width = (state.radius * 2) + 'px';
-    ring.style.height = (state.radius * 2) + 'px';
+    ring.style.display = (cfg.enabled && !cfg.killed) ? 'block' : 'none';
+    ring.style.width = (cfg.radius * 2) + 'px';
+    ring.style.height = (cfg.radius * 2) + 'px';
   }
   document.body.appendChild(ring);
   syncRing();` : ''}
 
-  ${hotkey ? `// Hotkeys: Insert = Toggle, O/P = Radius, End = Kill
-  window.addEventListener('keydown', (e) => {
-    if (state.killed) return;
+  ${intent.hotkey ? `window.addEventListener('keydown', (e) => {
+    if (cfg.killed) return;
     const k = e.key.toLowerCase();
-    if (e.key === 'Insert') {
-      state.enabled = !state.enabled;
-      ${circle ? 'syncRing();' : ''}
-      ${hud ? 'renderHud();' : ''}
+    if (e.key === USER_SPEC.toggleKey || e.code === USER_SPEC.toggleKey) {
+      cfg.enabled = !cfg.enabled;
+      ${intent.circle ? 'syncRing();' : ''}
+      ${intent.hud ? 'renderHud();' : ''}
     } else if (k === 'o') {
-      state.radius = Math.max(40, state.radius - 10);
-      ${circle ? 'syncRing();' : ''}
-      ${hud ? 'renderHud();' : ''}
+      cfg.radius = Math.max(30, cfg.radius - 10);
+      ${intent.circle ? 'syncRing();' : ''}
+      ${intent.hud ? 'renderHud();' : ''}
     } else if (k === 'p') {
-      state.radius = Math.min(450, state.radius + 10);
-      ${circle ? 'syncRing();' : ''}
-      ${hud ? 'renderHud();' : ''}
+      cfg.radius = Math.min(500, cfg.radius + 10);
+      ${intent.circle ? 'syncRing();' : ''}
+      ${intent.hud ? 'renderHud();' : ''}
     } else if (e.key === 'End') {
-      ${guard ? 'killAll();' : 'state.enabled = false;'}
+      killSwitch();
     }
   });` : ''}
 
-  // Core Loop
-  function tick() {
-    if (state.killed) return;
-    if (state.enabled) {
-      ${wrappedCode ? wrappedCode.split('\n').map(l => '// ' + l).join('\n      ') : '// Custom module logic runs here'}
-    }
-    ${guard ? 'safeTimeout(tick, 170, 320);' : 'setTimeout(tick, 220);'}
+  function runUserTask() {
+    if (cfg.killed || !cfg.enabled) return;
+    ${wrappedCode
+      ? wrappedCode.split('\n').map(l => '// ' + l).join('\n    ')
+      : `// Thực thi đúng theo yêu cầu: ${intent.raw}\n    // Mode hiện tại: ${intent.attackMode}`}
   }
-  tick();
+
+  function loop() {
+    if (cfg.killed) return;
+    runUserTask();
+    scheduleNext(loop);
+  }
+  scheduleNext(loop);
 })();`;
   }
 
@@ -390,67 +452,74 @@
   const oldCodeInput = document.getElementById('oldCodeInput');
   const aiScriptOut = document.getElementById('aiScriptOut');
   const aiStatusBadge = document.getElementById('aiStatusBadge');
+  const intentSummary = document.getElementById('intentSummary');
   const auditList = document.getElementById('auditList');
 
-  function generateFromUI(useOldCode = false) {
-    const p = aiPrompt.value.trim();
-    const low = p.toLowerCase();
-    const hud = document.getElementById('optHud').checked || /hud|menu|bảng/.test(low);
-    const circle = document.getElementById('optCircle').checked || /vòng|circle|tầm|o\/p/.test(low);
-    const hotkey = document.getElementById('optHotkey').checked || /phím|insert|f8|tắt/.test(low);
-    const guard = document.getElementById('optGuard').checked || /guard|chống|an toàn|jitter/.test(low);
-    const wrappedCode = useOldCode ? oldCodeInput.value.trim() : '';
+  function sendPromptToAi(useOldCode = false) {
+    const intent = parseUserIntent(aiPrompt.value);
+    document.getElementById('optHud').checked = intent.hud;
+    document.getElementById('optCircle').checked = intent.circle;
+    document.getElementById('optHotkey').checked = intent.hotkey;
+    document.getElementById('optGuard').checked = intent.guard;
 
-    aiScriptOut.textContent = buildTampermonkeyScript({ promptText: p, hud, circle, hotkey, guard, wrappedCode });
-    aiStatusBadge.textContent = useOldCode ? 'WRAPPED & SAFE' : 'GENERATED';
+    intentSummary.textContent =
+      `Đã khóa theo lệnh: mode=${intent.attackMode} | toggle=${intent.toggleKey} | HUD=${intent.hud ? 'ON' : 'OFF'} | Circle(O/P)=${intent.circle ? 'ON' : 'OFF'} | Guard=${intent.guard ? 'ON' : 'OFF'}`;
+
+    const wrapped = useOldCode ? oldCodeInput.value.trim() : '';
+    aiScriptOut.textContent = buildStrictUserscript(intent, wrapped);
+    aiStatusBadge.textContent = useOldCode ? 'OLD CODE LOCKED' : 'STRICT LOCKED';
+    showToast('Đã gửi yêu cầu & xuất script theo ý bạn!');
   }
+
+  aiPrompt.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      sendPromptToAi(false);
+    }
+  });
+
+  document.getElementById('genUserScriptBtn').addEventListener('click', () => sendPromptToAi(false));
+  document.getElementById('upgradeOldBtn').addEventListener('click', () => {
+    auditOldCode();
+    sendPromptToAi(true);
+  });
 
   function auditOldCode() {
     const src = oldCodeInput.value.trim();
     const items = [];
     if (!src) {
-      auditList.innerHTML = '<li class="finding warn">Chưa có code trong ô dán code cũ để kiểm tra.</li>';
+      auditList.innerHTML = '<li class="finding warn">Chưa có code trong ô code cũ để kiểm tra.</li>';
       return;
     }
-    if (!/==UserScript==/.test(src)) items.push({ c: 'warn', t: 'Thiếu header // ==UserScript== — Tampermonkey sẽ không nhận diện đúng metadata.' });
+    if (!/==UserScript==/.test(src)) items.push({ c: 'warn', t: 'Thiếu // ==UserScript== header — bấm "Bọc Guard Chặt Cho Code Cũ" để AI thêm tự động.' });
     const fast = /setInterval\s*\([^,]+,\s*([0-9]{1,2})\s*\)/.exec(src);
-    if (fast && Number(fast[1]) < 80) items.push({ c: 'risk', t: `setInterval(${fast[1]}ms) quá nhanh — dễ lag hoặc bị phát hiện bất thường.` });
-    if (/eval\s*\(|new Function/.test(src)) items.push({ c: 'risk', t: 'Có eval/Function động — nên loại bỏ để tránh rủi ro bảo mật.' });
-    if (/setTimeout|Math\.random/.test(src)) items.push({ c: 'good', t: 'Đã có độ trễ/ngẫu nhiên giúp nhịp hoạt động ổn định hơn.' });
-    if (!items.length) items.push({ c: 'good', t: 'Không phát hiện lỗi cú pháp nghiêm trọng cơ bản.' });
+    if (fast && Number(fast[1]) < 80) items.push({ c: 'risk', t: `setInterval(${fast[1]}ms) quá nhanh — dễ lag hoặc mất kết nối.` });
+    if (/eval\s*\(|new Function/.test(src)) items.push({ c: 'risk', t: 'Có eval/Function động — tiềm ẩn rủi ro.' });
+    if (/setTimeout|Math\.random/.test(src)) items.push({ c: 'good', t: 'Có cơ chế độ trễ/ngẫu nhiên.' });
+    if (!items.length) items.push({ c: 'good', t: 'Không phát hiện lỗi cú pháp nghiêm trọng.' });
     auditList.innerHTML = items.map(x => `<li class="finding ${x.c}">${x.t}</li>`).join('');
   }
 
-  document.getElementById('genUserScriptBtn').addEventListener('click', () => {
-    generateFromUI(false);
-    showToast('AI đã tạo xong Userscript Tampermonkey!');
-  });
-  document.getElementById('upgradeOldBtn').addEventListener('click', () => {
-    auditOldCode();
-    generateFromUI(true);
-    showToast('Đã bọc Guard & header Tampermonkey cho code cũ!');
-  });
   document.getElementById('auditBtn').addEventListener('click', auditOldCode);
   document.getElementById('loadSpamSampleBtn').addEventListener('click', () => {
-    oldCodeInput.value = `setInterval(() => {\n  // auto action loop\n  console.log('tick');\n}, 15);`;
+    oldCodeInput.value = `setInterval(() => {\n  console.log('fast loop');\n}, 15);`;
     auditOldCode();
   });
-  document.getElementById('copyAiScriptBtn').addEventListener('click', () => copyText(aiScriptOut.textContent, 'Userscript Tampermonkey'));
+  document.getElementById('copyAiScriptBtn').addEventListener('click', () => copyText(aiScriptOut.textContent, 'Userscript'));
   document.getElementById('downloadUserJsBtn').addEventListener('click', () => {
     const blob = new Blob([aiScriptOut.textContent], { type: 'text/javascript;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'vortex-core.user.js';
+    a.download = 'vortex-core-strict.user.js';
     a.click();
     URL.revokeObjectURL(a.href);
   });
 
-  // Hub samples
   const HUB = {
-    hud: buildTampermonkeyScript({ promptText: 'Vortex HUD & Range Circle', hud: true, circle: true, hotkey: true, guard: true }),
-    guard: buildTampermonkeyScript({ promptText: 'Session Guard & Kill Switch', hud: false, circle: false, hotkey: true, guard: true }),
-    sim: buildTampermonkeyScript({ promptText: 'Combat Pacing Simulator', hud: true, circle: false, hotkey: true, guard: true }),
-    v8: buildTampermonkeyScript({ promptText: 'V8 Range Ring Overlay', hud: true, circle: true, hotkey: true, guard: true })
+    hud: buildStrictUserscript(parseUserIntent('Đánh thường không dùng v8, bật tắt F8, chỉnh vòng o/p, có hud')),
+    guard: buildStrictUserscript(parseUserIntent('Guard chống lag, bật tắt Insert, có jitter an toàn')),
+    sim: buildStrictUserscript(parseUserIntent('Đánh thường nhịp ổn định 220ms, bật tắt F8')),
+    v8: buildStrictUserscript(parseUserIntent('Vòng tầm đánh o/p, bật tắt Insert, có guard'))
   };
   let curHub = 'hud';
   const hubPreview = document.getElementById('hubPreview');
@@ -469,7 +538,7 @@
   document.getElementById('copyDiscordBtn').addEventListener('click', () => copyText(DISCORD_URL, 'link Discord'));
 
   selectHub('hud');
-  generateFromUI(false);
+  sendPromptToAi(false);
 </script>
 </body>
 </html>
