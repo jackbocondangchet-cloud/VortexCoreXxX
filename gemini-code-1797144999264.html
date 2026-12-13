@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07050e">
+  <title>VORTEX CORE // Script Hub, Discord & AI Testing Lab</title>
+  <style>
+    :root{
+      --bg:#07050e;
+      --panel:#0e0b18;
+      --panel2:#151024;
+      --purple:#a855f7;
+      --violet:#7e22ce;
+      --pink:#ec4899;
+      --cyan:#22d3ee;
+      --red:#f43f5e;
+      --green:#4ade80;
+      --amber:#fbbf24;
+      --text:#f5f0ff;
+      --muted:#9f96b8;
+      --line:#2b1f3f;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--text);
+      font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(168,85,247,.26), transparent 45%),
+        radial-gradient(circle at 85% 18%, rgba(244,63,94,.12), transparent 35%),
+        radial-gradient(circle at 15% 30%, rgba(34,211,238,.10), transparent 35%),
+        linear-gradient(180deg, #07050e 0%, #05040a 100%);
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background-image:
+        linear-gradient(rgba(168,85,247,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168,85,247,.045) 1px, transparent 1px);
+      background-size:32px 32px;
+      z-index:0;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1140px,92%);margin:auto;position:relative;z-index:1}
+
+    header{
+      position:sticky;top:0;z-index:20;
+      background:rgba(7,5,14,.84);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(168,85,247,.24);
+    }
+    nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:2px;font-size:14px}
+    .mark{
+      width:38px;height:38px;border-radius:10px;
+      border:1px solid rgba(168,85,247,.65);
+      background:linear-gradient(135deg, rgba(168,85,247,.22), rgba(244,63,94,.14));
+      display:grid;place-items:center;
+      color:#f3d9ff;font-weight:900;
+      box-shadow:0 0 20px rgba(168,85,247,.35), inset 0 0 12px rgba(34,211,238,.15);
+    }
+    .status-pill{
+      display:inline-flex;align-items:center;gap:7px;
+      padding:4px 10px;border-radius:999px;font-size:11px;
+      border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.08);color:#a5f3fc;
+    }
+    .dot{
+      width:7px;height:7px;border-radius:50%;background:#22d3ee;
+      box-shadow:0 0 10px #22d3ee;animation:pulse 1.8s infinite;
+    }
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+    .links{display:flex;gap:18px;color:var(--muted);font-size:13px;align-items:center}
+    .links a:hover{color:#fff;text-shadow:0 0 10px rgba(168,85,247,.7)}
+
+    .hero{text-align:center;padding:78px 0 54px}
+    .eyebrow{
+      display:inline-block;padding:6px 14px;border-radius:999px;
+      border:1px solid rgba(244,63,94,.38);background:rgba(244,63,94,.08);
+      color:#fda4af;letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:700;
+    }
+    h1{
+      font-family:Inter,Segoe UI,Arial,sans-serif;
+      font-size:clamp(42px,8vw,80px);line-height:1.02;margin:16px 0 14px;
+      font-weight:900;letter-spacing:3px;
+      background:linear-gradient(95deg, #ffffff 0%, #e9d5ff 38%, #c084fc 65%, #fb7185 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(0 0 24px rgba(168,85,247,.28));
+    }
+    .hero p{max-width:700px;margin:0 auto 24px;color:var(--muted);font-size:14.5px}
+
+    .terminal{
+      max-width:780px;margin:0 auto 24px;text-align:left;
+      background:rgba(10,8,18,.94);border:1px solid var(--line);border-radius:14px;
+      overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(168,85,247,.12);
+    }
+    .term-top{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:9px 14px;background:#141022;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);
+    }
+    .term-dots{display:flex;gap:6px}
+    .term-dots span{width:10px;height:10px;border-radius:50%}
+    .term-dots span:nth-child(1){background:#f43f5e}
+    .term-dots span:nth-child(2){background:#eab308}
+    .term-dots span:nth-child(3){background:#22c55e}
+    .term-body{padding:14px 16px;font-size:13px;color:#dfd7f5}
+    .prompt{color:#c084fc}.cmd{color:#67e8f9;word-break:break-word}.ok{color:var(--green)}.off{color:#fda4af}
+
+    .switches{
+      display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;
+      border-top:1px dashed rgba(168,85,247,.25);
+    }
+    .chip{
+      border:1px solid var(--line);background:#141022;color:var(--muted);
+      border-radius:8px;padding:6px 10px;font-size:12px;font-family:inherit;
+      cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s;
+    }
+    .chip.on{
+      border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.12);color:#cffafe;
+    }
+    .chip .state{font-size:10px;font-weight:800;letter-spacing:.6px}
+
+    .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .btn{
+      padding:11px 18px;border-radius:11px;border:1px solid var(--line);
+      background:rgba(21,16,36,.88);color:var(--text);font-weight:700;font-size:13px;
+      font-family:inherit;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:.2s;
+    }
+    .btn.sm{padding:8px 13px;font-size:12px;border-radius:9px}
+    .primary{
+      background:linear-gradient(115deg, #7e22ce, #c026d3 55%, #e11d48);
+      border:0;box-shadow:0 10px 30px rgba(192,38,211,.32);
+    }
+    .cyan-btn{
+      border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.12);color:#cffafe;
+    }
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+
+    section{padding:52px 0}
+    .section-head{text-align:center;margin-bottom:26px}
+    .section-head h2{
+      font-family:Inter,Segoe UI,Arial,sans-serif;
+      font-size:30px;margin:0 0 6px;letter-spacing:.5px;
+    }
+    .section-head p{margin:0;color:var(--muted);font-size:14px}
+
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{
+      position:relative;
+      background:linear-gradient(155deg, rgba(22,17,38,.93), rgba(11,9,18,.97));
+      border:1px solid var(--line);border-radius:16px;padding:22px;
+      transition:.22s;
+    }
+    .card:hover{border-color:rgba(192,132,252,.45)}
+    .code-tag{
+      font-size:11px;color:#c084fc;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;display:block;
+    }
+    .icon{
+      width:40px;height:40px;border-radius:11px;
+      background:rgba(168,85,247,.14);border:1px solid rgba(168,85,247,.42);
+      display:grid;place-items:center;font-size:18px;margin-bottom:12px;color:#e9d5ff;
+    }
+    .card h3{font-family:Inter,Segoe UI,Arial,sans-serif;margin:0 0 6px;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:13.5px}
+
+    .hub-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+    .script-picker{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .script-opt{
+      text-align:left;padding:15px;border-radius:14px;
+      background:rgba(14,11,24,.92);border:1px solid var(--line);
+      color:var(--text);font-family:inherit;cursor:pointer;transition:.18s;
+      display:flex;flex-direction:column;gap:8px;
+    }
+    .script-opt:hover{border-color:rgba(192,132,252,.65);transform:translateY(-2px)}
+    .script-opt.active{
+      border-color:var(--cyan);
+      background:linear-gradient(155deg, rgba(34,211,238,.12), rgba(168,85,247,.12));
+      box-shadow:0 0 24px rgba(34,211,238,.14);
+    }
+    .opt-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .opt-name{font-weight:800;font-size:13.5px;color:#fff}
+    .opt-desc{font-size:12px;color:var(--muted);line-height:1.45}
+    .opt-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#c084fc;margin-top:auto}
+
+    .badge{
+      padding:3px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.8px;
+      border:1px solid rgba(192,132,252,.45);color:#e9d5ff;background:rgba(168,85,247,.14);white-space:nowrap;
+    }
+    .badge.warn{border-color:rgba(244,63,94,.45);color:#fda4af;background:rgba(244,63,94,.12)}
+    .badge.live{border-color:rgba(34,211,238,.45);color:#a5f3fc;background:rgba(34,211,238,.12)}
+
+    .inspector-box{
+      background:rgba(9,7,16,.95);border:1px solid var(--line);border-radius:12px;
+      padding:12px 14px;margin-top:12px;font-size:12px;color:#dfd7f5;
+      max-height:220px;overflow:auto;white-space:pre;
+    }
+    .notice{
+      border-left:3px solid var(--purple);padding:12px 14px;
+      background:rgba(168,85,247,.08);border-radius:0 10px 10px 0;
+      color:#e9d5ff;font-size:12.5px;margin-top:12px;
+    }
+
+    .lab-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}
+    .preset-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+    textarea.code-input{
+      width:100%;min-height:220px;resize:vertical;
+      background:#080610;color:#e9d5ff;border:1px solid var(--line);border-radius:12px;
+      padding:13px 14px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+      outline:none;
+    }
+    textarea.code-input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(34,211,238,.14)}
+
+    .ai-report{display:flex;flex-direction:column;gap:12px}
+    .score-row{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:12px 14px;border-radius:12px;background:#0b0815;border:1px solid var(--line);
+    }
+    .score-val{font-size:22px;font-weight:900;color:var(--cyan)}
+    .finding-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:12.5px}
+    .finding{
+      padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#0c0917;
+      display:flex;gap:8px;align-items:flex-start;
+    }
+    .finding.good{border-color:rgba(74,222,128,.35);color:#bbf7d0}
+    .finding.warn{border-color:rgba(251,191,36,.35);color:#fde68a}
+    .finding.risk{border-color:rgba(244,63,94,.4);color:#fecdd3}
+
+    .discord-banner{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+      padding:24px;border-radius:16px;
+      background:linear-gradient(120deg, rgba(126,34,206,.24), rgba(21,16,36,.95) 55%, rgba(34,211,238,.12));
+      border:1px solid rgba(168,85,247,.45);
+    }
+
+    footer{
+      border-top:1px solid rgba(168,85,247,.16);padding:26px 0;
+      color:var(--muted);font-size:12.5px;text-align:center;
+    }
+
+    .toast{
+      position:fixed;right:18px;bottom:18px;z-index:50;
+      padding:10px 14px;border-radius:10px;font-size:12.5px;
+      background:#151024;border:1px solid rgba(34,211,238,.5);color:#cffafe;
+      box-shadow:0 10px 25px rgba(0,0,0,.5);opacity:0;transform:translateY(8px);
+      transition:.2s;pointer-events:none;
+    }
+    .toast.show{opacity:1;transform:translateY(0)}
+
+    @media(max-width:900px){
+      .grid3,.hub-grid,.lab-grid{grid-template-columns:1fr}
+      .script-picker{grid-template-columns:1fr}
+      .links{gap:12px;font-size:12px}
+      .status-pill{display:none}
+    }
+    @media(max-width:520px){
+      nav{height:auto;padding:12px 0;flex-direction:column;align-items:flex-start}
+      .links{flex-wrap:wrap}
+      .hero{padding:60px 0 44px}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#">
+        <span class="mark">VC</span>
+        <span>VORTEX // CORE</span>
+        <span class="status-pill"><span class="dot"></span>AI LAB READY</span>
+      </a>
+      <div class="links">
+        <a href="#features">Giới thiệu</a>
+        <a href="#scripts" id="navScriptHub">Script Hub</a>
+        <a href="#ai-lab">AI Testing Lab</a>
+        <a href="#updates">Cập nhật</a>
+        <a href="#discord-hub">Discord</a>
+        <a class="btn sm primary" href="https://discord.gg/m9PBS8UPj" target="_blank" rel="noopener noreferrer">Join Server</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="eyebrow">EvoWars • Script Hub • Discord • AI Analyzer</span>
+    <h1>VORTEX CORE</h1>
+    <p>Góc cộng đồng dành cho người yêu thích EvoWars: chọn script tại <strong>Script Hub</strong>, kiểm tra mã/logic bằng <strong>AI Testing Lab</strong> và vào thẳng <strong>Discord Vortex Core</strong> để nhận build mới.</p>
+
+    <div class="terminal">
+      <div class="term-top">
+        <div class="term-dots"><span></span><span></span><span></span></div>
+        <span>vortex@evowars-lab:~/core</span>
+        <span style="color:#c084fc">v3.0-ai</span>
+      </div>
+      <div class="term-body">
+        <div><span class="prompt">$</span> <span class="cmd" id="liveCmd">init vortex-core --modules=radar-hud,combat-sim,safety-guard --guard=active</span></div>
+        <div id="termLine1"><span class="ok">[OK]</span> Attached telemetry hook &amp; AI static guard</div>
+        <div id="termLine2"><span class="ok">[OK]</span> Active queue: <span style="color:#e9d5ff" id="activeList">radar-hud, combat-sim, safety-guard</span></div>
+
+        <div class="switches" aria-label="Bật tắt module nhanh">
+          <button class="chip on" type="button" data-mod="radar-hud"><span class="state">[ON]</span> radar-hud</button>
+          <button class="chip on" type="button" data-mod="combat-sim"><span class="state">[ON]</span> combat-sim</button>
+          <button class="chip on" type="button" data-mod="safety-guard"><span class="state">[ON]</span> safety-guard</button>
+          <button class="chip" type="button" data-mod="v8-hitbox"><span class="state">[OFF]</span> v8-hitbox</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn primary" href="https://discord.gg/m9PBS8UPj" target="_blank" rel="noopener noreferrer">Vào Discord Vortex Core</a>
+      <a class="btn cyan-btn" href="#scripts" id="heroScriptBtn">Mở Script Hub</a>
+      <a class="btn" href="#ai-lab">Kiểm tra AI Lab</a>
+      <button class="btn" type="button" id="copyCmdBtn">Copy Init Command</button>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Inside the Core</h2>
+        <p>Mọi thứ được sắp xếp gọn gàng trong một nơi để dễ test và trao đổi.</p>
+      </div>
+      <div class="grid3">
+        <article class="card">
+          <div class="icon">⌘</div>
+          <h3>Script Hub</h3>
+          <p>Chọn nhanh các bản script/module do cộng đồng phát triển, xem đoạn mẫu và đưa vào hàng đợi.</p>
+        </article>
+        <article class="card">
+          <div class="icon">⚙</div>
+          <h3>AI Testing Lab</h3>
+          <p>Quét nhanh rủi ro vòng lặp/timer, đánh giá độ ổn định và bọc guard an toàn trước khi thử nghiệm.</p>
+        </article>
+        <article class="card">
+          <div class="icon">✦</div>
+          <h3>Community</h3>
+          <p>Chia sẻ lỗi, ghi nhận hiệu năng, góp ý và kết nối trực tiếp với thành viên Vortex Core.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scripts">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Script Hub</h2>
+        <p>Bấm vào script bạn thích để chọn, xem thông tin, bật/tắt vào terminal hoặc gửi sang AI Testing Lab kiểm tra.</p>
+      </div>
+
+      <div class="hub-grid">
+        <div class="card">
+          <span class="code-tag">// 01 • CHỌN SCRIPT YÊU THÍCH</span>
+          <div class="script-picker" id="scriptPicker">
+            <button type="button" class="script-opt active" data-id="hud">
+              <div class="opt-top">
+                <span class="opt-name">vortex-hud.user.js</span>
+                <span class="badge live">POPULAR</span>
+              </div>
+              <div class="opt-desc">Hiển thị vòng đo tầm đánh, trạng thái module và phím tắt bật/tắt gọn nhẹ.</div>
+              <div class="opt-foot"><span>mod: radar-hud</span><span>v2.6</span></div>
+            </button>
+
+            <button type="button" class="script-opt" data-id="combat">
+              <div class="opt-top">
+                <span class="opt-name">combat-simulator.js</span>
+                <span class="badge">COMBAT</span>
+              </div>
+              <div class="opt-desc">Mô phỏng nhịp ra đòn, giữ khoảng cách và kiểm thử phản xạ trước khi vào trận.</div>
+              <div class="opt-foot"><span>mod: combat-sim</span><span>v2.4</span></div>
+            </button>
+
+            <button type="button" class="script-opt" data-id="guard">
+              <div class="opt-top">
+                <span class="opt-name">session-guard.js</span>
+                <span class="badge warn">GUARD</span>
+              </div>
+              <div class="opt-desc">Thêm jitter ngẫu nhiên, giới hạn nhịp thao tác và kill-switch dọn timer sạch sẽ.</div>
+              <div class="opt-foot"><span>mod: safety-guard</span><span>v3.0</span></div>
+            </button>
+
+            <button type="button" class="script-opt" data-id="v8">
+              <div class="opt-top">
+                <span class="opt-name">evowars-v8-helper.user.js</span>
+                <span class="badge live">CUSTOM</span>
+              </div>
+              <div class="opt-desc">Hỗ trợ vòng căn chỉnh, thông số theo cấp và chế độ đánh thường ổn định.</div>
+              <div class="opt-foot"><span>mod: v8-hitbox</span><span>v1.8</span></div>
+            </button>
+          </div>
+        </div>
+
+        <div class="card" id="scriptDetailCard">
+          <span class="code-tag">// SCRIPT INSPECTOR</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <h3 id="detailTitle" style="margin:0;font-size:19px">vortex-hud.user.js</h3>
+            <span class="badge live" id="detailBadge">POPULAR</span>
+          </div>
+          <p id="detailDesc" style="margin:8px 0 0;color:var(--muted);font-size:13px">
+            Hiển thị vòng đo tầm đánh, trạng thái module và phím tắt bật/tắt gọn nhẹ.
+          </p>
+
+          <div class="inspector-box" id="detailSnippet"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+            <button type="button" class="btn sm cyan-btn" id="toggleQueueBtn">Bật/Tắt vào Terminal</button>
+            <button type="button" class="btn sm" id="copySnippetBtn">Copy Snippet</button>
+            <a href="#ai-lab" class="btn sm primary" id="sendToAiBtn">Đưa qua AI Kiểm Tra</a>
+          </div>
+
+          <div class="notice">
+            Chỉ sử dụng mã bạn tin tưởng. Hãy đọc và hiểu mã trước khi chạy, không chia sẻ thông tin đăng nhập và tôn trọng luật chơi.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ai-lab">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>AI Testing Lab</h2>
+        <p>Dán đoạn script/code hoặc bấm mẫu test để AI phân tích độ an toàn, vòng lặp/timer, rủi ro xung đột và đề xuất bản tối ưu.</p>
+      </div>
+
+      <div class="lab-grid">
+        <div class="card">
+          <span class="code-tag">// 02 • CODE &amp; LOGIC INPUT</span>
+          <div class="preset-bar">
+            <button type="button" class="btn sm" data-preset="safe">Mẫu an toàn (Guard + HUD)</button>
+            <button type="button" class="btn sm" data-preset="spam">Mẫu dễ lỗi / spam loop</button>
+            <button type="button" class="btn sm" data-preset="risky">Mẫu nhiều cờ rủi ro</button>
+          </div>
+          <textarea class="code-input" id="codeInput" spellcheck="false"></textarea>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+            <button type="button" class="btn primary" id="runAiBtn">Chạy AI Kiểm Tra</button>
+            <button type="button" class="btn cyan-btn" id="autoFixBtn">Tạo bản tối ưu Guard</button>
+            <button type="button" class="btn" id="copyFixedBtn">Copy Bản Tối Ưu</button>
+          </div>
+        </div>
+
+        <div class="card ai-report">
+          <span class="code-tag">// AI AUDIT REPORT</span>
+          <div class="score-row">
+            <div>
+              <div style="font-size:11.5px;color:var(--muted)">ĐIỂM AN TOÀN &amp; ỔN ĐỊNH</div>
+              <div id="aiVerdict" style="font-size:13.5px;font-weight:700;color:#a5f3fc;margin-top:2px">Sẵn sàng quét</div>
+            </div>
+            <div class="score-val" id="aiScore">--/100</div>
+          </div>
+
+          <ul class="finding-list" id="aiFindings"></ul>
+
+          <div class="inspector-box" id="aiSuggestionBox" style="max-height:150px;margin-top:0">// Bấm "Chạy AI Kiểm Tra" hoặc "Tạo bản tối ưu Guard" để xem kết quả.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="updates">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Latest Updates</h2>
+        <p>Thông tin mới nhất từ Vortex Core.</p>
+      </div>
+      <div class="card">
+        <span class="badge live">MERGED HUB</span>
+        <h3 style="margin:10px 0 6px">Gộp đầy đủ Script Hub, AI Testing Lab &amp; Discord Vortex Core</h3>
+        <p style="color:var(--muted);font-size:13.5px">
+          Trang web đã hợp nhất bộ chọn script tương tác, trình quét kiểm tra logic/guard và liên kết Discord <code style="color:#67e8f9">https://discord.gg/m9PBS8UPj</code> trong một file <code style="color:#e9d5ff">index.html</code> duy nhất.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="discord-hub">
+    <div class="wrap">
+      <div class="discord-banner">
+        <div>
+          <span class="code-tag" style="color:#22d3ee;margin-bottom:6px">// VORTEX CORE DISCORD</span>
+          <h2 style="margin:0 0 6px;font-family:Inter,Segoe UI,Arial,sans-serif;font-size:26px">Tham gia máy chủ Discord Vortex Core</h2>
+          <p style="margin:0;color:#dfd7f5;font-size:13.5px">
+            Nhận bản cập nhật script, trao đổi cấu hình, báo lỗi và test cùng thành viên: <code style="color:#67e8f9">https://discord.gg/m9PBS8UPj</code>
+          </p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn primary" href="https://discord.gg/m9PBS8UPj" target="_blank" rel="noopener noreferrer">Join Discord Ngay</a>
+          <button class="btn cyan-btn" type="button" id="copyDiscordBtn">Copy Link Discord</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 VORTEX CORE LAB · Fan-made community website · Not affiliated with EvoWars.io.
+  </div>
+</footer>
+
+<div class="toast" id="toast">Đã copy vào clipboard!</div>
+
+<script>
+  const DISCORD_INVITE = 'https://discord.gg/m9PBS8UPj';
+
+  const SCRIPTS = {
+    hud: {
+      name: 'vortex-hud.user.js',
+      badge: 'POPULAR',
+      badgeClass: 'live',
+      mod: 'radar-hud',
+      desc: 'Hiển thị vòng đo tầm đánh, trạng thái module và phím tắt bật/tắt gọn nhẹ.',
+      code: `// ==UserScript==\n// @name         Vortex HUD Overlay\n// @match        *://*/*\n// ==/UserScript==\n(() => {\n  if (window.__vortexHud) return;\n  window.__vortexHud = { enabled: true, radius: 140 };\n  window.addEventListener('keydown', (e) => {\n    if (e.key === 'F8') window.__vortexHud.enabled = !window.__vortexHud.enabled;\n  });\n})();`
+    },
+    combat: {
+      name: 'combat-simulator.js',
+      badge: 'COMBAT',
+      badgeClass: '',
+      mod: 'combat-sim',
+      desc: 'Mô phỏng nhịp ra đòn, giữ khoảng cách và kiểm thử phản xạ trước khi vào trận.',
+      code: `// Combat pacing helper with safe interval & jitter\nconst CombatSim = {\n  active: false,\n  step(minMs = 180, maxMs = 340) {\n    if (!this.active) return;\n    const jitter = Math.floor(Math.random() * (maxMs - minMs)) + minMs;\n    setTimeout(() => this.step(minMs, maxMs), jitter);\n  }\n};`
+    },
+    guard: {
+      name: 'session-guard.js',
+      badge: 'GUARD',
+      badgeClass: 'warn',
+      mod: 'safety-guard',
+      desc: 'Thêm jitter ngẫu nhiên, giới hạn nhịp thao tác và kill-switch dọn timer sạch sẽ.',
+      code: `const SessionGuard = (() => {\n  let killed = false;\n  const timers = new Set();\n  return {\n    schedule(fn, ms) {\n      if (killed) return;\n      const id = setTimeout(() => { timers.delete(id); if (!killed) fn(); }, ms);\n      timers.add(id);\n    },\n    kill() {\n      killed = true;\n      timers.forEach(clearTimeout);\n      timers.clear();\n    }\n  };\n})();`
+    },
+    v8: {
+      name: 'evowars-v8-helper.user.js',
+      badge: 'CUSTOM',
+      badgeClass: 'live',
+      mod: 'v8-hitbox',
+      desc: 'Hỗ trợ vòng căn chỉnh, thông số theo cấp và chế độ đánh thường ổn định.',
+      code: `const V8Helper = {\n  mode: 'normal-slash',\n  rangeScale: 1.0,\n  adjustRange(delta) {\n    this.rangeScale = Math.max(0.5, Math.min(2.0, +(this.rangeScale + delta).toFixed(2)));\n    return this.rangeScale;\n  }\n};`
+    }
+  };
+
+  const PRESETS = {
+    safe: SCRIPTS.guard.code,
+    spam: `setInterval(() => {\n  document.querySelectorAll('button').forEach(b => b.click());\n}, 10);`,
+    risky: `eval("console.log('dynamic')");\nlocalStorage.setItem('session_token', 'demo');\nwhile(false) {}\nsetInterval(() => {}, 5);`
+  };
+
+  const chips = Array.from(document.querySelectorAll('.chip'));
+  const liveCmd = document.getElementById('liveCmd');
+  const activeList = document.getElementById('activeList');
+  const termLine1 = document.getElementById('termLine1');
+  const toast = document.getElementById('toast');
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(window.__t);
+    window.__t = setTimeout(() => toast.classList.remove('show'), 2300);
+  }
+
+  function copyText(text, label) {
+    navigator.clipboard?.writeText(text).then(
+      () => showToast(`Đã copy ${label}: ${text}`),
+      () => showToast(`${label}: ${text}`)
+    );
+  }
+
+  function getEnabledModules() {
+    return chips.filter(c => c.classList.contains('on')).map(c => c.dataset.mod);
+  }
+
+  function setModuleState(modName, forceState) {
+    const chip = chips.find(c => c.dataset.mod === modName);
+    if (!chip) return;
+    const nextOn = typeof forceState === 'boolean' ? forceState : !chip.classList.contains('on');
+    chip.classList.toggle('on', nextOn);
+    const st = chip.querySelector('.state');
+    if (st) st.textContent = nextOn ? '[ON]' : '[OFF]';
+    syncTerminal(modName, nextOn);
+  }
+
+  function syncTerminal(lastToggled, isOn) {
+    const enabled = getEnabledModules();
+    const guardFlag = enabled.includes('safety-guard') ? 'active' : 'off';
+    const modArg = enabled.length ? enabled.join(',') : 'none';
+    liveCmd.textContent = `init vortex-core --modules=${modArg} --guard=${guardFlag}`;
+    activeList.textContent = enabled.length ? enabled.join(', ') : '(none)';
+    if (lastToggled) {
+      termLine1.innerHTML = isOn
+        ? `<span class="ok">[OK]</span> Enabled module <span style="color:#67e8f9">${lastToggled}</span>`
+        : `<span class="off">[OFF]</span> Disabled module <span style="color:#fda4af">${lastToggled}</span>`;
+    }
+  }
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => setModuleState(chip.dataset.mod));
+  });
+
+  let selectedId = 'hud';
+  const optButtons = Array.from(document.querySelectorAll('.script-opt'));
+  const detailTitle = document.getElementById('detailTitle');
+  const detailBadge = document.getElementById('detailBadge');
+  const detailDesc = document.getElementById('detailDesc');
+  const detailSnippet = document.getElementById('detailSnippet');
+
+  function renderSelectedScript(id) {
+    selectedId = id;
+    const item = SCRIPTS[id] || SCRIPTS.hud;
+    optButtons.forEach(b => b.classList.toggle('active', b.dataset.id === id));
+    detailTitle.textContent = item.name;
+    detailBadge.textContent = item.badge;
+    detailBadge.className = `badge ${item.badgeClass || ''}`.trim();
+    detailDesc.textContent = item.desc;
+    detailSnippet.textContent = item.code;
+  }
+
+  optButtons.forEach(btn => {
+    btn.addEventListener('click', () => renderSelectedScript(btn.dataset.id));
+  });
+
+  document.getElementById('toggleQueueBtn').addEventListener('click', () => {
+    const item = SCRIPTS[selectedId];
+    setModuleState(item.mod);
+    showToast(`Đã cập nhật ${item.mod} trong terminal`);
+  });
+
+  document.getElementById('copySnippetBtn').addEventListener('click', () => {
+    copyText(SCRIPTS[selectedId].code, SCRIPTS[selectedId].name);
+  });
+
+  document.getElementById('sendToAiBtn').addEventListener('click', () => {
+    codeInput.value = SCRIPTS[selectedId].code;
+    runAiAudit();
+  });
+
+  const codeInput = document.getElementById('codeInput');
+  const aiScore = document.getElementById('aiScore');
+  const aiVerdict = document.getElementById('aiVerdict');
+  const aiFindings = document.getElementById('aiFindings');
+  const aiSuggestionBox = document.getElementById('aiSuggestionBox');
+  let latestFixedCode = '';
+
+  function buildOptimizedCode(raw) {
+    return `// Vortex AI Guard Wrapper\n(() => {\n  if (window.__vortexAiGuardActive) return;\n  window.__vortexAiGuardActive = true;\n  let aborted = false;\n  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));\n  window.stopVortexGuard = () => { aborted = true; };\n\n  async function runSafe() {\n    const jitter = 180 + Math.floor(Math.random() * 240);\n    await sleep(jitter);\n    if (aborted) return;\n${raw.split('\n').map(l => '    // ' + l).join('\n')}\n  }\n  runSafe().catch(() => {});\n})();`;
+  }
+
+  function runAiAudit() {
+    const src = codeInput.value.trim();
+    let score = 92;
+    const findings = [];
+
+    if (!src) {
+      aiScore.textContent = '0/100';
+      aiVerdict.textContent = 'Chưa có code để kiểm tra';
+      aiFindings.innerHTML = '<li class="finding warn">Hãy dán đoạn script hoặc chọn 1 mẫu phía trên rồi bấm kiểm tra.</li>';
+      return;
+    }
+
+    const fastInterval = /setInterval\s*\([^,]+,\s*([0-9]{1,2})\s*\)/.exec(src);
+    if (fastInterval && Number(fastInterval[1]) < 80) {
+      score -= 26;
+      findings.push({ cls: 'risk', txt: `Phát hiện setInterval chu kỳ quá nhanh (${fastInterval[1]}ms) — dễ gây lag hoặc bị phát hiện bất thường.` });
+    } else if (/setInterval/.test(src)) {
+      score -= 10;
+      findings.push({ cls: 'warn', txt: 'Dùng setInterval: nên cân nhắc setTimeout đệ quy kèm jitter ngẫu nhiên và hàm clearInterval khi dừng.' });
+    }
+
+    if (/eval\s*\(|new Function\s*\(/.test(src)) {
+      score -= 30;
+      findings.push({ cls: 'risk', txt: 'Có thực thi chuỗi động (eval/Function): tiềm ẩn rủi ro bảo mật và khó kiểm soát.' });
+    }
+
+    if (/password|token|cookie|auth|credential/i.test(src)) {
+      score -= 22;
+      findings.push({ cls: 'risk', txt: 'Có từ khóa liên quan tới token/xác thực/thông tin nhạy cảm — tránh lưu hoặc gửi ra ngoài.' });
+    }
+
+    if (/setTimeout|jitter|Math\.random/i.test(src)) {
+      score += 4;
+      findings.push({ cls: 'good', txt: 'Có cơ chế độ trễ/ngẫu nhiên giúp nhịp thao tác tự nhiên hơn.' });
+    }
+
+    if (/kill|abort|clearTimeout|clearInterval|cleanup/i.test(src)) {
+      score += 4;
+      findings.push({ cls: 'good', txt: 'Có dấu hiệu quản lý/dọn dẹp vòng đời hoặc ngắt khẩn cấp.' });
+    }
+
+    if (findings.length === 0) {
+      findings.push({ cls: 'good', txt: 'Không phát hiện mẫu gây nghẽn rõ ràng trong bản quét tĩnh cơ bản.' });
+    }
+
+    score = Math.max(15, Math.min(100, score));
+    latestFixedCode = buildOptimizedCode(src);
+
+    aiScore.textContent = `${score}/100`;
+    if (score >= 80) {
+      aiVerdict.textContent = 'Ổn định — Có thể test cẩn thận';
+      aiVerdict.style.color = '#4ade80';
+    } else if (score >= 55) {
+      aiVerdict.textContent = 'Cần tinh chỉnh nhịp & guard';
+      aiVerdict.style.color = '#fbbf24';
+    } else {
+      aiVerdict.textContent = 'Rủi ro cao — Nên áp dụng bản tối ưu';
+      aiVerdict.style.color = '#fb7185';
+    }
+
+    aiFindings.innerHTML = findings.map(f => `<li class="finding ${f.cls}">${f.txt}</li>`).join('');
+    aiSuggestionBox.textContent = latestFixedCode;
+  }
+
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      codeInput.value = PRESETS[btn.dataset.preset] || PRESETS.safe;
+      runAiAudit();
+    });
+  });
+
+  document.getElementById('runAiBtn').addEventListener('click', runAiAudit);
+  document.getElementById('autoFixBtn').addEventListener('click', () => {
+    runAiAudit();
+    aiSuggestionBox.textContent = latestFixedCode;
+    showToast('Đã tạo bản mẫu bọc Guard an toàn');
+  });
+  document.getElementById('copyFixedBtn').addEventListener('click', () => {
+    if (!latestFixedCode) runAiAudit();
+    copyText(latestFixedCode || aiSuggestionBox.textContent, 'bản tối ưu');
+  });
+
+  document.getElementById('copyCmdBtn').addEventListener('click', () => {
+    copyText(liveCmd.textContent.trim(), 'init command');
+  });
+
+  document.getElementById('copyDiscordBtn').addEventListener('click', () => {
+    copyText(DISCORD_INVITE, 'link Discord');
+  });
+
+  renderSelectedScript('hud');
+  codeInput.value = PRESETS.safe;
+  syncTerminal();
+  runAiAudit();
+</script>
+</body>
+</html>
