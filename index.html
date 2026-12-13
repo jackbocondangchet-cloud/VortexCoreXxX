@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07050e">
-  <title>VORTEX CORE // Thông Báo, Script Hub, Trao Đổi, Global Chat &amp; Trade</title>
+  <title>VORTEX CORE // Thông Báo, Script Hub, Test Script, Global Chat &amp; Trade</title>
   <style>
     :root{
       --bg:#07050e;--panel:#0e0b18;--panel2:#151024;--purple:#a855f7;--pink:#ec4899;
@@ -72,7 +72,7 @@
     .field{flex:1;min-width:170px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#080610;color:#fff;font:12.5px inherit;outline:none}
     .field:focus{border-color:var(--cyan)}
     select.field{flex:0 0 auto;min-width:155px;cursor:pointer}
-    textarea.field{min-height:135px;resize:vertical;width:100%}
+    textarea.field{min-height:145px;resize:vertical;width:100%}
 
     .box{background:#080610;border:1px solid var(--line);border-radius:11px;padding:12px;font-size:12px;color:#dfd7f5;max-height:280px;overflow:auto;white-space:pre}
     .picker{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -80,6 +80,19 @@
     .opt.active{border-color:var(--cyan);background:rgba(34,211,238,.09)}
     .opt strong{display:block;font-size:13px;color:#fff;margin-bottom:4px}
     .opt span{font-size:12px;color:var(--muted);display:block}
+
+    .arena{
+      position:relative;height:210px;border-radius:12px;border:1px solid var(--line);
+      background:#080610;overflow:hidden;cursor:crosshair;user-select:none;
+    }
+    .target-dot{
+      position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;
+      background:rgba(34,211,238,.25);border:2px solid var(--cyan);box-shadow:0 0 14px rgba(34,211,238,.5);
+      pointer-events:none;
+    }
+    .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+    .stat-box{padding:10px;border-radius:10px;background:#0b0816;border:1px solid var(--line);font-size:12px}
+    .stat-box b{display:block;font-size:15px;color:#22d3ee}
 
     .chat-log{
       height:320px;overflow:auto;padding:12px;border-radius:12px;
@@ -105,7 +118,6 @@
     .online-user:hover{border-color:rgba(34,211,238,.5)}
     .online-user.active{border-color:var(--cyan);background:rgba(34,211,238,.12)}
     .dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;margin-right:6px;box-shadow:0 0 8px var(--green)}
-    .dot.off{background:var(--muted);box-shadow:none}
 
     .secret-box{
       margin-top:10px;padding:12px;border-radius:12px;
@@ -132,14 +144,14 @@
     .toast{position:fixed;right:16px;bottom:16px;z-index:50;padding:9px 13px;border-radius:9px;font-size:12px;background:#151024;border:1px solid var(--cyan);color:#cffafe;opacity:0;transition:.2s;pointer-events:none}
     .toast.show{opacity:1}
 
-    @media(max-width:860px){.grid2,.picker,.online-layout{grid-template-columns:1fr}.pill{display:none}}
+    @media(max-width:860px){.grid2,.picker,.online-layout,.stat-grid{grid-template-columns:1fr}.pill{display:none}}
   </style>
 </head>
 <body>
 <header>
   <div class="wrap">
     <nav>
-      <a class="brand" href="#" data-open-zone="notices"><span class="mark">VC</span><span>VORTEX // CORE</span><span class="pill">ONLINE &amp; DM</span></a>
+      <a class="brand" href="#" data-open-zone="notices"><span class="mark">VC</span><span>VORTEX // CORE</span><span class="pill">TEST LAB</span></a>
       <a class="btn sm primary" href="https://discord.gg/m9PBS8UPj" target="_blank" rel="noopener noreferrer">Join Discord</a>
     </nav>
   </div>
@@ -147,18 +159,19 @@
 
 <main>
   <div class="wrap hero">
-    <span class="eyebrow">EvoWars • Notices • Power &amp; Accuracy Tests • Online DM • Trade</span>
+    <span class="eyebrow">EvoWars • Notices • Script Hub • Test Script • Online DM • Trade</span>
     <h1>VORTEX CORE</h1>
-    <p>Thông báo cập nhật, mẫu script test sức mạnh &amp; độ chính xác chém, trao đổi script, chat toàn khu vực + chọn người online mở chat riêng tư và trade script bí mật.</p>
+    <p>Thông báo cập nhật, kho mẫu script, khu test sức mạnh &amp; độ chính xác chém riêng, chat toàn khu vực + chat riêng tư và trade script bí mật.</p>
 
     <div class="zone-tabs" role="tablist">
       <button type="button" class="zone-btn active" data-zone="notices">1. Thông Báo</button>
       <button type="button" class="zone-btn" data-zone="script-hub">2. Script Hub</button>
-      <button type="button" class="zone-btn" data-zone="script-chat">3. Trao Đổi Script</button>
-      <button type="button" class="zone-btn" data-zone="global-chat">4. Chat Toàn Khu Vực</button>
-      <button type="button" class="zone-btn" data-zone="guide-faq">5. Hướng Dẫn &amp; Hỏi Đáp</button>
-      <button type="button" class="zone-btn" data-zone="discord-zone">6. Discord</button>
-      <button type="button" class="zone-btn" data-zone="trade-zone">7. Trade Script</button>
+      <button type="button" class="zone-btn" data-zone="test-zone">3. Test Script</button>
+      <button type="button" class="zone-btn" data-zone="script-chat">4. Trao Đổi Script</button>
+      <button type="button" class="zone-btn" data-zone="global-chat">5. Chat Toàn Khu Vực</button>
+      <button type="button" class="zone-btn" data-zone="guide-faq">6. Hướng Dẫn &amp; Hỏi Đáp</button>
+      <button type="button" class="zone-btn" data-zone="discord-zone">7. Discord</button>
+      <button type="button" class="zone-btn" data-zone="trade-zone">8. Trade Script</button>
     </div>
   </div>
 
@@ -170,18 +183,18 @@
         <div class="notice-list">
           <div class="notice-item">
             <div class="notice-head"><span class="badge pin">GHIM</span><span style="color:var(--muted)">13/12/2026</span></div>
-            <div class="notice-title">Thêm danh sách Online &amp; tách khung Chat Riêng Tư (DM) trong Khu 4</div>
-            <div class="notice-body">Bấm chọn bất kỳ người nào ở danh sách Online bên trái để tách ra cửa sổ chat riêng tư độc lập với chat chung.</div>
+            <div class="notice-title">Tách riêng Khu 3: Test Script (Sức Mạnh &amp; Độ Chính Xác Chém)</div>
+            <div class="notice-body">Giờ có tab <b>3. Test Script</b> riêng để chấm code + test click/chém vào bia (sức mạnh/nhịp &amp; độ chính xác tâm) và xuất/copy script test.</div>
           </div>
           <div class="notice-item">
-            <div class="notice-head"><span class="badge">SCRIPT</span><span style="color:var(--muted)">CLIENT BENCHMARK</span></div>
-            <div class="notice-title">Test Sức Mạnh &amp; Test Độ Chính Xác Chém trong Script Hub</div>
-            <div class="notice-body">Đã có <code>slash-power-test.user.js</code> và <code>slash-accuracy-test.user.js</code> trong Khu 2.</div>
+            <div class="notice-head"><span class="badge">CHAT</span><span style="color:var(--muted)">ONLINE DM</span></div>
+            <div class="notice-title">Danh sách Online &amp; tách khung Chat Riêng Tư ở Khu 5</div>
+            <div class="notice-body">Chọn bất kỳ người nào ở cột Đang Online để mở khung chat riêng tư độc lập.</div>
           </div>
           <div class="notice-item">
             <div class="notice-head"><span class="badge">COMMUNITY</span><span style="color:var(--muted)">DISCORD</span></div>
             <div class="notice-title">Tham gia Discord Vortex Core</div>
-            <div class="notice-body">Vào khu 6 (Discord) hoặc bấm Join Discord ở trên để lấy link mời nhanh.</div>
+            <div class="notice-body">Vào khu 7 (Discord) hoặc bấm Join Discord ở trên để lấy link mời nhanh.</div>
           </div>
         </div>
       </div>
@@ -197,11 +210,11 @@
           <div class="picker">
             <button type="button" class="opt active" data-id="power">
               <strong>slash-power-test.user.js</strong>
-              <span>Test sức mạnh: đo nhịp chém, độ trễ &amp; chỉ số nhịp/giây.</span>
+              <span>Test sức mạnh / nhịp chém &amp; độ trễ.</span>
             </button>
             <button type="button" class="opt" data-id="accuracy">
               <strong>slash-accuracy-test.user.js</strong>
-              <span>Test độ chính xác chém: đo % trúng tâm &amp; độ lệch góc.</span>
+              <span>Test độ chính xác chém: % trúng tâm &amp; độ lệch góc.</span>
             </button>
             <button type="button" class="opt" data-id="env">
               <strong>env-guard-check.user.js</strong>
@@ -219,14 +232,54 @@
           <div class="box" id="hubPreview"></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
             <button type="button" class="btn sm cyan" id="copyHubBtn">Copy Mẫu</button>
-            <button type="button" class="btn sm primary" id="moveToTradeBtn">Đưa Sang Trade Script</button>
+            <button type="button" class="btn sm primary" id="sendHubToTestBtn">Đưa Sang Khu Test Script</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- KHU 3: TRAO ĐỔI SCRIPT -->
+  <!-- KHU 3: TEST SCRIPT (RIÊNG BIỆT) -->
+  <section class="zone-panel" id="zone-test-zone">
+    <div class="wrap">
+      <div class="grid2">
+        <div class="card">
+          <span class="tag">// NẠP SCRIPT ĐỂ TEST SỨC MẠNH &amp; ĐỘ CHÍNH XÁC</span>
+          <div class="send-row" style="margin-bottom:10px">
+            <select class="field" id="testModeSelect">
+              <option value="power">Test Sức Mạnh / Nhịp Chém</option>
+              <option value="accuracy">Test Độ Chính Xác Chém</option>
+            </select>
+            <button type="button" class="btn sm cyan" id="loadPresetTestBtn">Nạp Mẫu Test</button>
+            <button type="button" class="btn primary" id="runCodeCheckBtn">Chấm &amp; Kiểm Tra Script</button>
+          </div>
+
+          <textarea class="field" id="testCodeInput" placeholder="Dán script cần test vào đây hoặc bấm Nạp Mẫu Test..."></textarea>
+          <div class="status-note" id="testCheckResult">Chưa chạy kiểm tra script. Dán script rồi bấm "Chấm &amp; Kiểm Tra Script".</div>
+        </div>
+
+        <div class="card">
+          <span class="tag">// BẢNG TEST TRỰC TIẾP (CLICK CHÉM VÀO VÒNG MỤC TIÊU)</span>
+          <div class="arena" id="testArena">
+            <div class="target-dot" id="targetDot" style="left:50%;top:50%"></div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-box"><span>Sức Mạnh / Nhịp</span><b id="statPower">0.0/s</b></div>
+            <div class="stat-box"><span>Độ Chính Xác</span><b id="statAcc">0.0%</b></div>
+            <div class="stat-box"><span>Lệch Tâm TB</span><b id="statOffset">0px</b></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+            <button type="button" class="btn sm cyan" id="resetTestStatsBtn">Reset Chỉ Số Test</button>
+            <button type="button" class="btn sm primary" id="copyTestCodeBtn">Copy Script Đang Nạp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KHU 4: TRAO ĐỔI SCRIPT -->
   <section class="zone-panel" id="zone-script-chat">
     <div class="wrap">
       <div class="card">
@@ -246,7 +299,7 @@
     </div>
   </section>
 
-  <!-- KHU 4: CHAT TOÀN KHU VỰC + DANH SÁCH ONLINE + TÁCH CHAT RIÊNG TƯ -->
+  <!-- KHU 5: CHAT TOÀN KHU VỰC + DANH SÁCH ONLINE + CHAT RIÊNG TƯ -->
   <section class="zone-panel" id="zone-global-chat">
     <div class="wrap">
       <div class="card">
@@ -271,7 +324,6 @@
         </div>
 
         <div class="online-layout">
-          <!-- Cột danh sách đang online -->
           <div class="card" style="padding:14px">
             <span class="tag">// ĐANG ONLINE (<span id="onlineCount">0</span>)</span>
             <div class="online-list" id="onlineUsersList"></div>
@@ -281,14 +333,12 @@
             </div>
           </div>
 
-          <!-- Cột bên phải: Chat chung hoặc Khung chat riêng tư đã tách -->
           <div>
             <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center">
               <button type="button" class="btn sm primary" id="tabRoomGlobal">Chat Chung</button>
               <button type="button" class="btn sm cyan" id="tabRoomDm">Chat Riêng Tư (<span id="dmPeerLabel">Chưa chọn</span>)</button>
             </div>
 
-            <!-- Khung Chat Chung -->
             <div id="roomGlobalBox">
               <div class="chat-log" id="globalChatLog"></div>
               <div class="send-row" style="margin-top:12px">
@@ -298,10 +348,9 @@
               </div>
             </div>
 
-            <!-- Khung Chat Riêng Tư (tách riêng khi chọn người online) -->
             <div id="roomDmBox" style="display:none">
               <div class="status-note" id="dmHeaderNote" style="margin-top:0;margin-bottom:10px">
-                Đang chat riêng tư với: <b>Chưa chọn</b>
+                Khung chat riêng tư với: <b>Chưa chọn</b>
               </div>
               <div class="chat-log" id="dmChatLog"></div>
               <div class="send-row" style="margin-top:12px">
@@ -316,32 +365,31 @@
     </div>
   </section>
 
-  <!-- KHU 5: HƯỚNG DẪN & HỎI ĐÁP -->
+  <!-- KHU 6: HƯỚNG DẪN & HỎI ĐÁP -->
   <section class="zone-panel" id="zone-guide-faq">
     <div class="wrap">
       <div class="grid2">
         <div class="card">
           <span class="tag">// HƯỚNG DẪN SỬ DỤNG NHANH</span>
           <ul class="guide-steps">
-            <li class="step-item"><b>1. Chat riêng tư từ danh sách Online:</b> Ở <i>4. Chat Toàn Khu Vực</i>, bấm vào 1 người ở danh sách Online bên trái để tách ra khung <b>Chat Riêng Tư</b> riêng.</li>
-            <li class="step-item"><b>2. Chọn bài test:</b> Ở <i>2. Script Hub</i>, chọn <code>slash-power-test.user.js</code> hoặc <code>slash-accuracy-test.user.js</code> rồi bấm <b>Copy Mẫu</b>.</li>
-            <li class="step-item"><b>3. Trade Script bí mật:</b> Ở <i>7. Trade Script</i>, chọn người nhận, dán script và bấm <b>Đánh Giá &amp; Gửi Bí Mật</b>.</li>
+            <li class="step-item"><b>1. Khu Test Script riêng:</b> Vào <i>3. Test Script</i>, nạp script, bấm <b>Chấm &amp; Kiểm Tra Script</b> và click vào bia bên phải để đo nhịp/sức mạnh và độ chính xác.</li>
+            <li class="step-item"><b>2. Chat riêng tư từ Online:</b> Ở <i>5. Chat Toàn Khu Vực</i>, bấm 1 người ở danh sách Online bên trái để tách khung <b>Chat Riêng Tư</b>.</li>
+            <li class="step-item"><b>3. Trade Script bí mật:</b> Ở <i>8. Trade Script</i>, chọn người nhận, dán script và bấm <b>Đánh Giá &amp; Gửi Bí Mật</b>.</li>
             <li class="step-item"><b>4. Cài Tampermonkey:</b> Tạo script mới → dán mã → nhấn <b>Ctrl + S</b>.</li>
           </ul>
         </div>
 
         <div class="card">
           <span class="tag">// HỎI ĐÁP THƯỜNG GẶP (FAQ)</span>
-          <input class="field" id="faqSearchInput" placeholder="Tìm câu hỏi (online, chat riêng, test, trade, github)...">
-
+          <input class="field" id="faqSearchInput" placeholder="Tìm câu hỏi (test script, online, trade, github)...">
           <div class="faq-list" id="faqList">
-            <div class="faq-item" data-q="danh sách online chat riêng tư tách khung">
-              <div class="faq-q">Q: Làm sao tách chat riêng tư khi chọn người đang online?</div>
-              <div class="faq-a">A: Vào <i>4. Chat Toàn Khu Vực</i>, bấm chọn người cần nhắn ở danh sách bên trái — hệ thống tự mở khung <b>Chat Riêng Tư</b> tách biệt với chat chung và lưu tin riêng từng người.</div>
+            <div class="faq-item" data-q="test script sức mạnh độ chính xác">
+              <div class="faq-q">Q: Khu Test Script nằm ở đâu?</div>
+              <div class="faq-a">A: Nằm ở tab <b>3. Test Script</b> ngay trên thanh điều hướng các khu.</div>
             </div>
-            <div class="faq-item" data-q="trade script chấm điểm bí mật ngon lỏm">
-              <div class="faq-q">Q: Khu Trade Script chấm điểm và gửi bí mật hoạt động thế nào?</div>
-              <div class="faq-a">A: Chấm điểm tự động trên trình duyệt và gửi báo cáo bí mật riêng vào hộp thư của bạn và người nhận (có nút mở/khóa xem từng bên).</div>
+            <div class="faq-item" data-q="trade script bí mật chấm điểm">
+              <div class="faq-q">Q: Trade Script chấm điểm và gửi bí mật hoạt động thế nào?</div>
+              <div class="faq-a">A: Chấm điểm tự động trên trình duyệt và gửi báo cáo bí mật riêng về 2 bên (có nút mở/khóa xem từng bên).</div>
             </div>
             <div class="faq-item" data-q="github pages index.html trắng tên file">
               <div class="faq-q">Q: Đưa lên GitHub Pages cần chú ý gì?</div>
@@ -353,7 +401,7 @@
     </div>
   </section>
 
-  <!-- KHU 6: DISCORD -->
+  <!-- KHU 7: DISCORD -->
   <section class="zone-panel" id="zone-discord-zone">
     <div class="wrap">
       <div class="discord-box">
@@ -370,7 +418,7 @@
     </div>
   </section>
 
-  <!-- KHU 7: TRADE SCRIPT -->
+  <!-- KHU 8: TRADE SCRIPT -->
   <section class="zone-panel" id="zone-trade-zone">
     <div class="wrap">
       <div class="grid2">
@@ -442,7 +490,7 @@
     el.addEventListener('click', (e) => { e.preventDefault(); openZone(el.dataset.openZone); });
   });
 
-  // Khu 2: Script Hub
+  // Mẫu script
   function makePowerTestSample() {
     return `// ==UserScript==
 // @name         Slash Power & Cadence Test
@@ -458,44 +506,17 @@
   'use strict';
   if (window.__VC_POWER_TEST__) return;
   window.__VC_POWER_TEST__ = true;
-
-  const st = { enabled: true, killed: false, expectedGapMs: 240, lastMarkAt: 0, expectedAt: 0, samples: 0, totalGapMs: 0, totalDriftMs: 0, timer: null };
-  function recordSlash() {
+  const st = { enabled: true, killed: false, hits: 0, lastAt: 0, totalGap: 0 };
+  window.addEventListener('pointerdown', () => {
     if (!st.enabled || st.killed) return;
     const now = performance.now();
-    if (st.lastMarkAt > 0) {
-      st.samples += 1;
-      st.totalGapMs += (now - st.lastMarkAt);
-      if (st.expectedAt > 0) st.totalDriftMs += Math.abs(now - st.expectedAt);
-    }
-    st.lastMarkAt = now;
-    st.expectedAt = now + st.expectedGapMs;
-    renderHud();
-  }
-  function resetStats() { st.lastMarkAt = 0; st.expectedAt = 0; st.samples = 0; st.totalGapMs = 0; st.totalDriftMs = 0; renderHud(); }
-  function kill() { st.killed = true; st.enabled = false; clearTimeout(st.timer); window.removeEventListener('pointerdown', recordSlash); document.getElementById('vc-power-hud')?.remove(); }
-
-  const hud = document.createElement('div');
-  hud.id = 'vc-power-hud';
-  Object.assign(hud.style, { position:'fixed', left:'12px', top:'90px', zIndex:'999999', width:'240px', padding:'10px 12px', borderRadius:'10px', background:'rgba(10,8,20,.92)', color:'#f5f0ff', border:'1px solid #22d3ee', font:'12px/1.45 monospace' });
-  function renderHud() {
-    if (st.killed) return;
-    const avgGap = st.samples ? (st.totalGapMs / st.samples).toFixed(1) : '0.0';
-    const avgDrift = st.samples ? (st.totalDriftMs / st.samples).toFixed(1) : '0.0';
-    const ratePerSec = st.samples && st.totalGapMs > 0 ? ((st.samples * 1000) / st.totalGapMs).toFixed(2) : '0.00';
-    hud.innerHTML = '<div style="font-weight:800;color:#22d3ee">POWER / CADENCE TEST</div><div>State (F8): <b>' + (st.enabled ? 'ON' : 'OFF') + '</b></div><div>Slashes: <b>' + st.samples + '</b> | Rate: <b>' + ratePerSec + '/s</b></div><div>Avg Gap: <b>' + avgGap + 'ms</b> | Drift: <b>' + avgDrift + 'ms</b></div><div style="color:#9f96b8;font-size:11px;margin-top:4px">[F8] Toggle | [R] Reset | [End] Kill</div>';
-  }
-  document.body.appendChild(hud);
-  renderHud();
-  window.addEventListener('pointerdown', recordSlash);
-  window.addEventListener('keydown', (e) => {
-    if (st.killed) return;
-    if (e.key === 'F8') { st.enabled = !st.enabled; renderHud(); }
-    else if (e.key.toLowerCase() === 'r') { resetStats(); }
-    else if (e.key === 'End') { kill(); }
+    if (st.lastAt > 0) { st.hits++; st.totalGap += (now - st.lastAt); }
+    st.lastAt = now;
   });
-  function pulse() { if (st.killed) return; renderHud(); st.timer = setTimeout(pulse, 300); }
-  pulse();
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'F8') st.enabled = !st.enabled;
+    else if (e.key === 'End') { st.killed = true; st.enabled = false; }
+  });
 })();`;
   }
 
@@ -514,46 +535,16 @@
   'use strict';
   if (window.__VC_ACC_TEST__) return;
   window.__VC_ACC_TEST__ = true;
-
-  const st = { enabled: true, killed: false, hitRadiusPx: 140, totalSwings: 0, inZoneHits: 0, totalErrorPx: 0, totalAngleDeg: 0 };
-  function getAnchor() {
-    const c = document.querySelector('canvas');
-    if (c) { const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
-    return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-  }
-  function recordSwing(e) {
+  const st = { enabled: true, killed: false, radiusPx: 140, swings: 0, inZone: 0 };
+  window.addEventListener('pointerdown', (e) => {
     if (!st.enabled || st.killed || !e.isTrusted) return;
-    const a = getAnchor();
-    const dx = e.clientX - a.x, dy = e.clientY - a.y;
-    const dist = Math.hypot(dx, dy);
-    const deg = Math.abs((Math.atan2(dy, dx) * 180) / Math.PI);
-    st.totalSwings += 1;
-    st.totalErrorPx += dist;
-    st.totalAngleDeg += deg;
-    if (dist <= st.hitRadiusPx) st.inZoneHits += 1;
-    renderHud();
-  }
-  function resetStats() { st.totalSwings = 0; st.inZoneHits = 0; st.totalErrorPx = 0; st.totalAngleDeg = 0; renderHud(); }
-  function kill() { st.killed = true; st.enabled = false; window.removeEventListener('pointerdown', recordSwing, true); document.getElementById('vc-acc-hud')?.remove(); }
-
-  const hud = document.createElement('div');
-  hud.id = 'vc-acc-hud';
-  Object.assign(hud.style, { position:'fixed', left:'12px', top:'90px', zIndex:'999999', width:'245px', padding:'10px 12px', borderRadius:'10px', background:'rgba(10,8,20,.92)', color:'#f5f0ff', border:'1px solid #ec4899', font:'12px/1.45 monospace' });
-  function renderHud() {
-    if (st.killed) return;
-    const accPct = st.totalSwings ? ((st.inZoneHits / st.totalSwings) * 100).toFixed(1) : '0.0';
-    const avgDist = st.totalSwings ? (st.totalErrorPx / st.totalSwings).toFixed(0) : '0';
-    const avgAngle = st.totalSwings ? (st.totalAngleDeg / st.totalSwings).toFixed(1) : '0.0';
-    hud.innerHTML = '<div style="font-weight:800;color:#f472b6">SLASH ACCURACY TEST</div><div>State (F8): <b>' + (st.enabled ? 'ON' : 'OFF') + '</b></div><div>Accuracy (' + st.hitRadiusPx + 'px): <b>' + accPct + '%</b> (' + st.inZoneHits + '/' + st.totalSwings + ')</div><div>Avg Offset: <b>' + avgDist + 'px</b> | Angle: <b>' + avgAngle + '°</b></div><div style="color:#9f96b8;font-size:11px;margin-top:4px">[F8] Toggle | [R] Reset | [End] Kill</div>';
-  }
-  document.body.appendChild(hud);
-  renderHud();
-  window.addEventListener('pointerdown', recordSwing, true);
+    const d = Math.hypot(e.clientX - innerWidth / 2, e.clientY - innerHeight / 2);
+    st.swings++;
+    if (d <= st.radiusPx) st.inZone++;
+  }, true);
   window.addEventListener('keydown', (e) => {
-    if (st.killed) return;
-    if (e.key === 'F8') { st.enabled = !st.enabled; renderHud(); }
-    else if (e.key.toLowerCase() === 'r') { resetStats(); }
-    else if (e.key === 'End') { kill(); }
+    if (e.key === 'F8') st.enabled = !st.enabled;
+    else if (e.key === 'End') { st.killed = true; st.enabled = false; }
   });
 })();`;
   }
@@ -573,22 +564,11 @@
   'use strict';
   if (window.__VC_ENV_GUARD__) return;
   window.__VC_ENV_GUARD__ = true;
-  const st = { enabled: true, killed: false, pauseOnBlur: true, minGapMs: 220, jitterMs: 110, timers: new Set() };
-  function envOk() { return !st.killed && st.enabled && !(st.pauseOnBlur && (document.hidden || !document.hasFocus())); }
-  function kill() { st.killed = true; st.enabled = false; st.timers.forEach(clearTimeout); st.timers.clear(); document.getElementById('vc-env-hud')?.remove(); }
-  const hud = document.createElement('div');
-  hud.id = 'vc-env-hud';
-  Object.assign(hud.style, { position:'fixed', left:'12px', top:'90px', zIndex:'999999', padding:'10px 12px', borderRadius:'10px', background:'rgba(10,8,20,.92)', color:'#f5f0ff', border:'1px solid #22d3ee', font:'12px/1.45 monospace' });
-  function drawHud() {
-    if (st.killed) return;
-    hud.innerHTML = '<div style="font-weight:800;color:#22d3ee">ENV GUARD</div><div>Toggle (F8): <b>' + (st.enabled ? 'ON' : 'OFF') + '</b> | Env: <b>' + (envOk() ? 'READY' : 'PAUSED') + '</b></div><div style="color:#9f96b8;font-size:11px">[F8] Toggle | [End] Kill</div>';
-  }
-  document.body.appendChild(hud);
-  drawHud();
-  ['focus','blur','visibilitychange'].forEach(ev => { window.addEventListener(ev, drawHud); document.addEventListener(ev, drawHud); });
-  window.addEventListener('keydown', (e) => { if (st.killed) return; if (e.key === 'F8') { st.enabled = !st.enabled; drawHud(); } else if (e.key === 'End') kill(); });
-  function step() { if (st.killed) return; drawHud(); const id = setTimeout(() => { st.timers.delete(id); step(); }, st.minGapMs + Math.floor(Math.random() * st.jitterMs)); st.timers.add(id); }
-  step();
+  const st = { enabled: true, killed: false, timers: new Set() };
+  function kill() { st.killed = true; st.enabled = false; st.timers.forEach(clearTimeout); st.timers.clear(); }
+  window.addEventListener('keydown', (e) => { if (e.key === 'F8') st.enabled = !st.enabled; else if (e.key === 'End') kill(); });
+  function loop() { if (st.killed) return; const id = setTimeout(() => { st.timers.delete(id); loop(); }, 200 + Math.floor(Math.random() * 90)); st.timers.add(id); }
+  loop();
 })();`;
   }
 
@@ -605,13 +585,10 @@
 
 (() => {
   'use strict';
-  if (window.__VC_BASE_LOADED__) return;
-  window.__VC_BASE_LOADED__ = true;
-  const st = { enabled: true, stopped: false, timers: new Set() };
-  function kill() { st.stopped = true; st.enabled = false; st.timers.forEach(clearTimeout); st.timers.clear(); }
-  window.addEventListener('keydown', (e) => { if (st.stopped) return; if (e.key === 'F8') st.enabled = !st.enabled; else if (e.key === 'End') kill(); });
-  function loop() { if (st.stopped) return; const id = setTimeout(() => { st.timers.delete(id); loop(); }, 180 + Math.floor(Math.random() * 90)); st.timers.add(id); }
-  loop();
+  if (window.__VC_BASE__) return;
+  window.__VC_BASE__ = true;
+  let enabled = true;
+  window.addEventListener('keydown', (e) => { if (e.key === 'F8') enabled = !enabled; });
 })();`;
   }
 
@@ -622,8 +599,12 @@
     base: makeBaseSample()
   };
 
+  // Khu 2: Script Hub
   let curHub = 'power';
   const hubPreview = document.getElementById('hubPreview');
+  const testCodeInput = document.getElementById('testCodeInput');
+  const testModeSelect = document.getElementById('testModeSelect');
+
   function pickHub(id) {
     curHub = id;
     document.querySelectorAll('.opt').forEach(b => b.classList.toggle('active', b.dataset.id === id));
@@ -631,15 +612,102 @@
   }
   document.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => pickHub(b.dataset.id)));
   document.getElementById('copyHubBtn').addEventListener('click', () => copyText(HUB[curHub], 'mẫu script'));
-
-  const tradeScriptInput = document.getElementById('tradeScriptInput');
-  document.getElementById('moveToTradeBtn').addEventListener('click', () => {
-    tradeScriptInput.value = HUB[curHub];
-    openZone('trade-zone');
-    showToast('Đã đưa mẫu sang Trade Script');
+  document.getElementById('sendHubToTestBtn').addEventListener('click', () => {
+    testCodeInput.value = HUB[curHub];
+    openZone('test-zone');
+    showToast('Đã đưa mẫu sang Khu 3: Test Script');
   });
 
-  // Khu 3: Trao đổi script
+  // Khu 3: Test Script riêng biệt
+  const testCheckResult = document.getElementById('testCheckResult');
+  const testArena = document.getElementById('testArena');
+  const targetDot = document.getElementById('targetDot');
+
+  let tState = {
+    clicks: 0,
+    hits: 0,
+    totalOffset: 0,
+    lastClickAt: 0,
+    totalGapMs: 0,
+    tx: 0.5,
+    ty: 0.5
+  };
+
+  function moveTargetDot() {
+    tState.tx = 0.2 + Math.random() * 0.6;
+    tState.ty = 0.2 + Math.random() * 0.6;
+    targetDot.style.left = (tState.tx * 100) + '%';
+    targetDot.style.top = (tState.ty * 100) + '%';
+  }
+
+  function updateTestStatsView() {
+    const avgGap = tState.clicks > 1 ? tState.totalGapMs / (tState.clicks - 1) : 0;
+    const ratePerSec = avgGap > 0 ? (1000 / avgGap) : 0;
+    const accPct = tState.clicks > 0 ? ((tState.hits / tState.clicks) * 100) : 0;
+    const avgOff = tState.clicks > 0 ? Math.round(tState.totalOffset / tState.clicks) : 0;
+
+    document.getElementById('statPower').textContent = ratePerSec.toFixed(1) + '/s';
+    document.getElementById('statAcc').textContent = accPct.toFixed(1) + '%';
+    document.getElementById('statOffset').textContent = avgOff + 'px';
+  }
+
+  testArena.addEventListener('pointerdown', (e) => {
+    const rect = testArena.getBoundingClientRect();
+    const px = e.clientX - rect.left;
+    const py = e.clientY - rect.top;
+    const targetX = tState.tx * rect.width;
+    const targetY = tState.ty * rect.height;
+    const dist = Math.hypot(px - targetX, py - targetY);
+
+    const now = performance.now();
+    if (tState.lastClickAt > 0) {
+      tState.totalGapMs += (now - tState.lastClickAt);
+    }
+    tState.lastClickAt = now;
+    tState.clicks += 1;
+    tState.totalOffset += dist;
+    if (dist <= 48) tState.hits += 1;
+
+    updateTestStatsView();
+    moveTargetDot();
+  });
+
+  document.getElementById('loadPresetTestBtn').addEventListener('click', () => {
+    const mode = testModeSelect.value;
+    testCodeInput.value = mode === 'accuracy' ? makeAccuracyTestSample() : makePowerTestSample();
+    showToast('Đã nạp mẫu test ' + (mode === 'accuracy' ? 'độ chính xác' : 'sức mạnh/nhịp'));
+  });
+
+  document.getElementById('runCodeCheckBtn').addEventListener('click', () => {
+    const src = (testCodeInput.value || '').trim();
+    if (!src) {
+      testCheckResult.textContent = 'Chưa có script trong ô test.';
+      return;
+    }
+    const lines = src.split('\n').length;
+    const hasJitter = /random|jitter/i.test(src);
+    const hasHotkey = /keydown|F8|Insert|End/i.test(src);
+    const hasCleanup = /clearTimeout|remove\(\)|kill|stop/i.test(src);
+    let pts = 50 + (hasJitter ? 15 : 0) + (hasHotkey ? 15 : 0) + (hasCleanup ? 10 : 0);
+    if (lines < 10) pts -= 20;
+    pts = Math.max(10, Math.min(100, pts));
+    const label = pts >= 75 ? 'NGON' : (pts >= 50 ? 'KHÁ' : 'LỎM');
+    testCheckResult.textContent =
+      `Điểm cấu trúc: ${pts}/100 (${label}) • ${lines} dòng • Jitter: ${hasJitter ? 'Có' : 'Chưa'} • Phím tắt: ${hasHotkey ? 'Có' : 'Chưa'} • Dọn tài nguyên: ${hasCleanup ? 'Có' : 'Chưa'}`;
+    showToast(`Đã chấm ${label} (${pts}/100)`);
+  });
+
+  document.getElementById('resetTestStatsBtn').addEventListener('click', () => {
+    tState = { clicks: 0, hits: 0, totalOffset: 0, lastClickAt: 0, totalGapMs: 0, tx: tState.tx, ty: tState.ty };
+    updateTestStatsView();
+    showToast('Đã reset chỉ số test');
+  });
+
+  document.getElementById('copyTestCodeBtn').addEventListener('click', () => {
+    copyText(testCodeInput.value || '', 'script đang test');
+  });
+
+  // Khu 4: Trao đổi script
   const scriptChatLog = document.getElementById('scriptChatLog');
   const scriptChatInput = document.getElementById('scriptChatInput');
 
@@ -661,7 +729,7 @@
   document.getElementById('sendScriptChatBtn').addEventListener('click', sendScriptChat);
   scriptChatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendScriptChat(); } });
 
-  // Khu 4: Chat toàn khu vực + Danh sách Online + Tách Chat Riêng Tư (DM)
+  // Khu 5: Chat toàn khu vực + Danh sách Online + Chat Riêng Tư (DM)
   const globalChatLog = document.getElementById('globalChatLog');
   const globalNickInput = document.getElementById('globalNickInput');
   const globalMsgInput = document.getElementById('globalMsgInput');
@@ -721,15 +789,14 @@
       btn.type = 'button';
       btn.className = 'online-user' + (selectedDmPeer === u.nick ? ' active' : '');
       btn.innerHTML =
-        `<span><span class="dot ${u.online ? '' : 'off'}"></span><b>${escapeHtml(u.nick)}</b></span>` +
-        `<span style="font-size:11px;color:#a5f3fc">${u.online ? 'Chat riêng' : 'Offline'}</span>`;
+        `<span><span class="dot"></span><b>${escapeHtml(u.nick)}</b></span>` +
+        `<span style="font-size:11px;color:#a5f3fc">Chat riêng</span>`;
 
       btn.addEventListener('click', () => {
-        if (!u.online) u.online = true;
         selectedDmPeer = u.nick;
         if (!dmThreads[selectedDmPeer]) {
           dmThreads[selectedDmPeer] = [
-            { who: selectedDmPeer, text: `Xin chào, đây là khung chat riêng tư với ${selectedDmPeer}.`, isSelf: false }
+            { who: selectedDmPeer, text: `Khung chat riêng tư với ${selectedDmPeer}.`, isSelf: false }
           ];
           saveDms();
         }
@@ -962,7 +1029,7 @@
     showToast('Đã thêm tin nhắn nước ngoài & tự dịch');
   });
 
-  // Lọc câu hỏi Khu 5
+  // Lọc câu hỏi Khu 6
   const faqSearchInput = document.getElementById('faqSearchInput');
   const faqItems = [...document.querySelectorAll('.faq-item')];
   faqSearchInput.addEventListener('input', () => {
@@ -975,9 +1042,10 @@
 
   document.getElementById('copyDiscordBtn').addEventListener('click', () => copyText(DISCORD_URL, 'link Discord'));
 
-  // Khu 7: Trade Script
+  // Khu 8: Trade Script
   const tradeTargetSelect = document.getElementById('tradeTargetSelect');
   const tradeCustomName = document.getElementById('tradeCustomName');
+  const tradeScriptInput = document.getElementById('tradeScriptInput');
   const secretTradeFeed = document.getElementById('secretTradeFeed');
   const TRADE_STORAGE_KEY = 'vortex_secret_trades_v1';
 
@@ -1073,29 +1141,15 @@
 
       function refreshDetail() {
         const parts = [];
-        if (r.revealSelf) {
-          parts.push(`[Bí mật gửi về bạn]:\n${r.report}`);
-        }
-        if (r.revealPeer) {
-          parts.push(`[Bí mật gửi về ${r.partner}]:\n${r.report}\nScript đã share:\n${r.scriptPreview}`);
-        }
-        if (!parts.length) {
-          detail.textContent = '🔒 Đã gửi báo cáo bí mật về 2 bên (đang khóa hiển thị). Bấm nút mở bên trên để xem.';
-        } else {
-          detail.textContent = parts.join('\n-----------------------------\n');
-        }
+        if (r.revealSelf) parts.push(`[Bí mật gửi về bạn]:\n${r.report}`);
+        if (r.revealPeer) parts.push(`[Bí mật gửi về ${r.partner}]:\n${r.report}\nScript đã share:\n${r.scriptPreview}`);
+        detail.textContent = parts.length
+          ? parts.join('\n-----------------------------\n')
+          : '🔒 Đã gửi báo cáo bí mật về 2 bên (đang khóa hiển thị). Bấm nút mở bên trên để xem.';
       }
 
-      myBtn.addEventListener('click', () => {
-        r.revealSelf = !r.revealSelf;
-        saveTrades();
-        renderTrades();
-      });
-      peerBtn.addEventListener('click', () => {
-        r.revealPeer = !r.revealPeer;
-        saveTrades();
-        renderTrades();
-      });
+      myBtn.addEventListener('click', () => { r.revealSelf = !r.revealSelf; saveTrades(); renderTrades(); });
+      peerBtn.addEventListener('click', () => { r.revealPeer = !r.revealPeer; saveTrades(); renderTrades(); });
 
       refreshDetail();
       btnRow.appendChild(myBtn);
@@ -1109,10 +1163,7 @@
 
   document.getElementById('sendSecretTradeBtn').addEventListener('click', () => {
     const code = (tradeScriptInput.value || '').trim();
-    if (!code) {
-      showToast('Dán script cần trade trước đã');
-      return;
-    }
+    if (!code) { showToast('Dán script cần trade trước đã'); return; }
     const partner = getSelectedPartner();
     const evalRes = scoreScript(code);
     const nowTime = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
@@ -1142,6 +1193,8 @@
   });
 
   pickHub('power');
+  testCodeInput.value = makePowerTestSample();
+  updateTestStatsView();
   renderOnlineList();
   renderGlobalChat();
   renderTrades();
