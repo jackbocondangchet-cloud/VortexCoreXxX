@@ -74,6 +74,8 @@
     select.field{flex:0 0 auto;min-width:155px;cursor:pointer}
     textarea.field{min-height:145px;resize:vertical;width:100%}
 
+    .status-note{margin-top:10px;padding:10px 12px;border-radius:10px;background:#090712;border:1px solid var(--line);font-size:12px;color:#dfd7f5;white-space:pre-wrap}
+
     .box{background:#080610;border:1px solid var(--line);border-radius:11px;padding:12px;font-size:12px;color:#dfd7f5;max-height:280px;overflow:auto;white-space:pre}
     .picker{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .opt{text-align:left;padding:13px;border-radius:12px;background:#0e0b18;border:1px solid var(--line);color:var(--text);font:inherit;cursor:pointer}
@@ -151,7 +153,7 @@
 <header>
   <div class="wrap">
     <nav>
-      <a class="brand" href="#" data-open-zone="notices"><span class="mark">VC</span><span>VORTEX // CORE</span><span class="pill">TEST LAB</span></a>
+      <a class="brand" href="#" data-open-zone="notices"><span class="mark">VC</span><span>VORTEX // CORE</span><span class="pill">SYNTAX CHECK</span></a>
       <a class="btn sm primary" href="https://discord.gg/m9PBS8UPj" target="_blank" rel="noopener noreferrer">Join Discord</a>
     </nav>
   </div>
@@ -161,7 +163,7 @@
   <div class="wrap hero">
     <span class="eyebrow">EvoWars • Notices • Script Hub • Test Script • Online DM • Trade</span>
     <h1>VORTEX CORE</h1>
-    <p>Thông báo cập nhật, kho mẫu script, khu test sức mạnh &amp; độ chính xác chém riêng, chat toàn khu vực + chat riêng tư và trade script bí mật.</p>
+    <p>Thông báo cập nhật, kho mẫu script, khu test sức mạnh &amp; độ chính xác chém có kiểm tra cú pháp thật, chat toàn khu vực + chat riêng tư và trade script bí mật.</p>
 
     <div class="zone-tabs" role="tablist">
       <button type="button" class="zone-btn active" data-zone="notices">1. Thông Báo</button>
@@ -183,13 +185,13 @@
         <div class="notice-list">
           <div class="notice-item">
             <div class="notice-head"><span class="badge pin">GHIM</span><span style="color:var(--muted)">13/12/2026</span></div>
-            <div class="notice-title">Tách riêng Khu 3: Test Script (Sức Mạnh &amp; Độ Chính Xác Chém)</div>
-            <div class="notice-body">Giờ có tab <b>3. Test Script</b> riêng để chấm code + test click/chém vào bia (sức mạnh/nhịp &amp; độ chính xác tâm) và xuất/copy script test.</div>
+            <div class="notice-title">Thêm kiểm tra cú pháp thật (Syntax Check) trước khi chấm điểm</div>
+            <div class="notice-body">Script lỗi cú pháp / thiếu ngoặc sẽ bị bắt lỗi ngay ở bước biên dịch thử và không thể báo NGON.</div>
           </div>
           <div class="notice-item">
-            <div class="notice-head"><span class="badge">CHAT</span><span style="color:var(--muted)">ONLINE DM</span></div>
-            <div class="notice-title">Danh sách Online &amp; tách khung Chat Riêng Tư ở Khu 5</div>
-            <div class="notice-body">Chọn bất kỳ người nào ở cột Đang Online để mở khung chat riêng tư độc lập.</div>
+            <div class="notice-head"><span class="badge">TEST LAB</span><span style="color:var(--muted)">POWER &amp; AIM</span></div>
+            <div class="notice-title">Khu 3: Test Script &amp; Khu 8: Trade Script bí mật</div>
+            <div class="notice-body">Kiểm tra cú pháp, test click vào bia và gửi báo cáo đánh giá bí mật riêng cho 2 bên.</div>
           </div>
           <div class="notice-item">
             <div class="notice-head"><span class="badge">COMMUNITY</span><span style="color:var(--muted)">DISCORD</span></div>
@@ -239,12 +241,12 @@
     </div>
   </section>
 
-  <!-- KHU 3: TEST SCRIPT (RIÊNG BIỆT) -->
+  <!-- KHU 3: TEST SCRIPT -->
   <section class="zone-panel" id="zone-test-zone">
     <div class="wrap">
       <div class="grid2">
         <div class="card">
-          <span class="tag">// NẠP SCRIPT ĐỂ TEST SỨC MẠNH &amp; ĐỘ CHÍNH XÁC</span>
+          <span class="tag">// NẠP SCRIPT ĐỂ KIỂM TRA CÚ PHÁP &amp; CHẤM ĐIỂM</span>
           <div class="send-row" style="margin-bottom:10px">
             <select class="field" id="testModeSelect">
               <option value="power">Test Sức Mạnh / Nhịp Chém</option>
@@ -372,7 +374,7 @@
         <div class="card">
           <span class="tag">// HƯỚNG DẪN SỬ DỤNG NHANH</span>
           <ul class="guide-steps">
-            <li class="step-item"><b>1. Khu Test Script riêng:</b> Vào <i>3. Test Script</i>, nạp script, bấm <b>Chấm &amp; Kiểm Tra Script</b> và click vào bia bên phải để đo nhịp/sức mạnh và độ chính xác.</li>
+            <li class="step-item"><b>1. Kiểm tra cú pháp &amp; test:</b> Vào <i>3. Test Script</i>, nạp script, bấm <b>Chấm &amp; Kiểm Tra Script</b> để bắt lỗi cú pháp trước khi dùng.</li>
             <li class="step-item"><b>2. Chat riêng tư từ Online:</b> Ở <i>5. Chat Toàn Khu Vực</i>, bấm 1 người ở danh sách Online bên trái để tách khung <b>Chat Riêng Tư</b>.</li>
             <li class="step-item"><b>3. Trade Script bí mật:</b> Ở <i>8. Trade Script</i>, chọn người nhận, dán script và bấm <b>Đánh Giá &amp; Gửi Bí Mật</b>.</li>
             <li class="step-item"><b>4. Cài Tampermonkey:</b> Tạo script mới → dán mã → nhấn <b>Ctrl + S</b>.</li>
@@ -381,15 +383,15 @@
 
         <div class="card">
           <span class="tag">// HỎI ĐÁP THƯỜNG GẶP (FAQ)</span>
-          <input class="field" id="faqSearchInput" placeholder="Tìm câu hỏi (test script, online, trade, github)...">
+          <input class="field" id="faqSearchInput" placeholder="Tìm câu hỏi (cú pháp, test script, online, trade, github)...">
           <div class="faq-list" id="faqList">
-            <div class="faq-item" data-q="test script sức mạnh độ chính xác">
-              <div class="faq-q">Q: Khu Test Script nằm ở đâu?</div>
-              <div class="faq-a">A: Nằm ở tab <b>3. Test Script</b> ngay trên thanh điều hướng các khu.</div>
+            <div class="faq-item" data-q="lỗi cú pháp chạy được ngon">
+              <div class="faq-q">Q: Tại sao trước đó script lỗi vẫn bị báo ngon?</div>
+              <div class="faq-a">A: Bản cũ chỉ dò từ khóa mà không biên dịch thử cú pháp; bản mới dùng <code>new Function</code> để bắt lỗi cú pháp trước nên script lỗi không thể báo NGON.</div>
             </div>
             <div class="faq-item" data-q="trade script bí mật chấm điểm">
               <div class="faq-q">Q: Trade Script chấm điểm và gửi bí mật hoạt động thế nào?</div>
-              <div class="faq-a">A: Chấm điểm tự động trên trình duyệt và gửi báo cáo bí mật riêng về 2 bên (có nút mở/khóa xem từng bên).</div>
+              <div class="faq-a">A: Kiểm tra cú pháp, chấm điểm và gửi báo cáo bí mật riêng về 2 bên (có nút mở/khóa xem từng bên).</div>
             </div>
             <div class="faq-item" data-q="github pages index.html trắng tên file">
               <div class="faq-q">Q: Đưa lên GitHub Pages cần chú ý gì?</div>
@@ -478,6 +480,70 @@
       .replace(/>/g, '&gt;');
   }
 
+  // Kiểm tra cú pháp JS thật trước khi chấm điểm
+  function checkJsSyntax(rawCode) {
+    const code = String(rawCode || '').trim();
+    if (!code) {
+      return { ok: false, error: 'Code trống' };
+    }
+    try {
+      // eslint-disable-next-line no-new-func
+      new Function(code);
+      return { ok: true, error: '' };
+    } catch (err) {
+      return { ok: false, error: err && err.message ? err.message : 'Lỗi cú pháp JavaScript' };
+    }
+  }
+
+  function evaluateScriptQuality(code) {
+    const src = String(code || '');
+    const lines = src.split('\n').length;
+    const syntax = checkJsSyntax(src);
+
+    if (!syntax.ok) {
+      return {
+        syntaxOk: false,
+        syntaxError: syntax.error,
+        score: 0,
+        verdict: 'LỖI CÚ PHÁP',
+        cls: 'v-bad',
+        summary: `KHÔNG CHẠY ĐƯỢC (0/100) • Lỗi cú pháp: ${syntax.error}\nCần sửa lỗi cú pháp trước khi đánh giá chất lượng.`
+      };
+    }
+
+    let score = 45;
+    const notes = ['cú pháp hợp lệ'];
+
+    if (/setTimeout/.test(src)) { score += 12; notes.push('+ nhịp setTimeout'); }
+    if (/random|jitter/i.test(src)) { score += 12; notes.push('+ có jitter'); }
+    if (/keydown|F8|Insert|End/i.test(src)) { score += 12; notes.push('+ có phím điều khiển'); }
+    if (/clearTimeout|remove\(\)|kill|stop/i.test(src)) { score += 10; notes.push('+ có dọn tài nguyên'); }
+
+    if (/setInterval\s*\([^,]+,\s*(?:[0-4]?\d|50)\s*\)/.test(src)) {
+      score -= 22;
+      notes.push('- setInterval dày dễ lag');
+    }
+    if (lines < 12) {
+      score -= 18;
+      notes.push('- code quá ngắn');
+    }
+
+    score = Math.max(10, Math.min(100, score));
+    let verdict = 'LỎM';
+    let cls = 'v-bad';
+    if (score >= 75) { verdict = 'NGON'; cls = 'v-good'; }
+    else if (score >= 50) { verdict = 'KHÁ'; cls = 'v-mid'; }
+
+    return {
+      syntaxOk: true,
+      syntaxError: '',
+      score,
+      verdict,
+      cls,
+      summary: `Điểm: ${score}/100 (${verdict}) • ${lines} dòng\nChi tiết: ${notes.join(' | ')}`
+    };
+  }
+
   // Chuyển khu
   const zoneBtns = [...document.querySelectorAll('.zone-btn')];
   const zonePanels = [...document.querySelectorAll('.zone-panel')];
@@ -506,7 +572,8 @@
   'use strict';
   if (window.__VC_POWER_TEST__) return;
   window.__VC_POWER_TEST__ = true;
-  const st = { enabled: true, killed: false, hits: 0, lastAt: 0, totalGap: 0 };
+  const st = { enabled: true, killed: false, hits: 0, lastAt: 0, totalGap: 0, timers: new Set() };
+  function kill() { st.killed = true; st.enabled = false; st.timers.forEach(clearTimeout); st.timers.clear(); }
   window.addEventListener('pointerdown', () => {
     if (!st.enabled || st.killed) return;
     const now = performance.now();
@@ -515,8 +582,14 @@
   });
   window.addEventListener('keydown', (e) => {
     if (e.key === 'F8') st.enabled = !st.enabled;
-    else if (e.key === 'End') { st.killed = true; st.enabled = false; }
+    else if (e.key === 'End') kill();
   });
+  function tick() {
+    if (st.killed) return;
+    const id = setTimeout(() => { st.timers.delete(id); tick(); }, 220 + Math.floor(Math.random() * 80));
+    st.timers.add(id);
+  }
+  tick();
 })();`;
   }
 
@@ -535,7 +608,8 @@
   'use strict';
   if (window.__VC_ACC_TEST__) return;
   window.__VC_ACC_TEST__ = true;
-  const st = { enabled: true, killed: false, radiusPx: 140, swings: 0, inZone: 0 };
+  const st = { enabled: true, killed: false, radiusPx: 140, swings: 0, inZone: 0, timers: new Set() };
+  function kill() { st.killed = true; st.enabled = false; st.timers.forEach(clearTimeout); st.timers.clear(); }
   window.addEventListener('pointerdown', (e) => {
     if (!st.enabled || st.killed || !e.isTrusted) return;
     const d = Math.hypot(e.clientX - innerWidth / 2, e.clientY - innerHeight / 2);
@@ -544,8 +618,14 @@
   }, true);
   window.addEventListener('keydown', (e) => {
     if (e.key === 'F8') st.enabled = !st.enabled;
-    else if (e.key === 'End') { st.killed = true; st.enabled = false; }
+    else if (e.key === 'End') kill();
   });
+  function tick() {
+    if (st.killed) return;
+    const id = setTimeout(() => { st.timers.delete(id); tick(); }, 220 + Math.floor(Math.random() * 80));
+    st.timers.add(id);
+  }
+  tick();
 })();`;
   }
 
@@ -618,20 +698,12 @@
     showToast('Đã đưa mẫu sang Khu 3: Test Script');
   });
 
-  // Khu 3: Test Script riêng biệt
+  // Khu 3: Test Script
   const testCheckResult = document.getElementById('testCheckResult');
   const testArena = document.getElementById('testArena');
   const targetDot = document.getElementById('targetDot');
 
-  let tState = {
-    clicks: 0,
-    hits: 0,
-    totalOffset: 0,
-    lastClickAt: 0,
-    totalGapMs: 0,
-    tx: 0.5,
-    ty: 0.5
-  };
+  let tState = { clicks: 0, hits: 0, totalOffset: 0, lastClickAt: 0, totalGapMs: 0, tx: 0.5, ty: 0.5 };
 
   function moveTargetDot() {
     tState.tx = 0.2 + Math.random() * 0.6;
@@ -660,9 +732,7 @@
     const dist = Math.hypot(px - targetX, py - targetY);
 
     const now = performance.now();
-    if (tState.lastClickAt > 0) {
-      tState.totalGapMs += (now - tState.lastClickAt);
-    }
+    if (tState.lastClickAt > 0) tState.totalGapMs += (now - tState.lastClickAt);
     tState.lastClickAt = now;
     tState.clicks += 1;
     tState.totalOffset += dist;
@@ -675,26 +745,13 @@
   document.getElementById('loadPresetTestBtn').addEventListener('click', () => {
     const mode = testModeSelect.value;
     testCodeInput.value = mode === 'accuracy' ? makeAccuracyTestSample() : makePowerTestSample();
-    showToast('Đã nạp mẫu test ' + (mode === 'accuracy' ? 'độ chính xác' : 'sức mạnh/nhịp'));
+    showToast('Đã nạp mẫu test');
   });
 
   document.getElementById('runCodeCheckBtn').addEventListener('click', () => {
-    const src = (testCodeInput.value || '').trim();
-    if (!src) {
-      testCheckResult.textContent = 'Chưa có script trong ô test.';
-      return;
-    }
-    const lines = src.split('\n').length;
-    const hasJitter = /random|jitter/i.test(src);
-    const hasHotkey = /keydown|F8|Insert|End/i.test(src);
-    const hasCleanup = /clearTimeout|remove\(\)|kill|stop/i.test(src);
-    let pts = 50 + (hasJitter ? 15 : 0) + (hasHotkey ? 15 : 0) + (hasCleanup ? 10 : 0);
-    if (lines < 10) pts -= 20;
-    pts = Math.max(10, Math.min(100, pts));
-    const label = pts >= 75 ? 'NGON' : (pts >= 50 ? 'KHÁ' : 'LỎM');
-    testCheckResult.textContent =
-      `Điểm cấu trúc: ${pts}/100 (${label}) • ${lines} dòng • Jitter: ${hasJitter ? 'Có' : 'Chưa'} • Phím tắt: ${hasHotkey ? 'Có' : 'Chưa'} • Dọn tài nguyên: ${hasCleanup ? 'Có' : 'Chưa'}`;
-    showToast(`Đã chấm ${label} (${pts}/100)`);
+    const res = evaluateScriptQuality(testCodeInput.value || '');
+    testCheckResult.textContent = res.summary;
+    showToast(res.syntaxOk ? `Đã chấm ${res.verdict} (${res.score}/100)` : 'Bị lỗi cú pháp - không thể chạy!');
   });
 
   document.getElementById('resetTestStatsBtn').addEventListener('click', () => {
@@ -1060,40 +1117,6 @@
     return tradeTargetSelect.value;
   }
 
-  function scoreScript(code) {
-    const src = String(code || '');
-    const lines = src.split('\n').length;
-    let score = 45;
-    const notes = [];
-
-    if (/setTimeout/.test(src)) { score += 12; notes.push('+ dùng nhịp setTimeout'); }
-    if (/random|jitter/i.test(src)) { score += 12; notes.push('+ có jitter/ngẫu nhiên nhịp'); }
-    if (/keydown|F8|Insert|End/i.test(src)) { score += 12; notes.push('+ có phím bật/tắt hoặc dừng'); }
-    if (/clearTimeout|remove\(\)|stop|kill/i.test(src)) { score += 10; notes.push('+ có dọn timer/UI'); }
-
-    if (/setInterval\s*\([^,]+,\s*(?:[0-4]?\d|50)\s*\)/.test(src)) {
-      score -= 22;
-      notes.push('- setInterval tần suất quá dày dễ lag/rớt');
-    }
-    if (lines < 12) {
-      score -= 18;
-      notes.push('- script quá ngắn/thiếu khung bảo vệ');
-    }
-
-    score = Math.max(5, Math.min(100, score));
-    let verdict = 'LỎM';
-    let cls = 'v-bad';
-    if (score >= 75) { verdict = 'NGON'; cls = 'v-good'; }
-    else if (score >= 50) { verdict = 'KHÁ'; cls = 'v-mid'; }
-
-    return {
-      score,
-      verdict,
-      cls,
-      summary: `Chấm điểm: ${score}/100 (${verdict}) • ${lines} dòng\nChi tiết: ${notes.join(' | ') || 'mức cơ bản'}`
-    };
-  }
-
   let tradeRecords = [];
   try {
     const savedT = JSON.parse(localStorage.getItem(TRADE_STORAGE_KEY) || 'null');
@@ -1165,7 +1188,7 @@
     const code = (tradeScriptInput.value || '').trim();
     if (!code) { showToast('Dán script cần trade trước đã'); return; }
     const partner = getSelectedPartner();
-    const evalRes = scoreScript(code);
+    const evalRes = evaluateScriptQuality(code);
     const nowTime = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
 
     tradeRecords.push({
@@ -1182,7 +1205,7 @@
     });
     saveTrades();
     renderTrades();
-    showToast(`Đã chấm ${evalRes.verdict} (${evalRes.score}/100) & gửi bí mật về bạn và ${partner}`);
+    showToast(`Đã kiểm tra (${evalRes.verdict}) & gửi bí mật về bạn và ${partner}`);
   });
 
   document.getElementById('clearTradeLogBtn').addEventListener('click', () => {
