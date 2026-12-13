@@ -82,7 +82,7 @@
     .opt span{font-size:12px;color:var(--muted);display:block}
 
     .chat-log{
-      height:340px;overflow:auto;padding:12px;border-radius:12px;
+      height:320px;overflow:auto;padding:12px;border-radius:12px;
       border:1px solid var(--line);background:#080610;
       display:flex;flex-direction:column;gap:10px;
     }
@@ -94,6 +94,18 @@
     .orig-sub{color:var(--muted);font-size:11px;margin-top:3px}
 
     .global-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:#0b0816;border:1px solid var(--line)}
+
+    .online-layout{display:grid;grid-template-columns:280px 1fr;gap:14px;align-items:start}
+    .online-list{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto}
+    .online-user{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      padding:10px 12px;border-radius:11px;border:1px solid var(--line);
+      background:#0b0816;cursor:pointer;text-align:left;color:var(--text);font:inherit;
+    }
+    .online-user:hover{border-color:rgba(34,211,238,.5)}
+    .online-user.active{border-color:var(--cyan);background:rgba(34,211,238,.12)}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;margin-right:6px;box-shadow:0 0 8px var(--green)}
+    .dot.off{background:var(--muted);box-shadow:none}
 
     .secret-box{
       margin-top:10px;padding:12px;border-radius:12px;
@@ -120,14 +132,14 @@
     .toast{position:fixed;right:16px;bottom:16px;z-index:50;padding:9px 13px;border-radius:9px;font-size:12px;background:#151024;border:1px solid var(--cyan);color:#cffafe;opacity:0;transition:.2s;pointer-events:none}
     .toast.show{opacity:1}
 
-    @media(max-width:860px){.grid2,.picker{grid-template-columns:1fr}.pill{display:none}}
+    @media(max-width:860px){.grid2,.picker,.online-layout{grid-template-columns:1fr}.pill{display:none}}
   </style>
 </head>
 <body>
 <header>
   <div class="wrap">
     <nav>
-      <a class="brand" href="#" data-open-zone="notices"><span class="mark">VC</span><span>VORTEX // CORE</span><span class="pill">SECRET TRADE</span></a>
+      <a class="brand" href="#" data-open-zone="notices"><span class="mark">VC</span><span>VORTEX // CORE</span><span class="pill">ONLINE &amp; DM</span></a>
       <a class="btn sm primary" href="https://discord.gg/m9PBS8UPj" target="_blank" rel="noopener noreferrer">Join Discord</a>
     </nav>
   </div>
@@ -135,9 +147,9 @@
 
 <main>
   <div class="wrap hero">
-    <span class="eyebrow">EvoWars • Notices • Power &amp; Accuracy Tests • Global Chat • Trade</span>
+    <span class="eyebrow">EvoWars • Notices • Power &amp; Accuracy Tests • Online DM • Trade</span>
     <h1>VORTEX CORE</h1>
-    <p>Thông báo cập nhật, mẫu script test sức mạnh &amp; độ chính xác chém, trao đổi script, chat toàn khu vực tự dịch và khu trade script chấm điểm bí mật.</p>
+    <p>Thông báo cập nhật, mẫu script test sức mạnh &amp; độ chính xác chém, trao đổi script, chat toàn khu vực + chọn người online mở chat riêng tư và trade script bí mật.</p>
 
     <div class="zone-tabs" role="tablist">
       <button type="button" class="zone-btn active" data-zone="notices">1. Thông Báo</button>
@@ -158,13 +170,13 @@
         <div class="notice-list">
           <div class="notice-item">
             <div class="notice-head"><span class="badge pin">GHIM</span><span style="color:var(--muted)">13/12/2026</span></div>
-            <div class="notice-title">Thêm Khu 7: Trade Script có chấm điểm &amp; gửi báo cáo bí mật 2 bên</div>
-            <div class="notice-body">Chọn người để share, dán script, chấm điểm tự động trên trình duyệt và gửi phiếu đánh giá bí mật riêng cho cả 2 bên.</div>
+            <div class="notice-title">Thêm danh sách Online &amp; tách khung Chat Riêng Tư (DM) trong Khu 4</div>
+            <div class="notice-body">Bấm chọn bất kỳ người nào ở danh sách Online bên trái để tách ra cửa sổ chat riêng tư độc lập với chat chung.</div>
           </div>
           <div class="notice-item">
             <div class="notice-head"><span class="badge">SCRIPT</span><span style="color:var(--muted)">CLIENT BENCHMARK</span></div>
             <div class="notice-title">Test Sức Mạnh &amp; Test Độ Chính Xác Chém trong Script Hub</div>
-            <div class="notice-body">Đã có <code>slash-power-test.user.js</code> và <code>slash-accuracy-test.user.js</code> để đo nhịp chém, độ trễ và độ lệch góc/tâm trên trình duyệt.</div>
+            <div class="notice-body">Đã có <code>slash-power-test.user.js</code> và <code>slash-accuracy-test.user.js</code> trong Khu 2.</div>
           </div>
           <div class="notice-item">
             <div class="notice-head"><span class="badge">COMMUNITY</span><span style="color:var(--muted)">DISCORD</span></div>
@@ -234,17 +246,17 @@
     </div>
   </section>
 
-  <!-- KHU 4: CHAT TOÀN KHU VỰC -->
+  <!-- KHU 4: CHAT TOÀN KHU VỰC + DANH SÁCH ONLINE + TÁCH CHAT RIÊNG TƯ -->
   <section class="zone-panel" id="zone-global-chat">
     <div class="wrap">
       <div class="card">
         <div class="global-toolbar">
           <div>
-            <span class="tag" style="margin:0">// GLOBAL CHAT • TỰ ĐỘNG DỊCH VỀ TIẾNG CỦA BẠN</span>
-            <div style="font-size:12px;color:var(--muted)">Tin nhắn từ nước khác sẽ tự dịch sang ngôn ngữ bạn chọn.</div>
+            <span class="tag" style="margin:0">// GLOBAL CHAT &amp; ONLINE DM • TỰ ĐỘNG DỊCH</span>
+            <div style="font-size:12px;color:var(--muted)">Chọn 1 người trong danh sách Online để mở khung chat riêng tư tách biệt.</div>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <label for="myLangSelect" style="font-size:12px;color:#a5f3fc">Ngôn ngữ của bạn:</label>
+            <label for="myLangSelect" style="font-size:12px;color:#a5f3fc">Ngôn ngữ:</label>
             <select class="field" id="myLangSelect">
               <option value="vi" selected>Tiếng Việt (VI)</option>
               <option value="en">English (EN)</option>
@@ -252,22 +264,53 @@
               <option value="ko">한국어 (KO)</option>
               <option value="zh-CN">中文 (ZH)</option>
               <option value="th">ภาษาไทย (TH)</option>
-              <option value="es">Español (ES)</option>
-              <option value="fr">Français (FR)</option>
-              <option value="de">Deutsch (DE)</option>
-              <option value="ru">Русский (RU)</option>
             </select>
             <button type="button" class="btn sm cyan" id="retranslateAllBtn">Dịch Lại Toàn Bộ</button>
             <button type="button" class="btn sm" id="simulateForeignBtn">Giả Lập Tin Nước Ngoài</button>
           </div>
         </div>
 
-        <div class="chat-log" id="globalChatLog"></div>
+        <div class="online-layout">
+          <!-- Cột danh sách đang online -->
+          <div class="card" style="padding:14px">
+            <span class="tag">// ĐANG ONLINE (<span id="onlineCount">0</span>)</span>
+            <div class="online-list" id="onlineUsersList"></div>
+            <div class="send-row" style="margin-top:10px">
+              <input class="field" id="newOnlineNick" placeholder="Thêm tên user..." style="min-width:120px">
+              <button type="button" class="btn sm cyan" id="addOnlineUserBtn">+ Thêm</button>
+            </div>
+          </div>
 
-        <div class="send-row" style="margin-top:12px">
-          <input class="field" id="globalNickInput" placeholder="Tên của bạn" value="Tune" style="max-width:140px">
-          <input class="field" id="globalMsgInput" placeholder="Nhập tin nhắn gửi toàn khu vực (nhấn Enter để gửi)...">
-          <button type="button" class="btn primary" id="sendGlobalBtn">Gửi</button>
+          <!-- Cột bên phải: Chat chung hoặc Khung chat riêng tư đã tách -->
+          <div>
+            <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center">
+              <button type="button" class="btn sm primary" id="tabRoomGlobal">Chat Chung</button>
+              <button type="button" class="btn sm cyan" id="tabRoomDm">Chat Riêng Tư (<span id="dmPeerLabel">Chưa chọn</span>)</button>
+            </div>
+
+            <!-- Khung Chat Chung -->
+            <div id="roomGlobalBox">
+              <div class="chat-log" id="globalChatLog"></div>
+              <div class="send-row" style="margin-top:12px">
+                <input class="field" id="globalNickInput" placeholder="Tên của bạn" value="Tune" style="max-width:140px">
+                <input class="field" id="globalMsgInput" placeholder="Nhập tin nhắn gửi toàn khu vực (Enter để gửi)...">
+                <button type="button" class="btn primary" id="sendGlobalBtn">Gửi</button>
+              </div>
+            </div>
+
+            <!-- Khung Chat Riêng Tư (tách riêng khi chọn người online) -->
+            <div id="roomDmBox" style="display:none">
+              <div class="status-note" id="dmHeaderNote" style="margin-top:0;margin-bottom:10px">
+                Đang chat riêng tư với: <b>Chưa chọn</b>
+              </div>
+              <div class="chat-log" id="dmChatLog"></div>
+              <div class="send-row" style="margin-top:12px">
+                <input class="field" id="dmMsgInput" placeholder="Nhắn tin riêng tư (Enter để gửi)...">
+                <button type="button" class="btn primary" id="sendDmBtn">Gửi Riêng</button>
+                <button type="button" class="btn sm" id="closeDmBtn">Đóng Chat Riêng</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -280,29 +323,25 @@
         <div class="card">
           <span class="tag">// HƯỚNG DẪN SỬ DỤNG NHANH</span>
           <ul class="guide-steps">
-            <li class="step-item"><b>1. Chọn bài test:</b> Ở <i>2. Script Hub</i>, chọn <code>slash-power-test.user.js</code> hoặc <code>slash-accuracy-test.user.js</code> rồi bấm <b>Copy Mẫu</b>.</li>
-            <li class="step-item"><b>2. Cài vào Tampermonkey:</b> Mở Tampermonkey → bấm dấu <b>+</b> → dán mã → nhấn <b>Ctrl + S</b>.</li>
-            <li class="step-item"><b>3. Trade Script bí mật:</b> Ở <i>7. Trade Script</i>, chọn người nhận, dán script và bấm <b>Đánh Giá &amp; Gửi Bí Mật</b> để chấm điểm &amp; gửi báo cáo riêng về 2 bên.</li>
-            <li class="step-item"><b>4. Chat toàn khu vực:</b> Ở <i>4. Chat Toàn Khu Vực</i>, chọn ngôn ngữ của bạn để tự dịch tin nhắn nước ngoài.</li>
+            <li class="step-item"><b>1. Chat riêng tư từ danh sách Online:</b> Ở <i>4. Chat Toàn Khu Vực</i>, bấm vào 1 người ở danh sách Online bên trái để tách ra khung <b>Chat Riêng Tư</b> riêng.</li>
+            <li class="step-item"><b>2. Chọn bài test:</b> Ở <i>2. Script Hub</i>, chọn <code>slash-power-test.user.js</code> hoặc <code>slash-accuracy-test.user.js</code> rồi bấm <b>Copy Mẫu</b>.</li>
+            <li class="step-item"><b>3. Trade Script bí mật:</b> Ở <i>7. Trade Script</i>, chọn người nhận, dán script và bấm <b>Đánh Giá &amp; Gửi Bí Mật</b>.</li>
+            <li class="step-item"><b>4. Cài Tampermonkey:</b> Tạo script mới → dán mã → nhấn <b>Ctrl + S</b>.</li>
           </ul>
         </div>
 
         <div class="card">
           <span class="tag">// HỎI ĐÁP THƯỜNG GẶP (FAQ)</span>
-          <input class="field" id="faqSearchInput" placeholder="Tìm câu hỏi (trade script, bí mật, chấm điểm, dịch, github)...">
+          <input class="field" id="faqSearchInput" placeholder="Tìm câu hỏi (online, chat riêng, test, trade, github)...">
 
           <div class="faq-list" id="faqList">
+            <div class="faq-item" data-q="danh sách online chat riêng tư tách khung">
+              <div class="faq-q">Q: Làm sao tách chat riêng tư khi chọn người đang online?</div>
+              <div class="faq-a">A: Vào <i>4. Chat Toàn Khu Vực</i>, bấm chọn người cần nhắn ở danh sách bên trái — hệ thống tự mở khung <b>Chat Riêng Tư</b> tách biệt với chat chung và lưu tin riêng từng người.</div>
+            </div>
             <div class="faq-item" data-q="trade script chấm điểm bí mật ngon lỏm">
               <div class="faq-q">Q: Khu Trade Script chấm điểm và gửi bí mật hoạt động thế nào?</div>
-              <div class="faq-a">A: Khi bấm <b>Đánh Giá &amp; Gửi Bí Mật</b>, bộ chấm cục bộ soi cấu trúc/nhịp code để xếp loại <b>Ngon / Khá / Lỏm</b> kèm điểm <code>/100</code>, rồi đẩy báo cáo vào hộp thư bí mật riêng của bạn và người nhận (mặc định che/ẩn nội dung tới khi bấm mở xem từng bên).</div>
-            </div>
-            <div class="faq-item" data-q="test sức mạnh độ chính xác chém">
-              <div class="faq-q">Q: Test Sức Mạnh và Test Độ Chính Xác Chém đo gì?</div>
-              <div class="faq-a">A: Đo nhịp/độ trễ chém và độ lệch góc/tâm so với vùng tham chiếu trên trình duyệt.</div>
-            </div>
-            <div class="faq-item" data-q="dịch ngôn ngữ nước ngoài chat toàn khu vực">
-              <div class="faq-q">Q: Chat Toàn Khu Vực dịch sang tiếng nước khác thế nào?</div>
-              <div class="faq-a">A: Chọn ngôn ngữ của bạn ở ô <b>Ngôn ngữ của bạn</b> — các tin nhắn khác ngôn ngữ sẽ hiển thị bản dịch bên dưới hoặc bấm <b>Dịch lại</b>.</div>
+              <div class="faq-a">A: Chấm điểm tự động trên trình duyệt và gửi báo cáo bí mật riêng vào hộp thư của bạn và người nhận (có nút mở/khóa xem từng bên).</div>
             </div>
             <div class="faq-item" data-q="github pages index.html trắng tên file">
               <div class="faq-q">Q: Đưa lên GitHub Pages cần chú ý gì?</div>
@@ -331,7 +370,7 @@
     </div>
   </section>
 
-  <!-- KHU 7: TRADE SCRIPT (CHỌN NGƯỜI SHARE + CHẤM ĐIỂM NGON/LỎM + GỬI BÍ MẬT 2 BÊN) -->
+  <!-- KHU 7: TRADE SCRIPT -->
   <section class="zone-panel" id="zone-trade-zone">
     <div class="wrap">
       <div class="grid2">
@@ -384,6 +423,12 @@
   function copyText(txt, label) {
     navigator.clipboard?.writeText(txt).then(() => showToast('Đã copy ' + label), () => showToast(label));
   }
+  function escapeHtml(s) {
+    return String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
 
   // Chuyển khu
   const zoneBtns = [...document.querySelectorAll('.zone-btn')];
@@ -397,7 +442,7 @@
     el.addEventListener('click', (e) => { e.preventDefault(); openZone(el.dataset.openZone); });
   });
 
-  // Mẫu script Khu 2
+  // Khu 2: Script Hub
   function makePowerTestSample() {
     return `// ==UserScript==
 // @name         Slash Power & Cadence Test
@@ -598,13 +643,6 @@
   const scriptChatLog = document.getElementById('scriptChatLog');
   const scriptChatInput = document.getElementById('scriptChatInput');
 
-  function escapeHtml(s) {
-    return String(s ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
-  }
-
   function appendScriptMsg(role, who, text) {
     const d = document.createElement('div');
     d.className = 'msg ' + role;
@@ -623,14 +661,145 @@
   document.getElementById('sendScriptChatBtn').addEventListener('click', sendScriptChat);
   scriptChatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendScriptChat(); } });
 
-  // Khu 4: Chat toàn khu vực + tự dịch
+  // Khu 4: Chat toàn khu vực + Danh sách Online + Tách Chat Riêng Tư (DM)
   const globalChatLog = document.getElementById('globalChatLog');
   const globalNickInput = document.getElementById('globalNickInput');
   const globalMsgInput = document.getElementById('globalMsgInput');
   const myLangSelect = document.getElementById('myLangSelect');
 
+  const onlineUsersList = document.getElementById('onlineUsersList');
+  const onlineCount = document.getElementById('onlineCount');
+  const newOnlineNick = document.getElementById('newOnlineNick');
+  const tabRoomGlobal = document.getElementById('tabRoomGlobal');
+  const tabRoomDm = document.getElementById('tabRoomDm');
+  const dmPeerLabel = document.getElementById('dmPeerLabel');
+  const roomGlobalBox = document.getElementById('roomGlobalBox');
+  const roomDmBox = document.getElementById('roomDmBox');
+  const dmHeaderNote = document.getElementById('dmHeaderNote');
+  const dmChatLog = document.getElementById('dmChatLog');
+  const dmMsgInput = document.getElementById('dmMsgInput');
+
   const STORAGE_KEY = 'vortex_global_chat_v2';
   const LANG_STORAGE_KEY = 'vortex_user_lang_v2';
+  const DM_STORAGE_KEY = 'vortex_private_dms_v1';
+
+  let onlineUsers = [
+    { nick: 'Kenji_JP', lang: 'ja', online: true },
+    { nick: 'MinJun_KR', lang: 'ko', online: true },
+    { nick: 'Alex_EN', lang: 'en', online: true },
+    { nick: 'Sora_JP', lang: 'ja', online: true }
+  ];
+
+  let selectedDmPeer = null;
+  let dmThreads = {};
+  try {
+    const savedDm = JSON.parse(localStorage.getItem(DM_STORAGE_KEY) || 'null');
+    if (savedDm && typeof savedDm === 'object') dmThreads = savedDm;
+  } catch {}
+
+  function saveDms() {
+    try { localStorage.setItem(DM_STORAGE_KEY, JSON.stringify(dmThreads)); } catch {}
+  }
+
+  function setRoomMode(mode) {
+    const isDm = mode === 'dm' && !!selectedDmPeer;
+    roomGlobalBox.style.display = isDm ? 'none' : '';
+    roomDmBox.style.display = isDm ? '' : 'none';
+    tabRoomGlobal.classList.toggle('primary', !isDm);
+    tabRoomGlobal.classList.toggle('cyan', isDm);
+    tabRoomDm.classList.toggle('primary', isDm);
+    tabRoomDm.classList.toggle('cyan', !isDm);
+  }
+
+  function renderOnlineList() {
+    const activeUsers = onlineUsers.filter(u => u.online);
+    onlineCount.textContent = String(activeUsers.length);
+    onlineUsersList.innerHTML = '';
+
+    for (const u of onlineUsers) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'online-user' + (selectedDmPeer === u.nick ? ' active' : '');
+      btn.innerHTML =
+        `<span><span class="dot ${u.online ? '' : 'off'}"></span><b>${escapeHtml(u.nick)}</b></span>` +
+        `<span style="font-size:11px;color:#a5f3fc">${u.online ? 'Chat riêng' : 'Offline'}</span>`;
+
+      btn.addEventListener('click', () => {
+        if (!u.online) u.online = true;
+        selectedDmPeer = u.nick;
+        if (!dmThreads[selectedDmPeer]) {
+          dmThreads[selectedDmPeer] = [
+            { who: selectedDmPeer, text: `Xin chào, đây là khung chat riêng tư với ${selectedDmPeer}.`, isSelf: false }
+          ];
+          saveDms();
+        }
+        dmPeerLabel.textContent = selectedDmPeer;
+        dmHeaderNote.innerHTML = `Khung chat riêng tư đã tách với: <b>${escapeHtml(selectedDmPeer)}</b>`;
+        renderOnlineList();
+        renderDmChat();
+        setRoomMode('dm');
+        showToast('Đã mở chat riêng tư với ' + selectedDmPeer);
+      });
+
+      onlineUsersList.appendChild(btn);
+    }
+  }
+
+  function renderDmChat() {
+    dmChatLog.innerHTML = '';
+    if (!selectedDmPeer) return;
+    const list = dmThreads[selectedDmPeer] || [];
+    for (const m of list) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + (m.isSelf ? 'user' : 'bot');
+      div.innerHTML = `<span class="msg-meta"><span>${escapeHtml(m.who)}</span><span>DM</span></span>` + escapeHtml(m.text);
+      dmChatLog.appendChild(div);
+    }
+    dmChatLog.scrollTop = dmChatLog.scrollHeight;
+  }
+
+  function sendDmMessage() {
+    if (!selectedDmPeer) {
+      showToast('Chọn 1 người ở danh sách Online trước đã');
+      return;
+    }
+    const text = (dmMsgInput.value || '').trim();
+    if (!text) return;
+    const myNick = ((globalNickInput.value || '').trim() || 'Tune');
+    if (!dmThreads[selectedDmPeer]) dmThreads[selectedDmPeer] = [];
+    dmThreads[selectedDmPeer].push({ who: myNick, text, isSelf: true });
+    dmMsgInput.value = '';
+    saveDms();
+    renderDmChat();
+  }
+
+  document.getElementById('sendDmBtn').addEventListener('click', sendDmMessage);
+  dmMsgInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      sendDmMessage();
+    }
+  });
+  document.getElementById('closeDmBtn').addEventListener('click', () => setRoomMode('global'));
+  tabRoomGlobal.addEventListener('click', () => setRoomMode('global'));
+  tabRoomDm.addEventListener('click', () => {
+    if (!selectedDmPeer) {
+      showToast('Bấm chọn 1 người ở danh sách Online để tách chat riêng tư');
+      return;
+    }
+    setRoomMode('dm');
+  });
+
+  document.getElementById('addOnlineUserBtn').addEventListener('click', () => {
+    const nick = (newOnlineNick.value || '').trim();
+    if (!nick) return;
+    if (!onlineUsers.some(x => x.nick.toLowerCase() === nick.toLowerCase())) {
+      onlineUsers.unshift({ nick, lang: 'en', online: true });
+    }
+    newOnlineNick.value = '';
+    renderOnlineList();
+    showToast('Đã thêm ' + nick + ' vào danh sách Online');
+  });
 
   const PHRASEBOOK = {
     'anyone here playing evowars?': {
@@ -806,7 +975,7 @@
 
   document.getElementById('copyDiscordBtn').addEventListener('click', () => copyText(DISCORD_URL, 'link Discord'));
 
-  // Khu 7: Trade Script (chọn người share + chấm điểm ngon/lỏm + gửi bí mật về 2 bên)
+  // Khu 7: Trade Script
   const tradeTargetSelect = document.getElementById('tradeTargetSelect');
   const tradeCustomName = document.getElementById('tradeCustomName');
   const secretTradeFeed = document.getElementById('secretTradeFeed');
@@ -973,6 +1142,7 @@
   });
 
   pickHub('power');
+  renderOnlineList();
   renderGlobalChat();
   renderTrades();
 </script>
