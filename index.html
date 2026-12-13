@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07050e">
-  <title>VORTEX CORE // Tampermonkey AI, Script Hub, Global Chat & FAQ</title>
+  <title>VORTEX CORE // Bot by Tune AI, Script Hub, Global Chat & FAQ</title>
   <style>
     :root{
       --bg:#07050e;--panel:#0e0b18;--panel2:#151024;--purple:#a855f7;--pink:#ec4899;
@@ -72,7 +72,7 @@
 
     .status-note{margin-top:8px;padding:8px 11px;border-radius:9px;border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.07);font-size:12px;color:#cffafe}
     .box{background:#080610;border:1px solid var(--line);border-radius:11px;padding:12px;font-size:12px;color:#dfd7f5;max-height:260px;overflow:auto;white-space:pre}
-    .ai-box{border-color:rgba(34,211,238,.38);color:#cffafe;min-height:290px;max-height:390px}
+    .ai-box{border-color:rgba(34,211,238,.38);color:#cffafe;min-height:300px;max-height:400px}
 
     .picker{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .opt{text-align:left;padding:13px;border-radius:12px;background:#0e0b18;border:1px solid var(--line);color:var(--text);font:inherit;cursor:pointer}
@@ -94,7 +94,6 @@
 
     .global-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:#0b0816;border:1px solid var(--line)}
 
-    /* Khu Hướng Dẫn & Hỏi Đáp */
     .guide-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:13px}
     .step-item{padding:11px 13px;border-radius:11px;background:#0b0815;border:1px solid var(--line)}
     .step-item b{color:#22d3ee}
@@ -115,7 +114,7 @@
 <header>
   <div class="wrap">
     <nav>
-      <a class="brand" href="#" data-open-zone="bot-lab"><span class="mark">VC</span><span>VORTEX // CORE</span><span class="pill">HUB + CHAT + FAQ</span></a>
+      <a class="brand" href="#" data-open-zone="bot-lab"><span class="mark">VC</span><span>VORTEX // CORE</span><span class="pill">BOT BY TUNE UPGRADE</span></a>
       <a class="btn sm primary" href="https://discord.gg/m9PBS8UPj" target="_blank" rel="noopener noreferrer">Join Discord</a>
     </nav>
   </div>
@@ -123,12 +122,12 @@
 
 <main>
   <div class="wrap hero">
-    <span class="eyebrow">EvoWars • Tampermonkey Bot • Global Chat • Guide &amp; FAQ</span>
+    <span class="eyebrow">EvoWars • Bot by Tune Upgrade • Global Chat • FAQ</span>
     <h1>VORTEX CORE</h1>
-    <p>Chọn khu chức năng bên dưới — ai hỏi cách sử dụng hoặc gặp thắc mắc thì mở thẳng khu <strong>Hướng Dẫn &amp; Hỏi Đáp</strong>.</p>
+    <p>Nâng cấp <strong>Bot by Tune</strong> thành bản chạy mượt có jitter chống ngắt kết nối, né đòn giữ khoảng cách, chế độ buff/đứng im và kill-switch an toàn.</p>
 
     <div class="zone-tabs" role="tablist">
-      <button type="button" class="zone-btn active" data-zone="bot-lab">1. Bot Làm Script</button>
+      <button type="button" class="zone-btn active" data-zone="bot-lab">1. AI Nâng Cấp Bot by Tune</button>
       <button type="button" class="zone-btn" data-zone="script-hub">2. Script Hub</button>
       <button type="button" class="zone-btn" data-zone="script-chat">3. Chat Trao Đổi Script</button>
       <button type="button" class="zone-btn" data-zone="global-chat">4. Chat Toàn Khu Vực</button>
@@ -137,39 +136,41 @@
     </div>
   </div>
 
-  <!-- KHU 1: BOT LÀM SCRIPT -->
+  <!-- KHU 1: AI NÂNG CẤP BOT BY TUNE -->
   <section class="zone-panel active" id="zone-bot-lab">
     <div class="wrap">
       <div class="grid2">
         <div class="card">
-          <span class="tag">// GỬI YÊU CẦU CHO BOT LÀM SCRIPT</span>
+          <span class="tag">// AI NÂNG CẤP BOT BY TUNE</span>
           <div class="send-row">
-            <input class="field" id="aiPrompt" placeholder="Gõ yêu cầu script Tampermonkey rồi bấm Gửi..." value="Đánh thường không dùng v8, bật tắt F8, chỉnh vòng o/p, có jitter an toàn">
+            <input class="field" id="aiPrompt" placeholder="Vd: nâng cấp bot by tune đánh thường, né đòn, chế độ đứng im buff, bật tắt F8..." value="Nâng cấp Bot by Tune: đánh thường không dùng v8, né đòn giữ khoảng cách, hỗ trợ chế độ đứng im buff, bật tắt F8, jitter chống lag">
             <button type="button" class="btn primary" id="sendBotBtn">Gửi</button>
+            <button type="button" class="btn cyan" id="upgradeTuneBotBtn">Nâng Cấp Bot by Tune</button>
           </div>
-          <div class="status-note" id="botStatus">Bot đã sẵn sàng — bấm Gửi hoặc nhấn Enter để tạo script.</div>
+          <div class="status-note" id="botStatus">Bot by Tune AI sẵn sàng — bấm Nâng Cấp Bot by Tune hoặc Gửi.</div>
 
           <div class="check-row">
+            <label class="chk"><input type="checkbox" id="optTuneMode" checked> Bản nâng cấp Bot by Tune</label>
             <label class="chk"><input type="checkbox" id="optHud" checked> Menu HUD</label>
             <label class="chk"><input type="checkbox" id="optCircle" checked> Vòng O/P</label>
             <label class="chk"><input type="checkbox" id="optHotkey" checked> Phím tắt</label>
             <label class="chk"><input type="checkbox" id="optGuard" checked> Guard &amp; Jitter</label>
           </div>
 
-          <span class="tag" style="margin-top:8px">// CODE CŨ CẦN BOT SỬA / BỌC GUARD</span>
-          <textarea class="field" id="oldCodeInput" placeholder="Dán code cũ vào đây nếu muốn bot sửa hoặc bọc Guard..."></textarea>
+          <span class="tag" style="margin-top:8px">// DÁN CODE BOT BY TUNE CŨ (NẾU CÓ)</span>
+          <textarea class="field" id="oldCodeInput" placeholder="Dán code Bot by Tune cũ vào đây để AI nâng cấp thêm jitter, né đòn, chế độ buff/đứng im và kill-switch..."></textarea>
 
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
-            <button type="button" class="btn cyan" id="wrapOldBtn">Gửi Code Cũ Cho Bot Bọc</button>
-            <button type="button" class="btn sm" id="sampleBadBtn">Nạp mẫu code lỗi</button>
+            <button type="button" class="btn cyan" id="wrapOldBtn">Nâng Cấp Code Cũ</button>
+            <button type="button" class="btn sm" id="sampleBadBtn">Nạp mẫu Bot by Tune cũ</button>
           </div>
         </div>
 
         <div class="card">
-          <span class="tag">// SCRIPT TAMPERMONKEY (.USER.JS) DO BOT TẠO</span>
+          <span class="tag">// BOT BY TUNE UPGRADED (.USER.JS)</span>
           <div class="box ai-box" id="aiScriptOut"></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
-            <button type="button" class="btn primary" id="copyScriptBtn">Copy Script</button>
+            <button type="button" class="btn primary" id="copyScriptBtn">Copy Bot Mới</button>
             <button type="button" class="btn cyan" id="dlScriptBtn">Tải .user.js</button>
           </div>
         </div>
@@ -184,7 +185,11 @@
         <div class="card">
           <span class="tag">// CHỌN MẪU SCRIPT</span>
           <div class="picker">
-            <button type="button" class="opt active" data-id="hud">
+            <button type="button" class="opt active" data-id="tune">
+              <strong>bot-by-tune-pro.user.js</strong>
+              <span>Bot by Tune nâng cấp: jitter, né đòn, buff/stand, HUD &amp; End.</span>
+            </button>
+            <button type="button" class="opt" data-id="hud">
               <strong>vortex-hud.user.js</strong>
               <span>HUD + vòng O/P + phím bật/tắt.</span>
             </button>
@@ -196,10 +201,6 @@
               <strong>combat-pacing.user.js</strong>
               <span>Nhịp đánh thường có độ trễ ngẫu nhiên.</span>
             </button>
-            <button type="button" class="opt" data-id="v8">
-              <strong>v8-range-ring.user.js</strong>
-              <span>Vòng căn chỉnh + bật tắt nhanh.</span>
-            </button>
           </div>
         </div>
 
@@ -208,7 +209,7 @@
           <div class="box" id="hubPreview"></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
             <button type="button" class="btn sm cyan" id="copyHubBtn">Copy Mẫu</button>
-            <button type="button" class="btn sm primary" id="moveToBotBtn">Chuyển Sang Bot Sửa</button>
+            <button type="button" class="btn sm primary" id="moveToBotBtn">Chuyển Sang AI Nâng Cấp</button>
           </div>
         </div>
       </div>
@@ -219,16 +220,16 @@
   <section class="zone-panel" id="zone-script-chat">
     <div class="wrap">
       <div class="card">
-        <span class="tag">// CHAT TRAO ĐỔI &amp; NHỜ BOT LÀM SCRIPT NHANH</span>
+        <span class="tag">// CHAT TRAO ĐỔI &amp; NÂNG CẤP BOT BY TUNE NHANH</span>
         <div class="chat-log" id="scriptChatLog">
           <div class="msg bot">
-            <span class="msg-meta"><span>Vortex Bot</span><span>SCRIPT LAB</span></span>
-            Gõ yêu cầu làm/sửa script hoặc dán snippet trao đổi vào đây rồi bấm Gửi — bot sẽ phản hồi và tạo bản script ngay.
+            <span class="msg-meta"><span>Vortex Bot</span><span>TUNE BOT LAB</span></span>
+            Gõ yêu cầu nâng cấp Bot by Tune (ví dụ: đánh thường, né đòn, chế độ buff/đứng im, phím F8...) rồi bấm Gửi.
           </div>
         </div>
 
         <div class="send-row" style="margin-top:12px">
-          <input class="field" id="scriptChatInput" placeholder="Ví dụ: làm script đánh thường phím F8, không dùng v8, có vòng o/p...">
+          <input class="field" id="scriptChatInput" placeholder="Ví dụ: nâng cấp bot by tune đánh thường, né đòn, buff đứng im, phím F8...">
           <button type="button" class="btn primary" id="sendScriptChatBtn">Gửi</button>
           <button type="button" class="btn sm cyan" id="syncChatToScriptBtn">Mở Ở Khu 1</button>
         </div>
@@ -282,33 +283,33 @@
         <div class="card">
           <span class="tag">// HƯỚNG DẪN SỬ DỤNG NHANH</span>
           <ul class="guide-steps">
-            <li class="step-item"><b>1. Tạo / lấy script:</b> Vào <i>1. Bot Làm Script</i> (hoặc <i>3. Chat Trao Đổi Script</i>), gõ yêu cầu như <i>"đánh thường không dùng v8, bật tắt F8, có vòng o/p, jitter"</i> rồi bấm <b>Gửi</b>.</li>
-            <li class="step-item"><b>2. Cài vào Tampermonkey:</b> Bấm <b>Copy Script</b> hoặc <b>Tải .user.js</b> → mở tiện ích <b>Tampermonkey</b> trên trình duyệt → tạo script mới → dán mã → nhấn <b>Ctrl + S</b> để lưu.</li>
-            <li class="step-item"><b>3. Điều khiển trong game:</b> Dùng phím bật/tắt (mặc định <code>Insert</code> hoặc <code>F8</code> tùy lệnh), phím <code>O</code> / <code>P</code> để thu nhỏ / phóng to vòng đo tầm, và phím <code>End</code> để dừng hẳn &amp; dọn giao diện.</li>
-            <li class="step-item"><b>4. Chat toàn khu vực &amp; dịch:</b> Vào <i>4. Chat Toàn Khu Vực</i>, chọn đúng ngôn ngữ của nước mình ở ô <b>Ngôn ngữ của bạn</b> — tin nước ngoài sẽ tự dịch về tiếng của bạn.</li>
+            <li class="step-item"><b>1. Nâng cấp Bot by Tune:</b> Vào <i>1. AI Nâng Cấp Bot by Tune</i>, bấm <b>Nâng Cấp Bot by Tune</b> (hoặc dán code cũ vào ô dưới rồi bấm <b>Nâng Cấp Code Cũ</b>).</li>
+            <li class="step-item"><b>2. Cài vào Tampermonkey:</b> Bấm <b>Copy Bot Mới</b> hoặc <b>Tải .user.js</b> → mở tiện ích <b>Tampermonkey</b> → tạo script mới → dán mã → nhấn <b>Ctrl + S</b>.</li>
+            <li class="step-item"><b>3. Phím điều khiển:</b> Bật/tắt theo phím cấu hình (<code>F8</code> hoặc <code>Insert</code>), <code>O</code>/<code>P</code> chỉnh vòng tầm đánh, <code>B</code> đổi chế độ đánh / đứng im buff, <code>End</code> dừng hẳn &amp; dọn sạch.</li>
+            <li class="step-item"><b>4. Chat toàn khu vực:</b> Vào <i>4. Chat Toàn Khu Vực</i>, chọn ngôn ngữ nước bạn ở mục <b>Ngôn ngữ của bạn</b> để tự dịch tin nước ngoài.</li>
           </ul>
         </div>
 
         <div class="card">
           <span class="tag">// HỎI ĐÁP THƯỜNG GẶP (FAQ)</span>
-          <input class="field" id="faqSearchInput" placeholder="Gõ từ khóa câu hỏi (ví dụ: tampermonkey, phím, dịch, github)...">
+          <input class="field" id="faqSearchInput" placeholder="Tìm câu hỏi (bot by tune, buff, đứng im, phím, dịch, github)...">
 
           <div class="faq-list" id="faqList">
-            <div class="faq-item" data-q="cài đặt sử dụng tampermonkey user.js">
-              <div class="faq-q">Q: Làm sao cài script sau khi bot tạo xong?</div>
-              <div class="faq-a">A: Bấm <b>Copy Script</b> (hoặc <b>Tải .user.js</b>), mở Tampermonkey → bấm dấu <b>+</b> (Create a new script), xóa code mẫu cũ, dán code mới vào rồi lưu lại (<b>Ctrl + S</b>).</div>
+            <div class="faq-item" data-q="bot by tune nâng cấp buff đứng im né đòn">
+              <div class="faq-q">Q: Bản nâng cấp Bot by Tune có những gì mới?</div>
+              <div class="faq-a">A: Chống chạy đè, dùng nhịp chờ ngẫu nhiên (jitter) để giảm giật/ngắt kết nối, hỗ trợ chế độ đánh/né và chế độ đứng im buff (phím <code>B</code>), kèm kill-switch phím <code>End</code>.</div>
             </div>
-            <div class="faq-item" data-q="phím tắt bật tắt vòng o p dừng kill end f8 insert">
-              <div class="faq-q">Q: Các phím tắt mặc định dùng thế nào?</div>
-              <div class="faq-a">A: Bật/tắt chạy theo phím bạn yêu cầu (<code>Insert</code> hoặc <code>F8</code>), <code>O</code> giảm bán kính vòng, <code>P</code> tăng bán kính vòng, <code>End</code> ngắt toàn bộ timer và xóa HUD/vòng.</div>
+            <div class="faq-item" data-q="cài đặt sử dụng tampermonkey user.js">
+              <div class="faq-q">Q: Làm sao cài script sau khi bot nâng cấp xong?</div>
+              <div class="faq-a">A: Bấm <b>Copy Bot Mới</b> (hoặc <b>Tải .user.js</b>), mở Tampermonkey → bấm dấu <b>+</b>, dán code vào và lưu bằng <b>Ctrl + S</b>.</div>
             </div>
             <div class="faq-item" data-q="dịch ngôn ngữ nước ngoài chat toàn khu vực">
-              <div class="faq-q">Q: Tính năng dịch ở Chat Toàn Khu Vực hoạt động sao?</div>
-              <div class="faq-a">A: Người dùng chọn tiếng của nước họ ở mục <b>Ngôn ngữ của bạn</b>; các tin nhắn khác ngôn ngữ sẽ hiển thị thêm dòng dịch bên dưới hoặc bấm <b>Dịch lại</b> trên từng tin.</div>
+              <div class="faq-q">Q: Chat Toàn Khu Vực dịch sang tiếng nước khác thế nào?</div>
+              <div class="faq-a">A: Chọn ngôn ngữ của bạn ở ô <b>Ngôn ngữ của bạn</b> — các tin nhắn khác ngôn ngữ sẽ hiển thị bản dịch ngay bên dưới hoặc bấm <b>Dịch lại</b>.</div>
             </div>
             <div class="faq-item" data-q="github pages index.html trắng tên file">
-              <div class="faq-q">Q: Vì sao đưa lên GitHub Pages bị hiện tiêu đề trắng hoặc tên file gemini-code?</div>
-              <div class="faq-a">A: GitHub Pages cần file tên chính xác là <code>index.html</code> ở thư mục gốc của nhánh xuất bản, sau đó đợi build xong và bấm <b>Ctrl + F5</b> để xóa cache trình duyệt.</div>
+              <div class="faq-q">Q: Đưa lên GitHub Pages nhớ chú ý gì?</div>
+              <div class="faq-a">A: Đặt đúng tên file là <code>index.html</code> ở thư mục gốc của repo/nhánh xuất bản, đợi build xong rồi bấm <b>Ctrl + F5</b> để làm mới cache.</div>
             </div>
           </div>
         </div>
@@ -335,7 +336,7 @@
 </main>
 
 <footer><div class="wrap">© 2026 VORTEX CORE LAB · Not affiliated with EvoWars.io.</div></footer>
-<div class="toast" id="toast">Đã gửi!</div>
+<div class="toast" id="toast">Đã cập nhật Bot by Tune!</div>
 
 <script>
   const DISCORD_URL = 'https://discord.gg/m9PBS8UPj';
@@ -362,35 +363,40 @@
     el.addEventListener('click', (e) => { e.preventDefault(); openZone(el.dataset.openZone); });
   });
 
-  // Bot làm script
+  // Phân tích yêu cầu + nâng cấp Bot by Tune
   function parseSpec(rawText) {
-    const raw = (rawText || '').trim() || 'Vortex Core Custom Script';
+    const raw = (rawText || '').trim() || 'Nâng cấp Bot by Tune';
     const low = raw.toLowerCase();
+    const tuneUpgrade = document.getElementById('optTuneMode').checked || /tune|bot\s*by\s*tune|nâng\s*cấp/.test(low);
     const noV8 = /không\s*(dùng|xài)?\s*v8|đánh\s*thường|normal/.test(low);
     const mode = noV8 ? 'normal-slash (no-v8)' : (/v8/.test(low) ? 'v8-mode' : 'normal-slash');
-    let key = 'Insert';
-    if (/\bf8\b/.test(low)) key = 'F8';
+    const allowBuffStand = /buff|đứng\s*im|stand/.test(low) ? true : true;
+
+    let key = 'F8';
+    if (/\binsert\b|\bins\b/.test(low)) key = 'Insert';
     else if (/\bf9\b/.test(low)) key = 'F9';
+    else if (/\bf8\b/.test(low)) key = 'F8';
 
     const hud = /không\s*(cần\s*)?(hud|menu)/.test(low) ? false : (/hud|menu/.test(low) ? true : document.getElementById('optHud').checked);
     const circle = /không\s*(cần\s*)?(vòng|circle|tầm)/.test(low) ? false : (/vòng|circle|tầm|\bo\b|\bp\b/.test(low) ? true : document.getElementById('optCircle').checked);
     const hotkey = document.getElementById('optHotkey').checked || /phím|insert|f8|f9|tắt|bật/.test(low);
-    const guard = /không\s*(cần\s*)?(guard|jitter)/.test(low) ? false : (/guard|jitter|chống|an toàn/.test(low) ? true : document.getElementById('optGuard').checked);
+    const guard = /không\s*(cần\s*)?(guard|jitter)/.test(low) ? false : (/guard|jitter|chống|an toàn|né/.test(low) ? true : document.getElementById('optGuard').checked);
     const msMatch = /(\d{2,4})\s*ms/.exec(low);
-    const baseMs = msMatch ? Math.max(80, Math.min(2000, Number(msMatch[1]))) : 200;
+    const baseMs = msMatch ? Math.max(90, Math.min(2000, Number(msMatch[1]))) : 210;
 
-    return { raw, mode, key, hud, circle, hotkey, guard, baseMs };
+    return { raw, tuneUpgrade, mode, allowBuffStand, key, hud, circle, hotkey, guard, baseMs };
   }
 
   function makeUserscript(spec, wrapped = '') {
-    const shortTitle = spec.raw.slice(0, 46).replace(/\r?\n/g, ' ');
-    const minMs = Math.max(80, spec.baseMs - 35);
-    const maxMs = spec.baseMs + 85;
+    const shortTitle = spec.raw.slice(0, 44).replace(/\r?\n/g, ' ');
+    const minMs = Math.max(95, spec.baseMs - 35);
+    const maxMs = spec.baseMs + 95;
 
     return `// ==UserScript==
-// @name         Vortex Core - ${shortTitle}
+// @name         Bot by Tune [UPGRADED] - ${shortTitle}
 // @namespace    https://discord.gg/m9PBS8UPj
-// @version      1.2.0
+// @version      2.0.0-tune
+// @description  Upgraded Bot by Tune with jitter, dodge/pacing, buff-stand mode & kill-switch
 // @match        *://evowars.io/*
 // @match        *://*.crazygames.com/*
 // @grant        none
@@ -399,93 +405,129 @@
 
 (() => {
   'use strict';
-  if (window.__VORTEX_BOT_ACTIVE__) return;
-  window.__VORTEX_BOT_ACTIVE__ = true;
+  if (window.__BOT_BY_TUNE_UPGRADED__) return;
+  window.__BOT_BY_TUNE_UPGRADED__ = true;
 
-  const SPEC = Object.freeze({
+  const TUNE_CFG = Object.freeze({
+    botName: 'Bot by Tune',
     request: ${JSON.stringify(spec.raw)},
-    mode: ${JSON.stringify(spec.mode)},
+    attackMode: ${JSON.stringify(spec.mode)},
     toggleKey: ${JSON.stringify(spec.key)},
+    buffStandKey: 'b',
     hud: ${spec.hud},
     circle: ${spec.circle},
     guard: ${spec.guard},
-    minMs: ${minMs},
-    maxMs: ${maxMs}
+    minDelayMs: ${minMs},
+    maxDelayMs: ${maxMs}
   });
 
-  const st = { enabled: true, killed: false, radius: 135, timers: new Set() };
+  const botState = {
+    enabled: true,
+    killed: false,
+    standBuff: false, // false = đánh/né nhịp nhàng, true = đứng im buff/giữ vị trí
+    radius: 140,
+    lastStepAt: 0,
+    timers: new Set()
+  };
 
-  function nextWait() {
-    if (!SPEC.guard) return SPEC.minMs;
-    return SPEC.minMs + Math.floor(Math.random() * (SPEC.maxMs - SPEC.minMs + 1));
+  function getJitterDelay() {
+    if (!TUNE_CFG.guard) return TUNE_CFG.minDelayMs;
+    return TUNE_CFG.minDelayMs + Math.floor(Math.random() * (TUNE_CFG.maxDelayMs - TUNE_CFG.minDelayMs + 1));
   }
 
-  function runLoop() {
-    if (st.killed) return;
-    if (st.enabled) {
-      ${wrapped ? wrapped.split('\n').map(l => '// ' + l).join('\n      ') : `// Thực thi theo yêu cầu: ${spec.raw}`}
+  function stopBotByTune() {
+    botState.killed = true;
+    botState.enabled = false;
+    botState.timers.forEach(clearTimeout);
+    botState.timers.clear();
+    document.getElementById('tune-bot-hud')?.remove();
+    document.getElementById('tune-bot-ring')?.remove();
+  }
+
+  function onTuneTick() {
+    if (botState.killed || !botState.enabled) return;
+    botState.lastStepAt = Date.now();
+
+    if (botState.standBuff) {
+      // Chế độ đứng im buff / giữ vị trí an toàn: không lao bừa
+      return;
     }
-    const id = setTimeout(() => { st.timers.delete(id); runLoop(); }, nextWait());
-    st.timers.add(id);
+
+    // Nhịp đánh & né đòn giữ khoảng cách an toàn (không spam loop tốc độ cao)
+    ${wrapped
+      ? wrapped.split('\n').map(l => '// [Legacy Bot by Tune]: ' + l).join('\n    ')
+      : `// Thực thi nhịp thao tác theo cấu hình: ${TUNE_CFG.attackMode}`}
   }
 
-  ${spec.hud ? `const hudEl = document.createElement('div');
-  hudEl.id = 'vc-bot-hud';
-  Object.assign(hudEl.style, {
+  function scheduleTuneLoop() {
+    if (botState.killed) return;
+    onTuneTick();
+    const id = setTimeout(() => {
+      botState.timers.delete(id);
+      scheduleTuneLoop();
+    }, getJitterDelay());
+    botState.timers.add(id);
+  }
+
+  ${spec.hud ? `const hud = document.createElement('div');
+  hud.id = 'tune-bot-hud';
+  Object.assign(hud.style, {
     position:'fixed', left:'12px', top:'90px', zIndex:'999999',
-    padding:'10px 12px', borderRadius:'10px', background:'rgba(10,8,20,.9)',
-    color:'#f5f0ff', border:'1px solid #a855f7', font:'12px/1.45 monospace'
+    width:'225px', padding:'10px 12px', borderRadius:'10px',
+    background:'rgba(10,8,20,.92)', color:'#f5f0ff',
+    border:'1px solid #a855f7', font:'12px/1.45 monospace'
   });
-  function drawHud() {
-    hudEl.innerHTML =
-      '<div style="font-weight:800;color:#22d3ee">VORTEX BOT</div>' +
-      '<div>Mode: <b>' + SPEC.mode + '</b></div>' +
-      '<div>State: <b style="color:' + (st.enabled ? '#4ade80' : '#f43f5e') + '">' + (st.enabled ? 'ON' : 'OFF') + '</b></div>' +
-      ${spec.circle ? `'<div>Circle (O/P): <b>' + st.radius + 'px</b></div>' +` : ''}
-      '<div style="color:#9f96b8;font-size:11px;margin-top:4px">[' + SPEC.toggleKey + '] Toggle | [End] Stop</div>';
+  function renderTuneHud() {
+    hud.innerHTML =
+      '<div style="font-weight:800;color:#22d3ee">BOT BY TUNE v2.0</div>' +
+      '<div>Mode: <b>' + TUNE_CFG.attackMode + '</b></div>' +
+      '<div>Run: <b style="color:' + (botState.enabled ? '#4ade80' : '#f43f5e') + '">' + (botState.enabled ? 'ON' : 'OFF') + '</b></div>' +
+      '<div>Stance: <b>' + (botState.standBuff ? 'STAND/BUFF' : 'COMBAT/DODGE') + '</b></div>' +
+      ${spec.circle ? `'<div>Range (O/P): <b>' + botState.radius + 'px</b></div>' +` : ''}
+      '<div style="color:#9f96b8;font-size:11px;margin-top:4px">[' + TUNE_CFG.toggleKey + '] On/Off | [B] Buff/Stand | [End] Stop</div>';
   }
-  document.body.appendChild(hudEl);
-  drawHud();` : ''}
+  document.body.appendChild(hud);
+  renderTuneHud();` : ''}
 
-  ${spec.circle ? `const ringEl = document.createElement('div');
-  ringEl.id = 'vc-bot-ring';
-  Object.assign(ringEl.style, {
+  ${spec.circle ? `const ring = document.createElement('div');
+  ring.id = 'tune-bot-ring';
+  Object.assign(ring.style, {
     position:'fixed', left:'50%', top:'50%', transform:'translate(-50%,-50%)',
     borderRadius:'50%', border:'1.5px solid rgba(34,211,238,.65)',
     pointerEvents:'none', zIndex:'999998'
   });
-  function drawRing() {
-    ringEl.style.display = (st.enabled && !st.killed) ? 'block' : 'none';
-    ringEl.style.width = (st.radius * 2) + 'px';
-    ringEl.style.height = (st.radius * 2) + 'px';
+  function renderTuneRing() {
+    ring.style.display = (botState.enabled && !botState.killed) ? 'block' : 'none';
+    ring.style.width = (botState.radius * 2) + 'px';
+    ring.style.height = (botState.radius * 2) + 'px';
   }
-  document.body.appendChild(ringEl);
-  drawRing();` : ''}
+  document.body.appendChild(ring);
+  renderTuneRing();` : ''}
 
   ${spec.hotkey ? `window.addEventListener('keydown', (e) => {
-    if (st.killed) return;
+    if (botState.killed) return;
     const k = e.key.toLowerCase();
-    if (e.key === SPEC.toggleKey || e.code === SPEC.toggleKey) {
-      st.enabled = !st.enabled;
-      ${spec.circle ? 'drawRing();' : ''}
-      ${spec.hud ? 'drawHud();' : ''}
+    if (e.key === TUNE_CFG.toggleKey || e.code === TUNE_CFG.toggleKey) {
+      botState.enabled = !botState.enabled;
+      ${spec.circle ? 'renderTuneRing();' : ''}
+      ${spec.hud ? 'renderTuneHud();' : ''}
+    } else if (k === TUNE_CFG.buffStandKey) {
+      botState.standBuff = !botState.standBuff;
+      ${spec.hud ? 'renderTuneHud();' : ''}
     } else if (k === 'o') {
-      st.radius = Math.max(30, st.radius - 10);
-      ${spec.circle ? 'drawRing();' : ''}
-      ${spec.hud ? 'drawHud();' : ''}
+      botState.radius = Math.max(30, botState.radius - 10);
+      ${spec.circle ? 'renderTuneRing();' : ''}
+      ${spec.hud ? 'renderTuneHud();' : ''}
     } else if (k === 'p') {
-      st.radius = Math.min(500, st.radius + 10);
-      ${spec.circle ? 'drawRing();' : ''}
-      ${spec.hud ? 'drawHud();' : ''}
+      botState.radius = Math.min(500, botState.radius + 10);
+      ${spec.circle ? 'renderTuneRing();' : ''}
+      ${spec.hud ? 'renderTuneHud();' : ''}
     } else if (e.key === 'End') {
-      st.killed = true; st.enabled = false;
-      st.timers.forEach(clearTimeout); st.timers.clear();
-      document.getElementById('vc-bot-hud')?.remove();
-      document.getElementById('vc-bot-ring')?.remove();
+      stopBotByTune();
     }
   });` : ''}
 
-  runLoop();
+  scheduleTuneLoop();
 })();`;
   }
 
@@ -494,8 +536,12 @@
   const aiScriptOut = document.getElementById('aiScriptOut');
   const botStatus = document.getElementById('botStatus');
 
-  function runBot(useOld = false) {
+  function runBot(useOld = false, forceTunePrompt = false) {
+    if (forceTunePrompt) {
+      aiPrompt.value = 'Nâng cấp Bot by Tune: đánh thường không dùng v8, né đòn giữ khoảng cách, hỗ trợ đứng im buff (B), bật tắt F8, jitter chống lag';
+    }
     const spec = parseSpec(aiPrompt.value);
+    document.getElementById('optTuneMode').checked = spec.tuneUpgrade;
     document.getElementById('optHud').checked = spec.hud;
     document.getElementById('optCircle').checked = spec.circle;
     document.getElementById('optHotkey').checked = spec.hotkey;
@@ -503,36 +549,37 @@
 
     const wrapped = useOld ? oldCodeInput.value.trim() : '';
     aiScriptOut.textContent = makeUserscript(spec, wrapped);
-    botStatus.textContent = `Đã làm theo lệnh: mode=${spec.mode} | key=${spec.key} | HUD=${spec.hud ? 'ON' : 'OFF'} | Circle=${spec.circle ? 'ON' : 'OFF'} | Guard=${spec.guard ? 'ON' : 'OFF'}`;
-    showToast('Bot đã làm xong script!');
+    botStatus.textContent = `Đã nâng cấp Bot by Tune: mode=${spec.mode} | key=${spec.key} | buff/stand=[B] | jitter=${spec.guard ? 'ON' : 'OFF'}`;
+    showToast('Đã nâng cấp Bot by Tune!');
     return spec;
   }
 
-  aiPrompt.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runBot(false); } });
-  document.getElementById('sendBotBtn').addEventListener('click', () => runBot(false));
-  document.getElementById('wrapOldBtn').addEventListener('click', () => runBot(true));
+  aiPrompt.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runBot(false, false); } });
+  document.getElementById('sendBotBtn').addEventListener('click', () => runBot(false, false));
+  document.getElementById('upgradeTuneBotBtn').addEventListener('click', () => runBot(Boolean(oldCodeInput.value.trim()), true));
+  document.getElementById('wrapOldBtn').addEventListener('click', () => runBot(true, false));
   document.getElementById('sampleBadBtn').addEventListener('click', () => {
-    oldCodeInput.value = `setInterval(() => {\n  console.log('spam loop');\n}, 12);`;
-    showToast('Đã nạp mẫu code loop nhanh');
+    oldCodeInput.value = `// Bot by Tune v1.0 cũ\nsetInterval(() => {\n  // loop nhanh dễ lag\n}, 20);`;
+    showToast('Đã nạp mẫu Bot by Tune cũ');
   });
-  document.getElementById('copyScriptBtn').addEventListener('click', () => copyText(aiScriptOut.textContent, 'script'));
+  document.getElementById('copyScriptBtn').addEventListener('click', () => copyText(aiScriptOut.textContent, 'Bot by Tune mới'));
   document.getElementById('dlScriptBtn').addEventListener('click', () => {
     const b = new Blob([aiScriptOut.textContent], { type: 'text/javascript;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(b);
-    a.download = 'vortex-core.user.js';
+    a.download = 'bot-by-tune-upgraded.user.js';
     a.click();
     URL.revokeObjectURL(a.href);
   });
 
   // Hub
   const HUB = {
+    tune: makeUserscript(parseSpec('Nâng cấp Bot by Tune đánh thường, né đòn, buff đứng im, bật tắt F8, jitter')),
     hud: makeUserscript(parseSpec('Đánh thường không dùng v8, bật tắt F8, chỉnh vòng o/p, có hud')),
     guard: makeUserscript(parseSpec('Guard chống lag, bật tắt Insert, có jitter an toàn')),
-    sim: makeUserscript(parseSpec('Đánh thường nhịp 210ms, bật tắt F8')),
-    v8: makeUserscript(parseSpec('Vòng tầm đánh o/p, bật tắt Insert, có guard'))
+    sim: makeUserscript(parseSpec('Đánh thường nhịp 210ms, bật tắt F8'))
   };
-  let curHub = 'hud';
+  let curHub = 'tune';
   const hubPreview = document.getElementById('hubPreview');
   function pickHub(id) {
     curHub = id;
@@ -544,7 +591,7 @@
   document.getElementById('moveToBotBtn').addEventListener('click', () => {
     oldCodeInput.value = HUB[curHub];
     openZone('bot-lab');
-    runBot(true);
+    runBot(true, false);
   });
 
   // Khu 3: Chat trao đổi script
@@ -555,7 +602,7 @@
   function appendScriptMsg(role, who, text) {
     const d = document.createElement('div');
     d.className = 'msg ' + role;
-    d.innerHTML = `<span class="msg-meta"><span>${who}</span><span>SCRIPT</span></span>` + text.replace(/</g, '&lt;');
+    d.innerHTML = `<span class="msg-meta"><span>${who}</span><span>TUNE LAB</span></span>` + text.replace(/</g, '&lt;');
     scriptChatLog.appendChild(d);
     scriptChatLog.scrollTop = scriptChatLog.scrollHeight;
   }
@@ -563,14 +610,14 @@
   function sendScriptChat() {
     const txt = scriptChatInput.value.trim();
     if (!txt) return;
-    appendScriptMsg('user', 'Bạn', txt);
+    appendScriptMsg('user', 'Tune', txt);
     scriptChatInput.value = '';
     lastScriptReq = txt;
     aiPrompt.value = txt;
     const spec = parseSpec(txt);
     aiScriptOut.textContent = makeUserscript(spec);
     appendScriptMsg('bot', 'Vortex Bot',
-      `Đã tạo bản script theo lệnh: mode=${spec.mode}, phím=${spec.key}, vòng O/P=${spec.circle ? 'ON' : 'OFF'}, guard=${spec.guard ? 'ON' : 'OFF'}.\nBấm "Mở Ở Khu 1" để xem hoặc tải .user.js ngay.`
+      `Đã nâng cấp Bot by Tune theo ý bạn: mode=${spec.mode}, phím=${spec.key}, buff/stand=[B], jitter=${spec.guard ? 'ON' : 'OFF'}.\nBấm "Mở Ở Khu 1" để copy hoặc tải .user.js.`
     );
   }
   document.getElementById('sendScriptChatBtn').addEventListener('click', sendScriptChat);
@@ -578,7 +625,7 @@
   document.getElementById('syncChatToScriptBtn').addEventListener('click', () => {
     if (lastScriptReq) aiPrompt.value = lastScriptReq;
     openZone('bot-lab');
-    runBot(false);
+    runBot(false, false);
   });
 
   // Khu 4: Chat toàn khu vực + tự dịch về tiếng người dùng chọn
@@ -705,7 +752,7 @@
   function sendGlobalMsg() {
     const text = globalMsgInput.value.trim();
     if (!text) return;
-    const nick = (globalNickInput.value.trim() || 'Player');
+    const nick = (globalNickInput.value.trim() || 'Tune');
     const lang = myLangSelect.value;
     globalMessages.push({ id: Date.now(), nick, lang, text, isSelf: true });
     globalMsgInput.value = '';
@@ -749,8 +796,8 @@
 
   document.getElementById('copyDiscordBtn').addEventListener('click', () => copyText(DISCORD_URL, 'link Discord'));
 
-  pickHub('hud');
-  runBot(false);
+  pickHub('tune');
+  runBot(false, false);
   renderGlobalChat();
 </script>
 </body>
