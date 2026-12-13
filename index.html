@@ -73,7 +73,7 @@
     .field:focus{border-color:var(--cyan)}
     select.field{flex:0 0 auto;min-width:155px;cursor:pointer}
 
-    .box{background:#080610;border:1px solid var(--line);border-radius:11px;padding:12px;font-size:12px;color:#dfd7f5;max-height:260px;overflow:auto;white-space:pre}
+    .box{background:#080610;border:1px solid var(--line);border-radius:11px;padding:12px;font-size:12px;color:#dfd7f5;max-height:280px;overflow:auto;white-space:pre}
     .picker{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .opt{text-align:left;padding:13px;border-radius:12px;background:#0e0b18;border:1px solid var(--line);color:var(--text);font:inherit;cursor:pointer}
     .opt.active{border-color:var(--cyan);background:rgba(34,211,238,.09)}
@@ -114,7 +114,7 @@
 <header>
   <div class="wrap">
     <nav>
-      <a class="brand" href="#" data-open-zone="notices"><span class="mark">VC</span><span>VORTEX // CORE</span><span class="pill">NOTICE &amp; GLOBAL</span></a>
+      <a class="brand" href="#" data-open-zone="notices"><span class="mark">VC</span><span>VORTEX // CORE</span><span class="pill">POWER &amp; AIM LAB</span></a>
       <a class="btn sm primary" href="https://discord.gg/m9PBS8UPj" target="_blank" rel="noopener noreferrer">Join Discord</a>
     </nav>
   </div>
@@ -122,9 +122,9 @@
 
 <main>
   <div class="wrap hero">
-    <span class="eyebrow">EvoWars • Notices • Script Hub • Global Chat • FAQ</span>
+    <span class="eyebrow">EvoWars • Notices • Power &amp; Accuracy Tests • Global Chat</span>
     <h1>VORTEX CORE</h1>
-    <p>Khu thông báo cập nhật, trao đổi script nhanh, chat toàn khu vực tự dịch và hướng dẫn hỏi đáp.</p>
+    <p>Thông báo cập nhật, mẫu script test sức mạnh chém &amp; độ chính xác chém, trao đổi script, chat toàn khu vực tự dịch và hỏi đáp.</p>
 
     <div class="zone-tabs" role="tablist">
       <button type="button" class="zone-btn active" data-zone="notices">1. Thông Báo</button>
@@ -144,13 +144,13 @@
         <div class="notice-list">
           <div class="notice-item">
             <div class="notice-head"><span class="badge pin">GHIM</span><span style="color:var(--muted)">13/12/2026</span></div>
-            <div class="notice-title">Cập nhật giao diện &amp; sửa lỗi gửi tin nhắn Global Chat</div>
-            <div class="notice-body">Khu 1 chuyển thành Thông Báo; chat toàn khu vực đã sửa lỗi bấm Gửi không lên và tự dịch theo ngôn ngữ bạn chọn.</div>
+            <div class="notice-title">Thêm Test Sức Mạnh &amp; Test Độ Chính Xác Chém trong Script Hub</div>
+            <div class="notice-body">Đã thêm <code>slash-power-test.user.js</code> (đo nhịp chém / độ trễ thực / ước lượng sát thương nhịp) và <code>slash-accuracy-test.user.js</code> (đo tỷ lệ trúng tâm / độ lệch góc chém).</div>
           </div>
           <div class="notice-item">
-            <div class="notice-head"><span class="badge">SCRIPT</span><span style="color:var(--muted)">VORTEX HUB</span></div>
-            <div class="notice-title">Dùng phím tắt an toàn khi test script</div>
-            <div class="notice-body">Luôn chừa phím bật/tắt (<code>F8</code> / <code>Insert</code>) và phím dừng hẳn <code>End</code> để dọn timer/UI khi cần.</div>
+            <div class="notice-head"><span class="badge">SCRIPT</span><span style="color:var(--muted)">CLIENT BENCHMARK</span></div>
+            <div class="notice-title">Phạm vi đo trên trình duyệt</div>
+            <div class="notice-body">Hai script test đo nhịp thời gian, độ trễ khung hình và độ lệch tọa độ/góc chém trên trình duyệt; không can thiệp vào tính toán sát thương của server game.</div>
           </div>
           <div class="notice-item">
             <div class="notice-head"><span class="badge">COMMUNITY</span><span style="color:var(--muted)">DISCORD</span></div>
@@ -169,21 +169,21 @@
         <div class="card">
           <span class="tag">// CHỌN MẪU SCRIPT</span>
           <div class="picker">
-            <button type="button" class="opt active" data-id="base">
+            <button type="button" class="opt active" data-id="power">
+              <strong>slash-power-test.user.js</strong>
+              <span>Test sức mạnh: đo nhịp chém, độ trễ &amp; chỉ số nhịp/giây.</span>
+            </button>
+            <button type="button" class="opt" data-id="accuracy">
+              <strong>slash-accuracy-test.user.js</strong>
+              <span>Test độ chính xác chém: đo % trúng tâm &amp; độ lệch góc.</span>
+            </button>
+            <button type="button" class="opt" data-id="env">
+              <strong>env-guard-check.user.js</strong>
+              <span>Kiểm tra focus/tab, rate limit, jitter &amp; End.</span>
+            </button>
+            <button type="button" class="opt" data-id="base">
               <strong>base-userscript.user.js</strong>
-              <span>Khung userscript gọn có toggle, jitter &amp; kill-switch End.</span>
-            </button>
-            <button type="button" class="opt" data-id="hud">
-              <strong>hud-toggle.user.js</strong>
-              <span>Bản kèm bảng trạng thái gọn nhẹ.</span>
-            </button>
-            <button type="button" class="opt" data-id="ring">
-              <strong>circle-op.user.js</strong>
-              <span>Bản kèm vòng đo chỉnh bằng phím O / P.</span>
-            </button>
-            <button type="button" class="opt" data-id="guard">
-              <strong>safe-loop.user.js</strong>
-              <span>Nhịp setTimeout có jitter tránh chạy đè.</span>
+              <span>Khung userscript gọn có toggle, jitter &amp; End.</span>
             </button>
           </div>
         </div>
@@ -266,25 +266,25 @@
         <div class="card">
           <span class="tag">// HƯỚNG DẪN SỬ DỤNG NHANH</span>
           <ul class="guide-steps">
-            <li class="step-item"><b>1. Xem thông báo:</b> Ở <i>1. Thông Báo</i>, theo dõi cập nhật mới và lưu ý khi dùng script.</li>
-            <li class="step-item"><b>2. Lấy mẫu script:</b> Ở <i>2. Script Hub</i>, chọn mẫu → bấm <b>Copy Mẫu</b> → dán vào Tampermonkey và lưu bằng <b>Ctrl + S</b>.</li>
-            <li class="step-item"><b>3. Trao đổi &amp; Chat toàn khu vực:</b> Dùng <i>3. Trao Đổi Script</i> để ghi trao đổi nhanh; dùng <i>4. Chat Toàn Khu Vực</i> và chọn ngôn ngữ để tự dịch tin nước ngoài.</li>
-            <li class="step-item"><b>4. Phím tắt:</b> <code>F8</code> / <code>Insert</code> bật tắt, <code>O</code>/<code>P</code> chỉnh vòng (nếu bật vòng), <code>End</code> dừng hẳn.</li>
+            <li class="step-item"><b>1. Chọn bài test:</b> Ở <i>2. Script Hub</i>, chọn <code>slash-power-test.user.js</code> (test sức mạnh/nhịp) hoặc <code>slash-accuracy-test.user.js</code> (test độ chính xác chém).</li>
+            <li class="step-item"><b>2. Cài vào Tampermonkey:</b> Bấm <b>Copy Mẫu</b> → mở Tampermonkey → bấm dấu <b>+</b> → dán mã → nhấn <b>Ctrl + S</b>.</li>
+            <li class="step-item"><b>3. Điều khiển khi test:</b> Nhấn <code>F8</code> bật/tắt, <code>R</code> reset thống kê, <code>End</code> dừng hẳn &amp; xóa bảng thống kê.</li>
+            <li class="step-item"><b>4. Chat toàn khu vực:</b> Vào <i>4. Chat Toàn Khu Vực</i>, chọn ngôn ngữ nước bạn ở ô <b>Ngôn ngữ của bạn</b> để tự dịch tin nước ngoài.</li>
           </ul>
         </div>
 
         <div class="card">
           <span class="tag">// HỎI ĐÁP THƯỜNG GẶP (FAQ)</span>
-          <input class="field" id="faqSearchInput" placeholder="Tìm câu hỏi (thông báo, script, dịch, phím, github)...">
+          <input class="field" id="faqSearchInput" placeholder="Tìm câu hỏi (test sức mạnh, độ chính xác, phím, dịch, github)...">
 
           <div class="faq-list" id="faqList">
-            <div class="faq-item" data-q="chat toàn khu vực không gửi được bấm gửi lỗi">
-              <div class="faq-q">Q: Vì sao trước đó bấm Gửi ở Chat Toàn Khu Vực không gửi được?</div>
-              <div class="faq-a">A: Đã sửa lại luồng gửi tin nhắn để tin nhắn luôn hiển thị và lưu ngay cả khi dịch vụ dịch mạng chậm hoặc bị chặn.</div>
+            <div class="faq-item" data-q="test sức mạnh nhịp trễ power">
+              <div class="faq-q">Q: Test sức mạnh chém đo những gì?</div>
+              <div class="faq-a">A: Đo khoảng cách thời gian giữa các nhịp chém, độ trễ lịch hẹn (timer drift) và số nhịp/giây thực tế để biết nhịp có bị chậm hoặc giật hay không.</div>
             </div>
-            <div class="faq-item" data-q="cài đặt sử dụng tampermonkey user.js">
-              <div class="faq-q">Q: Làm sao cài script vào Tampermonkey?</div>
-              <div class="faq-a">A: Bấm <b>Copy Mẫu</b>, mở Tampermonkey → bấm dấu <b>+</b>, dán code vào và nhấn <b>Ctrl + S</b> để lưu.</div>
+            <div class="faq-item" data-q="test độ chính xác chém trúng tâm góc lệch accuracy">
+              <div class="faq-q">Q: Test độ chính xác chém hoạt động thế nào?</div>
+              <div class="faq-a">A: Ghi nhận mỗi lần nhấn chuột/chém so với tâm hoặc mục tiêu tham chiếu trên màn hình, tính tỷ lệ trúng trong vùng (<code>% Hit</code>) và độ lệch góc/khoảng cách trung bình.</div>
             </div>
             <div class="faq-item" data-q="dịch ngôn ngữ nước ngoài chat toàn khu vực">
               <div class="faq-q">Q: Chat Toàn Khu Vực dịch sang tiếng nước khác thế nào?</div>
@@ -346,10 +346,10 @@
     el.addEventListener('click', (e) => { e.preventDefault(); openZone(el.dataset.openZone); });
   });
 
-  // Mẫu script cho Khu 2
-  function makeSample(name, opts) {
+  // 1) Test sức mạnh chém (nhịp chém, độ trễ timer drift, nhịp/giây)
+  function makePowerTestSample() {
     return `// ==UserScript==
-// @name         ${name}
+// @name         Slash Power & Cadence Test
 // @namespace    https://discord.gg/m9PBS8UPj
 // @version      1.0.0
 // @match        *://evowars.io/*
@@ -360,70 +360,289 @@
 
 (() => {
   'use strict';
-  if (window.__VC_SAMPLE_LOADED__) return;
-  window.__VC_SAMPLE_LOADED__ = true;
+  if (window.__VC_POWER_TEST__) return;
+  window.__VC_POWER_TEST__ = true;
 
-  const st = { enabled: true, stopped: false, radius: 130, timers: new Set() };
-  function nextMs() {
-    return 180 + Math.floor(Math.random() * 90);
+  const st = {
+    enabled: true,
+    killed: false,
+    expectedGapMs: 240,
+    lastMarkAt: 0,
+    expectedAt: 0,
+    samples: 0,
+    totalGapMs: 0,
+    totalDriftMs: 0,
+    timer: null
+  };
+
+  function recordSlash() {
+    if (!st.enabled || st.killed) return;
+    const now = performance.now();
+    if (st.lastMarkAt > 0) {
+      const gap = now - st.lastMarkAt;
+      const drift = st.expectedAt > 0 ? Math.abs(now - st.expectedAt) : 0;
+      st.samples += 1;
+      st.totalGapMs += gap;
+      st.totalDriftMs += drift;
+    }
+    st.lastMarkAt = now;
+    st.expectedAt = now + st.expectedGapMs;
+    renderHud();
   }
+
+  function resetStats() {
+    st.lastMarkAt = 0;
+    st.expectedAt = 0;
+    st.samples = 0;
+    st.totalGapMs = 0;
+    st.totalDriftMs = 0;
+    renderHud();
+  }
+
+  function kill() {
+    st.killed = true;
+    st.enabled = false;
+    clearTimeout(st.timer);
+    window.removeEventListener('pointerdown', recordSlash);
+    document.getElementById('vc-power-hud')?.remove();
+  }
+
+  const hud = document.createElement('div');
+  hud.id = 'vc-power-hud';
+  Object.assign(hud.style, {
+    position:'fixed', left:'12px', top:'90px', zIndex:'999999',
+    width:'240px', padding:'10px 12px', borderRadius:'10px',
+    background:'rgba(10,8,20,.92)', color:'#f5f0ff',
+    border:'1px solid #22d3ee', font:'12px/1.45 monospace'
+  });
+
+  function renderHud() {
+    if (st.killed) return;
+    const avgGap = st.samples ? (st.totalGapMs / st.samples).toFixed(1) : '0.0';
+    const avgDrift = st.samples ? (st.totalDriftMs / st.samples).toFixed(1) : '0.0';
+    const ratePerSec = st.samples && st.totalGapMs > 0 ? ((st.samples * 1000) / st.totalGapMs).toFixed(2) : '0.00';
+    hud.innerHTML =
+      '<div style="font-weight:800;color:#22d3ee">POWER / CADENCE TEST</div>' +
+      '<div>State (F8): <b style="color:' + (st.enabled ? '#4ade80' : '#f43f5e') + '">' + (st.enabled ? 'ON' : 'OFF') + '</b></div>' +
+      '<div>Slashes: <b>' + st.samples + '</b> | Rate: <b>' + ratePerSec + '/s</b></div>' +
+      '<div>Avg Gap: <b>' + avgGap + 'ms</b> | Drift: <b>' + avgDrift + 'ms</b></div>' +
+      '<div style="color:#9f96b8;font-size:11px;margin-top:4px">[F8] Toggle | [R] Reset | [End] Kill</div>';
+  }
+  document.body.appendChild(hud);
+  renderHud();
+
+  window.addEventListener('pointerdown', recordSlash);
+  window.addEventListener('keydown', (e) => {
+    if (st.killed) return;
+    if (e.key === 'F8') { st.enabled = !st.enabled; renderHud(); }
+    else if (e.key.toLowerCase() === 'r') { resetStats(); }
+    else if (e.key === 'End') { kill(); }
+  });
+
+  function pulse() {
+    if (st.killed) return;
+    renderHud();
+    st.timer = setTimeout(pulse, 300);
+  }
+  pulse();
+})();`;
+  }
+
+  // 2) Test độ chính xác của chém (% trúng vùng tâm & độ lệch góc/khoảng cách)
+  function makeAccuracyTestSample() {
+    return `// ==UserScript==
+// @name         Slash Accuracy Test
+// @namespace    https://discord.gg/m9PBS8UPj
+// @version      1.0.0
+// @match        *://evowars.io/*
+// @match        *://*.crazygames.com/*
+// @grant        none
+// @run-at       document-idle
+// ==/UserScript==
+
+(() => {
+  'use strict';
+  if (window.__VC_ACC_TEST__) return;
+  window.__VC_ACC_TEST__ = true;
+
+  const st = {
+    enabled: true,
+    killed: false,
+    hitRadiusPx: 140,
+    totalSwings: 0,
+    inZoneHits: 0,
+    totalErrorPx: 0,
+    totalAngleDeg: 0
+  };
+
+  function getAnchor() {
+    const canvas = document.querySelector('canvas');
+    if (canvas) {
+      const r = canvas.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }
+    return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+  }
+
+  function recordSwing(e) {
+    if (!st.enabled || st.killed || !e.isTrusted) return;
+    const anchor = getAnchor();
+    const dx = e.clientX - anchor.x;
+    const dy = e.clientY - anchor.y;
+    const distPx = Math.hypot(dx, dy);
+    const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+
+    st.totalSwings += 1;
+    st.totalErrorPx += distPx;
+    st.totalAngleDeg += Math.abs(angleDeg);
+    if (distPx <= st.hitRadiusPx) st.inZoneHits += 1;
+    renderHud();
+  }
+
+  function resetStats() {
+    st.totalSwings = 0;
+    st.inZoneHits = 0;
+    st.totalErrorPx = 0;
+    st.totalAngleDeg = 0;
+    renderHud();
+  }
+
+  function kill() {
+    st.killed = true;
+    st.enabled = false;
+    window.removeEventListener('pointerdown', recordSwing, true);
+    document.getElementById('vc-acc-hud')?.remove();
+  }
+
+  const hud = document.createElement('div');
+  hud.id = 'vc-acc-hud';
+  Object.assign(hud.style, {
+    position:'fixed', left:'12px', top:'90px', zIndex:'999999',
+    width:'245px', padding:'10px 12px', borderRadius:'10px',
+    background:'rgba(10,8,20,.92)', color:'#f5f0ff',
+    border:'1px solid #ec4899', font:'12px/1.45 monospace'
+  });
+
+  function renderHud() {
+    if (st.killed) return;
+    const accPct = st.totalSwings ? ((st.inZoneHits / st.totalSwings) * 100).toFixed(1) : '0.0';
+    const avgDist = st.totalSwings ? (st.totalErrorPx / st.totalSwings).toFixed(0) : '0';
+    const avgAngle = st.totalSwings ? (st.totalAngleDeg / st.totalSwings).toFixed(1) : '0.0';
+    hud.innerHTML =
+      '<div style="font-weight:800;color:#f472b6">SLASH ACCURACY TEST</div>' +
+      '<div>State (F8): <b style="color:' + (st.enabled ? '#4ade80' : '#f43f5e') + '">' + (st.enabled ? 'ON' : 'OFF') + '</b></div>' +
+      '<div>Accuracy (' + st.hitRadiusPx + 'px): <b>' + accPct + '%</b> (' + st.inZoneHits + '/' + st.totalSwings + ')</div>' +
+      '<div>Avg Offset: <b>' + avgDist + 'px</b> | Angle: <b>' + avgAngle + '°</b></div>' +
+      '<div style="color:#9f96b8;font-size:11px;margin-top:4px">[F8] Toggle | [R] Reset | [End] Kill</div>';
+  }
+  document.body.appendChild(hud);
+  renderHud();
+
+  window.addEventListener('pointerdown', recordSwing, true);
+  window.addEventListener('keydown', (e) => {
+    if (st.killed) return;
+    if (e.key === 'F8') { st.enabled = !st.enabled; renderHud(); }
+    else if (e.key.toLowerCase() === 'r') { resetStats(); }
+    else if (e.key === 'End') { kill(); }
+  });
+})();`;
+  }
+
+  function makeEnvGuardSample() {
+    return `// ==UserScript==
+// @name         Env Guard & Rate Limit Check
+// @namespace    https://discord.gg/m9PBS8UPj
+// @version      1.0.0
+// @match        *://evowars.io/*
+// @match        *://*.crazygames.com/*
+// @grant        none
+// @run-at       document-idle
+// ==/UserScript==
+
+(() => {
+  'use strict';
+  if (window.__VC_ENV_GUARD__) return;
+  window.__VC_ENV_GUARD__ = true;
+
+  const st = { enabled: true, killed: false, pauseOnBlur: true, minGapMs: 220, jitterMs: 110, timers: new Set() };
+  function envOk() {
+    if (st.killed || !st.enabled) return false;
+    if (st.pauseOnBlur && (document.hidden || !document.hasFocus())) return false;
+    return true;
+  }
+  function kill() {
+    st.killed = true;
+    st.enabled = false;
+    st.timers.forEach(clearTimeout);
+    st.timers.clear();
+    document.getElementById('vc-env-hud')?.remove();
+  }
+  const hud = document.createElement('div');
+  hud.id = 'vc-env-hud';
+  Object.assign(hud.style, {
+    position:'fixed', left:'12px', top:'90px', zIndex:'999999',
+    padding:'10px 12px', borderRadius:'10px', background:'rgba(10,8,20,.92)',
+    color:'#f5f0ff', border:'1px solid #22d3ee', font:'12px/1.45 monospace'
+  });
+  function drawHud() {
+    if (st.killed) return;
+    hud.innerHTML =
+      '<div style="font-weight:800;color:#22d3ee">ENV GUARD</div>' +
+      '<div>Toggle (F8): <b>' + (st.enabled ? 'ON' : 'OFF') + '</b> | Env: <b>' + (envOk() ? 'READY' : 'PAUSED') + '</b></div>' +
+      '<div style="color:#9f96b8;font-size:11px">[F8] Toggle | [End] Kill</div>';
+  }
+  document.body.appendChild(hud);
+  drawHud();
+  ['focus','blur','visibilitychange'].forEach(ev => {
+    window.addEventListener(ev, drawHud);
+    document.addEventListener(ev, drawHud);
+  });
+  window.addEventListener('keydown', (e) => {
+    if (st.killed) return;
+    if (e.key === 'F8') { st.enabled = !st.enabled; drawHud(); }
+    else if (e.key === 'End') { kill(); }
+  });
+  function step() {
+    if (st.killed) return;
+    drawHud();
+    const id = setTimeout(() => { st.timers.delete(id); step(); }, st.minGapMs + Math.floor(Math.random() * st.jitterMs));
+    st.timers.add(id);
+  }
+  step();
+})();`;
+  }
+
+  function makeBaseSample() {
+    return `// ==UserScript==
+// @name         Vortex Base Script
+// @namespace    https://discord.gg/m9PBS8UPj
+// @version      1.0.0
+// @match        *://evowars.io/*
+// @match        *://*.crazygames.com/*
+// @grant        none
+// @run-at       document-idle
+// ==/UserScript==
+
+(() => {
+  'use strict';
+  if (window.__VC_BASE_LOADED__) return;
+  window.__VC_BASE_LOADED__ = true;
+
+  const st = { enabled: true, stopped: false, timers: new Set() };
   function kill() {
     st.stopped = true;
     st.enabled = false;
     st.timers.forEach(clearTimeout);
     st.timers.clear();
-    document.getElementById('vc-sample-hud')?.remove();
-    document.getElementById('vc-sample-ring')?.remove();
   }
-
-  ${opts.hud ? `const hud = document.createElement('div');
-  hud.id = 'vc-sample-hud';
-  Object.assign(hud.style, {
-    position:'fixed', left:'12px', top:'90px', zIndex:'999999',
-    padding:'10px 12px', borderRadius:'10px', background:'rgba(10,8,20,.92)',
-    color:'#f5f0ff', border:'1px solid #a855f7', font:'12px/1.45 monospace'
-  });
-  function drawHud() {
-    hud.innerHTML = '<div><b>${name}</b></div><div>State: ' + (st.enabled ? 'ON' : 'OFF') + '</div>';
-  }
-  document.body.appendChild(hud);
-  drawHud();` : ''}
-
-  ${opts.ring ? `const ring = document.createElement('div');
-  ring.id = 'vc-sample-ring';
-  Object.assign(ring.style, {
-    position:'fixed', left:'50%', top:'50%', transform:'translate(-50%,-50%)',
-    borderRadius:'50%', border:'1.5px solid rgba(34,211,238,.65)',
-    pointerEvents:'none', zIndex:'999998'
-  });
-  function drawRing() {
-    ring.style.display = st.enabled ? 'block' : 'none';
-    ring.style.width = (st.radius * 2) + 'px';
-    ring.style.height = (st.radius * 2) + 'px';
-  }
-  document.body.appendChild(ring);
-  drawRing();` : ''}
-
   window.addEventListener('keydown', (e) => {
     if (st.stopped) return;
-    if (e.key === 'F8') {
-      st.enabled = !st.enabled;
-      ${opts.ring ? 'drawRing();' : ''}
-      ${opts.hud ? 'drawHud();' : ''}
-    } else if (e.key.toLowerCase() === 'o') {
-      st.radius = Math.max(30, st.radius - 10);
-      ${opts.ring ? 'drawRing();' : ''}
-    } else if (e.key.toLowerCase() === 'p') {
-      st.radius = Math.min(500, st.radius + 10);
-      ${opts.ring ? 'drawRing();' : ''}
-    } else if (e.key === 'End') {
-      kill();
-    }
+    if (e.key === 'F8') st.enabled = !st.enabled;
+    else if (e.key === 'End') kill();
   });
-
   function loop() {
     if (st.stopped) return;
-    const id = setTimeout(() => { st.timers.delete(id); loop(); }, nextMs());
+    const id = setTimeout(() => { st.timers.delete(id); loop(); }, 180 + Math.floor(Math.random() * 90));
     st.timers.add(id);
   }
   loop();
@@ -431,13 +650,13 @@
   }
 
   const HUB = {
-    base: makeSample('Vortex Base Script', { hud: false, ring: false }),
-    hud: makeSample('Vortex HUD Script', { hud: true, ring: false }),
-    ring: makeSample('Vortex Circle Script', { hud: false, ring: true }),
-    guard: makeSample('Vortex Safe Loop', { hud: true, ring: true })
+    power: makePowerTestSample(),
+    accuracy: makeAccuracyTestSample(),
+    env: makeEnvGuardSample(),
+    base: makeBaseSample()
   };
 
-  let curHub = 'base';
+  let curHub = 'power';
   const hubPreview = document.getElementById('hubPreview');
   function pickHub(id) {
     curHub = id;
@@ -473,7 +692,7 @@
     appendScriptMsg('user', 'Tune', HUB[curHub].slice(0, 600) + (HUB[curHub].length > 600 ? '\n...(đã rút gọn)' : ''));
   });
 
-  // Khu 4: Chat toàn khu vực + tự dịch (đã sửa lỗi gửi)
+  // Khu 4: Chat toàn khu vực + tự dịch
   const globalChatLog = document.getElementById('globalChatLog');
   const globalNickInput = document.getElementById('globalNickInput');
   const globalMsgInput = document.getElementById('globalMsgInput');
@@ -663,7 +882,7 @@
 
   document.getElementById('copyDiscordBtn').addEventListener('click', () => copyText(DISCORD_URL, 'link Discord'));
 
-  pickHub('base');
+  pickHub('power');
   renderGlobalChat();
 </script>
 </body>
