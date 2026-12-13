@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07050e">
-  <title>VORTEX CORE // Thông Báo, Script Hub, Trao Đổi &amp; Global Chat</title>
+  <title>VORTEX CORE // Thông Báo, Script Hub, Trao Đổi, Global Chat &amp; Trade</title>
   <style>
     :root{
       --bg:#07050e;--panel:#0e0b18;--panel2:#151024;--purple:#a855f7;--pink:#ec4899;
@@ -72,6 +72,7 @@
     .field{flex:1;min-width:170px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#080610;color:#fff;font:12.5px inherit;outline:none}
     .field:focus{border-color:var(--cyan)}
     select.field{flex:0 0 auto;min-width:155px;cursor:pointer}
+    textarea.field{min-height:135px;resize:vertical;width:100%}
 
     .box{background:#080610;border:1px solid var(--line);border-radius:11px;padding:12px;font-size:12px;color:#dfd7f5;max-height:280px;overflow:auto;white-space:pre}
     .picker{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -94,6 +95,18 @@
 
     .global-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:#0b0816;border:1px solid var(--line)}
 
+    .secret-box{
+      margin-top:10px;padding:12px;border-radius:12px;
+      background:#090712;border:1px dashed rgba(168,85,247,.55);
+      display:flex;flex-direction:column;gap:8px;
+    }
+    .secret-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
+    .verdict-pill{padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800}
+    .v-good{background:rgba(74,222,128,.14);color:#4ade80;border:1px solid rgba(74,222,128,.4)}
+    .v-mid{background:rgba(251,191,36,.14);color:#fde68a;border:1px solid rgba(251,191,36,.4)}
+    .v-bad{background:rgba(244,63,94,.14);color:#fda4af;border:1px solid rgba(244,63,94,.4)}
+    .secret-body{font-size:12px;color:#e9d5ff;white-space:pre-wrap;background:#07050e;padding:10px;border-radius:9px;border:1px solid var(--line)}
+
     .guide-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:13px}
     .step-item{padding:11px 13px;border-radius:11px;background:#0b0815;border:1px solid var(--line)}
     .step-item b{color:#22d3ee}
@@ -114,7 +127,7 @@
 <header>
   <div class="wrap">
     <nav>
-      <a class="brand" href="#" data-open-zone="notices"><span class="mark">VC</span><span>VORTEX // CORE</span><span class="pill">POWER &amp; AIM LAB</span></a>
+      <a class="brand" href="#" data-open-zone="notices"><span class="mark">VC</span><span>VORTEX // CORE</span><span class="pill">SECRET TRADE</span></a>
       <a class="btn sm primary" href="https://discord.gg/m9PBS8UPj" target="_blank" rel="noopener noreferrer">Join Discord</a>
     </nav>
   </div>
@@ -122,9 +135,9 @@
 
 <main>
   <div class="wrap hero">
-    <span class="eyebrow">EvoWars • Notices • Power &amp; Accuracy Tests • Global Chat</span>
+    <span class="eyebrow">EvoWars • Notices • Power &amp; Accuracy Tests • Global Chat • Trade</span>
     <h1>VORTEX CORE</h1>
-    <p>Thông báo cập nhật, mẫu script test sức mạnh chém &amp; độ chính xác chém, trao đổi script, chat toàn khu vực tự dịch và hỏi đáp.</p>
+    <p>Thông báo cập nhật, mẫu script test sức mạnh &amp; độ chính xác chém, trao đổi script, chat toàn khu vực tự dịch và khu trade script chấm điểm bí mật.</p>
 
     <div class="zone-tabs" role="tablist">
       <button type="button" class="zone-btn active" data-zone="notices">1. Thông Báo</button>
@@ -133,6 +146,7 @@
       <button type="button" class="zone-btn" data-zone="global-chat">4. Chat Toàn Khu Vực</button>
       <button type="button" class="zone-btn" data-zone="guide-faq">5. Hướng Dẫn &amp; Hỏi Đáp</button>
       <button type="button" class="zone-btn" data-zone="discord-zone">6. Discord</button>
+      <button type="button" class="zone-btn" data-zone="trade-zone">7. Trade Script</button>
     </div>
   </div>
 
@@ -144,13 +158,13 @@
         <div class="notice-list">
           <div class="notice-item">
             <div class="notice-head"><span class="badge pin">GHIM</span><span style="color:var(--muted)">13/12/2026</span></div>
-            <div class="notice-title">Thêm Test Sức Mạnh &amp; Test Độ Chính Xác Chém trong Script Hub</div>
-            <div class="notice-body">Đã thêm <code>slash-power-test.user.js</code> (đo nhịp chém / độ trễ thực / ước lượng sát thương nhịp) và <code>slash-accuracy-test.user.js</code> (đo tỷ lệ trúng tâm / độ lệch góc chém).</div>
+            <div class="notice-title">Thêm Khu 7: Trade Script có chấm điểm &amp; gửi báo cáo bí mật 2 bên</div>
+            <div class="notice-body">Chọn người để share, dán script, chấm điểm tự động trên trình duyệt và gửi phiếu đánh giá bí mật riêng cho cả 2 bên.</div>
           </div>
           <div class="notice-item">
             <div class="notice-head"><span class="badge">SCRIPT</span><span style="color:var(--muted)">CLIENT BENCHMARK</span></div>
-            <div class="notice-title">Phạm vi đo trên trình duyệt</div>
-            <div class="notice-body">Hai script test đo nhịp thời gian, độ trễ khung hình và độ lệch tọa độ/góc chém trên trình duyệt; không can thiệp vào tính toán sát thương của server game.</div>
+            <div class="notice-title">Test Sức Mạnh &amp; Test Độ Chính Xác Chém trong Script Hub</div>
+            <div class="notice-body">Đã có <code>slash-power-test.user.js</code> và <code>slash-accuracy-test.user.js</code> để đo nhịp chém, độ trễ và độ lệch góc/tâm trên trình duyệt.</div>
           </div>
           <div class="notice-item">
             <div class="notice-head"><span class="badge">COMMUNITY</span><span style="color:var(--muted)">DISCORD</span></div>
@@ -193,7 +207,7 @@
           <div class="box" id="hubPreview"></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
             <button type="button" class="btn sm cyan" id="copyHubBtn">Copy Mẫu</button>
-            <button type="button" class="btn sm primary" id="moveToChatBtn">Đưa Sang Trao Đổi Script</button>
+            <button type="button" class="btn sm primary" id="moveToTradeBtn">Đưa Sang Trade Script</button>
           </div>
         </div>
       </div>
@@ -266,25 +280,25 @@
         <div class="card">
           <span class="tag">// HƯỚNG DẪN SỬ DỤNG NHANH</span>
           <ul class="guide-steps">
-            <li class="step-item"><b>1. Chọn bài test:</b> Ở <i>2. Script Hub</i>, chọn <code>slash-power-test.user.js</code> (test sức mạnh/nhịp) hoặc <code>slash-accuracy-test.user.js</code> (test độ chính xác chém).</li>
-            <li class="step-item"><b>2. Cài vào Tampermonkey:</b> Bấm <b>Copy Mẫu</b> → mở Tampermonkey → bấm dấu <b>+</b> → dán mã → nhấn <b>Ctrl + S</b>.</li>
-            <li class="step-item"><b>3. Điều khiển khi test:</b> Nhấn <code>F8</code> bật/tắt, <code>R</code> reset thống kê, <code>End</code> dừng hẳn &amp; xóa bảng thống kê.</li>
-            <li class="step-item"><b>4. Chat toàn khu vực:</b> Vào <i>4. Chat Toàn Khu Vực</i>, chọn ngôn ngữ nước bạn ở ô <b>Ngôn ngữ của bạn</b> để tự dịch tin nước ngoài.</li>
+            <li class="step-item"><b>1. Chọn bài test:</b> Ở <i>2. Script Hub</i>, chọn <code>slash-power-test.user.js</code> hoặc <code>slash-accuracy-test.user.js</code> rồi bấm <b>Copy Mẫu</b>.</li>
+            <li class="step-item"><b>2. Cài vào Tampermonkey:</b> Mở Tampermonkey → bấm dấu <b>+</b> → dán mã → nhấn <b>Ctrl + S</b>.</li>
+            <li class="step-item"><b>3. Trade Script bí mật:</b> Ở <i>7. Trade Script</i>, chọn người nhận, dán script và bấm <b>Đánh Giá &amp; Gửi Bí Mật</b> để chấm điểm &amp; gửi báo cáo riêng về 2 bên.</li>
+            <li class="step-item"><b>4. Chat toàn khu vực:</b> Ở <i>4. Chat Toàn Khu Vực</i>, chọn ngôn ngữ của bạn để tự dịch tin nhắn nước ngoài.</li>
           </ul>
         </div>
 
         <div class="card">
           <span class="tag">// HỎI ĐÁP THƯỜNG GẶP (FAQ)</span>
-          <input class="field" id="faqSearchInput" placeholder="Tìm câu hỏi (test sức mạnh, độ chính xác, phím, dịch, github)...">
+          <input class="field" id="faqSearchInput" placeholder="Tìm câu hỏi (trade script, bí mật, chấm điểm, dịch, github)...">
 
           <div class="faq-list" id="faqList">
-            <div class="faq-item" data-q="test sức mạnh nhịp trễ power">
-              <div class="faq-q">Q: Test sức mạnh chém đo những gì?</div>
-              <div class="faq-a">A: Đo khoảng cách thời gian giữa các nhịp chém, độ trễ lịch hẹn (timer drift) và số nhịp/giây thực tế để biết nhịp có bị chậm hoặc giật hay không.</div>
+            <div class="faq-item" data-q="trade script chấm điểm bí mật ngon lỏm">
+              <div class="faq-q">Q: Khu Trade Script chấm điểm và gửi bí mật hoạt động thế nào?</div>
+              <div class="faq-a">A: Khi bấm <b>Đánh Giá &amp; Gửi Bí Mật</b>, bộ chấm cục bộ soi cấu trúc/nhịp code để xếp loại <b>Ngon / Khá / Lỏm</b> kèm điểm <code>/100</code>, rồi đẩy báo cáo vào hộp thư bí mật riêng của bạn và người nhận (mặc định che/ẩn nội dung tới khi bấm mở xem từng bên).</div>
             </div>
-            <div class="faq-item" data-q="test độ chính xác chém trúng tâm góc lệch accuracy">
-              <div class="faq-q">Q: Test độ chính xác chém hoạt động thế nào?</div>
-              <div class="faq-a">A: Ghi nhận mỗi lần nhấn chuột/chém so với tâm hoặc mục tiêu tham chiếu trên màn hình, tính tỷ lệ trúng trong vùng (<code>% Hit</code>) và độ lệch góc/khoảng cách trung bình.</div>
+            <div class="faq-item" data-q="test sức mạnh độ chính xác chém">
+              <div class="faq-q">Q: Test Sức Mạnh và Test Độ Chính Xác Chém đo gì?</div>
+              <div class="faq-a">A: Đo nhịp/độ trễ chém và độ lệch góc/tâm so với vùng tham chiếu trên trình duyệt.</div>
             </div>
             <div class="faq-item" data-q="dịch ngôn ngữ nước ngoài chat toàn khu vực">
               <div class="faq-q">Q: Chat Toàn Khu Vực dịch sang tiếng nước khác thế nào?</div>
@@ -312,6 +326,43 @@
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <a class="btn primary" href="https://discord.gg/m9PBS8UPj" target="_blank" rel="noopener noreferrer">Join Discord</a>
           <button class="btn cyan" type="button" id="copyDiscordBtn">Copy Link</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KHU 7: TRADE SCRIPT (CHỌN NGƯỜI SHARE + CHẤM ĐIỂM NGON/LỎM + GỬI BÍ MẬT 2 BÊN) -->
+  <section class="zone-panel" id="zone-trade-zone">
+    <div class="wrap">
+      <div class="grid2">
+        <div class="card">
+          <span class="tag">// CHỌN NGƯỜI ĐỂ TRADE / SHARE</span>
+          <div class="send-row" style="margin-bottom:10px">
+            <select class="field" id="tradeTargetSelect">
+              <option value="Kenji_JP">Kenji_JP</option>
+              <option value="MinJun_KR">MinJun_KR</option>
+              <option value="Alex_EN">Alex_EN</option>
+              <option value="Sora_JP">Sora_JP</option>
+              <option value="custom">Nhập tên khác...</option>
+            </select>
+            <input class="field" id="tradeCustomName" placeholder="Tên người nhận (nếu chọn Nhập tên khác...)" style="display:none">
+          </div>
+
+          <span class="tag">// DÁN SCRIPT CẦN TRADE</span>
+          <textarea class="field" id="tradeScriptInput" placeholder="Dán đoạn script cần trade vào đây..."></textarea>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+            <button type="button" class="btn primary" id="sendSecretTradeBtn">Đánh Giá &amp; Gửi Bí Mật</button>
+            <button type="button" class="btn sm" id="clearTradeLogBtn">Xóa Lịch Sử Trade</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag">// HỘP THƯ ĐÁNH GIÁ BÍ MẬT VỀ 2 BÊN</span>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px">
+            Phiếu đánh giá được gửi riêng vào hộp thư bí mật của <b>bạn</b> và <b>người được chọn</b> — bấm <b>Mở Bí Mật</b> ở từng bên để xem.
+          </div>
+          <div id="secretTradeFeed" style="display:flex;flex-direction:column;gap:10px;max-height:420px;overflow:auto"></div>
         </div>
       </div>
     </div>
@@ -346,7 +397,7 @@
     el.addEventListener('click', (e) => { e.preventDefault(); openZone(el.dataset.openZone); });
   });
 
-  // 1) Test sức mạnh chém (nhịp chém, độ trễ timer drift, nhịp/giây)
+  // Mẫu script Khu 2
   function makePowerTestSample() {
     return `// ==UserScript==
 // @name         Slash Power & Cadence Test
@@ -363,74 +414,34 @@
   if (window.__VC_POWER_TEST__) return;
   window.__VC_POWER_TEST__ = true;
 
-  const st = {
-    enabled: true,
-    killed: false,
-    expectedGapMs: 240,
-    lastMarkAt: 0,
-    expectedAt: 0,
-    samples: 0,
-    totalGapMs: 0,
-    totalDriftMs: 0,
-    timer: null
-  };
-
+  const st = { enabled: true, killed: false, expectedGapMs: 240, lastMarkAt: 0, expectedAt: 0, samples: 0, totalGapMs: 0, totalDriftMs: 0, timer: null };
   function recordSlash() {
     if (!st.enabled || st.killed) return;
     const now = performance.now();
     if (st.lastMarkAt > 0) {
-      const gap = now - st.lastMarkAt;
-      const drift = st.expectedAt > 0 ? Math.abs(now - st.expectedAt) : 0;
       st.samples += 1;
-      st.totalGapMs += gap;
-      st.totalDriftMs += drift;
+      st.totalGapMs += (now - st.lastMarkAt);
+      if (st.expectedAt > 0) st.totalDriftMs += Math.abs(now - st.expectedAt);
     }
     st.lastMarkAt = now;
     st.expectedAt = now + st.expectedGapMs;
     renderHud();
   }
-
-  function resetStats() {
-    st.lastMarkAt = 0;
-    st.expectedAt = 0;
-    st.samples = 0;
-    st.totalGapMs = 0;
-    st.totalDriftMs = 0;
-    renderHud();
-  }
-
-  function kill() {
-    st.killed = true;
-    st.enabled = false;
-    clearTimeout(st.timer);
-    window.removeEventListener('pointerdown', recordSlash);
-    document.getElementById('vc-power-hud')?.remove();
-  }
+  function resetStats() { st.lastMarkAt = 0; st.expectedAt = 0; st.samples = 0; st.totalGapMs = 0; st.totalDriftMs = 0; renderHud(); }
+  function kill() { st.killed = true; st.enabled = false; clearTimeout(st.timer); window.removeEventListener('pointerdown', recordSlash); document.getElementById('vc-power-hud')?.remove(); }
 
   const hud = document.createElement('div');
   hud.id = 'vc-power-hud';
-  Object.assign(hud.style, {
-    position:'fixed', left:'12px', top:'90px', zIndex:'999999',
-    width:'240px', padding:'10px 12px', borderRadius:'10px',
-    background:'rgba(10,8,20,.92)', color:'#f5f0ff',
-    border:'1px solid #22d3ee', font:'12px/1.45 monospace'
-  });
-
+  Object.assign(hud.style, { position:'fixed', left:'12px', top:'90px', zIndex:'999999', width:'240px', padding:'10px 12px', borderRadius:'10px', background:'rgba(10,8,20,.92)', color:'#f5f0ff', border:'1px solid #22d3ee', font:'12px/1.45 monospace' });
   function renderHud() {
     if (st.killed) return;
     const avgGap = st.samples ? (st.totalGapMs / st.samples).toFixed(1) : '0.0';
     const avgDrift = st.samples ? (st.totalDriftMs / st.samples).toFixed(1) : '0.0';
     const ratePerSec = st.samples && st.totalGapMs > 0 ? ((st.samples * 1000) / st.totalGapMs).toFixed(2) : '0.00';
-    hud.innerHTML =
-      '<div style="font-weight:800;color:#22d3ee">POWER / CADENCE TEST</div>' +
-      '<div>State (F8): <b style="color:' + (st.enabled ? '#4ade80' : '#f43f5e') + '">' + (st.enabled ? 'ON' : 'OFF') + '</b></div>' +
-      '<div>Slashes: <b>' + st.samples + '</b> | Rate: <b>' + ratePerSec + '/s</b></div>' +
-      '<div>Avg Gap: <b>' + avgGap + 'ms</b> | Drift: <b>' + avgDrift + 'ms</b></div>' +
-      '<div style="color:#9f96b8;font-size:11px;margin-top:4px">[F8] Toggle | [R] Reset | [End] Kill</div>';
+    hud.innerHTML = '<div style="font-weight:800;color:#22d3ee">POWER / CADENCE TEST</div><div>State (F8): <b>' + (st.enabled ? 'ON' : 'OFF') + '</b></div><div>Slashes: <b>' + st.samples + '</b> | Rate: <b>' + ratePerSec + '/s</b></div><div>Avg Gap: <b>' + avgGap + 'ms</b> | Drift: <b>' + avgDrift + 'ms</b></div><div style="color:#9f96b8;font-size:11px;margin-top:4px">[F8] Toggle | [R] Reset | [End] Kill</div>';
   }
   document.body.appendChild(hud);
   renderHud();
-
   window.addEventListener('pointerdown', recordSlash);
   window.addEventListener('keydown', (e) => {
     if (st.killed) return;
@@ -438,17 +449,11 @@
     else if (e.key.toLowerCase() === 'r') { resetStats(); }
     else if (e.key === 'End') { kill(); }
   });
-
-  function pulse() {
-    if (st.killed) return;
-    renderHud();
-    st.timer = setTimeout(pulse, 300);
-  }
+  function pulse() { if (st.killed) return; renderHud(); st.timer = setTimeout(pulse, 300); }
   pulse();
 })();`;
   }
 
-  // 2) Test độ chính xác của chém (% trúng vùng tâm & độ lệch góc/khoảng cách)
   function makeAccuracyTestSample() {
     return `// ==UserScript==
 // @name         Slash Accuracy Test
@@ -465,79 +470,39 @@
   if (window.__VC_ACC_TEST__) return;
   window.__VC_ACC_TEST__ = true;
 
-  const st = {
-    enabled: true,
-    killed: false,
-    hitRadiusPx: 140,
-    totalSwings: 0,
-    inZoneHits: 0,
-    totalErrorPx: 0,
-    totalAngleDeg: 0
-  };
-
+  const st = { enabled: true, killed: false, hitRadiusPx: 140, totalSwings: 0, inZoneHits: 0, totalErrorPx: 0, totalAngleDeg: 0 };
   function getAnchor() {
-    const canvas = document.querySelector('canvas');
-    if (canvas) {
-      const r = canvas.getBoundingClientRect();
-      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-    }
+    const c = document.querySelector('canvas');
+    if (c) { const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
     return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
   }
-
   function recordSwing(e) {
     if (!st.enabled || st.killed || !e.isTrusted) return;
-    const anchor = getAnchor();
-    const dx = e.clientX - anchor.x;
-    const dy = e.clientY - anchor.y;
-    const distPx = Math.hypot(dx, dy);
-    const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
-
+    const a = getAnchor();
+    const dx = e.clientX - a.x, dy = e.clientY - a.y;
+    const dist = Math.hypot(dx, dy);
+    const deg = Math.abs((Math.atan2(dy, dx) * 180) / Math.PI);
     st.totalSwings += 1;
-    st.totalErrorPx += distPx;
-    st.totalAngleDeg += Math.abs(angleDeg);
-    if (distPx <= st.hitRadiusPx) st.inZoneHits += 1;
+    st.totalErrorPx += dist;
+    st.totalAngleDeg += deg;
+    if (dist <= st.hitRadiusPx) st.inZoneHits += 1;
     renderHud();
   }
-
-  function resetStats() {
-    st.totalSwings = 0;
-    st.inZoneHits = 0;
-    st.totalErrorPx = 0;
-    st.totalAngleDeg = 0;
-    renderHud();
-  }
-
-  function kill() {
-    st.killed = true;
-    st.enabled = false;
-    window.removeEventListener('pointerdown', recordSwing, true);
-    document.getElementById('vc-acc-hud')?.remove();
-  }
+  function resetStats() { st.totalSwings = 0; st.inZoneHits = 0; st.totalErrorPx = 0; st.totalAngleDeg = 0; renderHud(); }
+  function kill() { st.killed = true; st.enabled = false; window.removeEventListener('pointerdown', recordSwing, true); document.getElementById('vc-acc-hud')?.remove(); }
 
   const hud = document.createElement('div');
   hud.id = 'vc-acc-hud';
-  Object.assign(hud.style, {
-    position:'fixed', left:'12px', top:'90px', zIndex:'999999',
-    width:'245px', padding:'10px 12px', borderRadius:'10px',
-    background:'rgba(10,8,20,.92)', color:'#f5f0ff',
-    border:'1px solid #ec4899', font:'12px/1.45 monospace'
-  });
-
+  Object.assign(hud.style, { position:'fixed', left:'12px', top:'90px', zIndex:'999999', width:'245px', padding:'10px 12px', borderRadius:'10px', background:'rgba(10,8,20,.92)', color:'#f5f0ff', border:'1px solid #ec4899', font:'12px/1.45 monospace' });
   function renderHud() {
     if (st.killed) return;
     const accPct = st.totalSwings ? ((st.inZoneHits / st.totalSwings) * 100).toFixed(1) : '0.0';
     const avgDist = st.totalSwings ? (st.totalErrorPx / st.totalSwings).toFixed(0) : '0';
     const avgAngle = st.totalSwings ? (st.totalAngleDeg / st.totalSwings).toFixed(1) : '0.0';
-    hud.innerHTML =
-      '<div style="font-weight:800;color:#f472b6">SLASH ACCURACY TEST</div>' +
-      '<div>State (F8): <b style="color:' + (st.enabled ? '#4ade80' : '#f43f5e') + '">' + (st.enabled ? 'ON' : 'OFF') + '</b></div>' +
-      '<div>Accuracy (' + st.hitRadiusPx + 'px): <b>' + accPct + '%</b> (' + st.inZoneHits + '/' + st.totalSwings + ')</div>' +
-      '<div>Avg Offset: <b>' + avgDist + 'px</b> | Angle: <b>' + avgAngle + '°</b></div>' +
-      '<div style="color:#9f96b8;font-size:11px;margin-top:4px">[F8] Toggle | [R] Reset | [End] Kill</div>';
+    hud.innerHTML = '<div style="font-weight:800;color:#f472b6">SLASH ACCURACY TEST</div><div>State (F8): <b>' + (st.enabled ? 'ON' : 'OFF') + '</b></div><div>Accuracy (' + st.hitRadiusPx + 'px): <b>' + accPct + '%</b> (' + st.inZoneHits + '/' + st.totalSwings + ')</div><div>Avg Offset: <b>' + avgDist + 'px</b> | Angle: <b>' + avgAngle + '°</b></div><div style="color:#9f96b8;font-size:11px;margin-top:4px">[F8] Toggle | [R] Reset | [End] Kill</div>';
   }
   document.body.appendChild(hud);
   renderHud();
-
   window.addEventListener('pointerdown', recordSwing, true);
   window.addEventListener('keydown', (e) => {
     if (st.killed) return;
@@ -563,51 +528,21 @@
   'use strict';
   if (window.__VC_ENV_GUARD__) return;
   window.__VC_ENV_GUARD__ = true;
-
   const st = { enabled: true, killed: false, pauseOnBlur: true, minGapMs: 220, jitterMs: 110, timers: new Set() };
-  function envOk() {
-    if (st.killed || !st.enabled) return false;
-    if (st.pauseOnBlur && (document.hidden || !document.hasFocus())) return false;
-    return true;
-  }
-  function kill() {
-    st.killed = true;
-    st.enabled = false;
-    st.timers.forEach(clearTimeout);
-    st.timers.clear();
-    document.getElementById('vc-env-hud')?.remove();
-  }
+  function envOk() { return !st.killed && st.enabled && !(st.pauseOnBlur && (document.hidden || !document.hasFocus())); }
+  function kill() { st.killed = true; st.enabled = false; st.timers.forEach(clearTimeout); st.timers.clear(); document.getElementById('vc-env-hud')?.remove(); }
   const hud = document.createElement('div');
   hud.id = 'vc-env-hud';
-  Object.assign(hud.style, {
-    position:'fixed', left:'12px', top:'90px', zIndex:'999999',
-    padding:'10px 12px', borderRadius:'10px', background:'rgba(10,8,20,.92)',
-    color:'#f5f0ff', border:'1px solid #22d3ee', font:'12px/1.45 monospace'
-  });
+  Object.assign(hud.style, { position:'fixed', left:'12px', top:'90px', zIndex:'999999', padding:'10px 12px', borderRadius:'10px', background:'rgba(10,8,20,.92)', color:'#f5f0ff', border:'1px solid #22d3ee', font:'12px/1.45 monospace' });
   function drawHud() {
     if (st.killed) return;
-    hud.innerHTML =
-      '<div style="font-weight:800;color:#22d3ee">ENV GUARD</div>' +
-      '<div>Toggle (F8): <b>' + (st.enabled ? 'ON' : 'OFF') + '</b> | Env: <b>' + (envOk() ? 'READY' : 'PAUSED') + '</b></div>' +
-      '<div style="color:#9f96b8;font-size:11px">[F8] Toggle | [End] Kill</div>';
+    hud.innerHTML = '<div style="font-weight:800;color:#22d3ee">ENV GUARD</div><div>Toggle (F8): <b>' + (st.enabled ? 'ON' : 'OFF') + '</b> | Env: <b>' + (envOk() ? 'READY' : 'PAUSED') + '</b></div><div style="color:#9f96b8;font-size:11px">[F8] Toggle | [End] Kill</div>';
   }
   document.body.appendChild(hud);
   drawHud();
-  ['focus','blur','visibilitychange'].forEach(ev => {
-    window.addEventListener(ev, drawHud);
-    document.addEventListener(ev, drawHud);
-  });
-  window.addEventListener('keydown', (e) => {
-    if (st.killed) return;
-    if (e.key === 'F8') { st.enabled = !st.enabled; drawHud(); }
-    else if (e.key === 'End') { kill(); }
-  });
-  function step() {
-    if (st.killed) return;
-    drawHud();
-    const id = setTimeout(() => { st.timers.delete(id); step(); }, st.minGapMs + Math.floor(Math.random() * st.jitterMs));
-    st.timers.add(id);
-  }
+  ['focus','blur','visibilitychange'].forEach(ev => { window.addEventListener(ev, drawHud); document.addEventListener(ev, drawHud); });
+  window.addEventListener('keydown', (e) => { if (st.killed) return; if (e.key === 'F8') { st.enabled = !st.enabled; drawHud(); } else if (e.key === 'End') kill(); });
+  function step() { if (st.killed) return; drawHud(); const id = setTimeout(() => { st.timers.delete(id); step(); }, st.minGapMs + Math.floor(Math.random() * st.jitterMs)); st.timers.add(id); }
   step();
 })();`;
   }
@@ -627,24 +562,10 @@
   'use strict';
   if (window.__VC_BASE_LOADED__) return;
   window.__VC_BASE_LOADED__ = true;
-
   const st = { enabled: true, stopped: false, timers: new Set() };
-  function kill() {
-    st.stopped = true;
-    st.enabled = false;
-    st.timers.forEach(clearTimeout);
-    st.timers.clear();
-  }
-  window.addEventListener('keydown', (e) => {
-    if (st.stopped) return;
-    if (e.key === 'F8') st.enabled = !st.enabled;
-    else if (e.key === 'End') kill();
-  });
-  function loop() {
-    if (st.stopped) return;
-    const id = setTimeout(() => { st.timers.delete(id); loop(); }, 180 + Math.floor(Math.random() * 90));
-    st.timers.add(id);
-  }
+  function kill() { st.stopped = true; st.enabled = false; st.timers.forEach(clearTimeout); st.timers.clear(); }
+  window.addEventListener('keydown', (e) => { if (st.stopped) return; if (e.key === 'F8') st.enabled = !st.enabled; else if (e.key === 'End') kill(); });
+  function loop() { if (st.stopped) return; const id = setTimeout(() => { st.timers.delete(id); loop(); }, 180 + Math.floor(Math.random() * 90)); st.timers.add(id); }
   loop();
 })();`;
   }
@@ -666,9 +587,23 @@
   document.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => pickHub(b.dataset.id)));
   document.getElementById('copyHubBtn').addEventListener('click', () => copyText(HUB[curHub], 'mẫu script'));
 
+  const tradeScriptInput = document.getElementById('tradeScriptInput');
+  document.getElementById('moveToTradeBtn').addEventListener('click', () => {
+    tradeScriptInput.value = HUB[curHub];
+    openZone('trade-zone');
+    showToast('Đã đưa mẫu sang Trade Script');
+  });
+
   // Khu 3: Trao đổi script
   const scriptChatLog = document.getElementById('scriptChatLog');
   const scriptChatInput = document.getElementById('scriptChatInput');
+
+  function escapeHtml(s) {
+    return String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
 
   function appendScriptMsg(role, who, text) {
     const d = document.createElement('div');
@@ -687,10 +622,6 @@
   }
   document.getElementById('sendScriptChatBtn').addEventListener('click', sendScriptChat);
   scriptChatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendScriptChat(); } });
-  document.getElementById('moveToChatBtn').addEventListener('click', () => {
-    openZone('script-chat');
-    appendScriptMsg('user', 'Tune', HUB[curHub].slice(0, 600) + (HUB[curHub].length > 600 ? '\n...(đã rút gọn)' : ''));
-  });
 
   // Khu 4: Chat toàn khu vực + tự dịch
   const globalChatLog = document.getElementById('globalChatLog');
@@ -771,13 +702,6 @@
 
   function saveMessages() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(globalMessages.slice(-80))); } catch {}
-  }
-
-  function escapeHtml(s) {
-    return String(s ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
   }
 
   async function renderGlobalChat() {
@@ -882,8 +806,175 @@
 
   document.getElementById('copyDiscordBtn').addEventListener('click', () => copyText(DISCORD_URL, 'link Discord'));
 
+  // Khu 7: Trade Script (chọn người share + chấm điểm ngon/lỏm + gửi bí mật về 2 bên)
+  const tradeTargetSelect = document.getElementById('tradeTargetSelect');
+  const tradeCustomName = document.getElementById('tradeCustomName');
+  const secretTradeFeed = document.getElementById('secretTradeFeed');
+  const TRADE_STORAGE_KEY = 'vortex_secret_trades_v1';
+
+  tradeTargetSelect.addEventListener('change', () => {
+    tradeCustomName.style.display = tradeTargetSelect.value === 'custom' ? '' : 'none';
+  });
+
+  function getSelectedPartner() {
+    if (tradeTargetSelect.value === 'custom') {
+      return (tradeCustomName.value || '').trim() || 'Partner';
+    }
+    return tradeTargetSelect.value;
+  }
+
+  function scoreScript(code) {
+    const src = String(code || '');
+    const lines = src.split('\n').length;
+    let score = 45;
+    const notes = [];
+
+    if (/setTimeout/.test(src)) { score += 12; notes.push('+ dùng nhịp setTimeout'); }
+    if (/random|jitter/i.test(src)) { score += 12; notes.push('+ có jitter/ngẫu nhiên nhịp'); }
+    if (/keydown|F8|Insert|End/i.test(src)) { score += 12; notes.push('+ có phím bật/tắt hoặc dừng'); }
+    if (/clearTimeout|remove\(\)|stop|kill/i.test(src)) { score += 10; notes.push('+ có dọn timer/UI'); }
+
+    if (/setInterval\s*\([^,]+,\s*(?:[0-4]?\d|50)\s*\)/.test(src)) {
+      score -= 22;
+      notes.push('- setInterval tần suất quá dày dễ lag/rớt');
+    }
+    if (lines < 12) {
+      score -= 18;
+      notes.push('- script quá ngắn/thiếu khung bảo vệ');
+    }
+
+    score = Math.max(5, Math.min(100, score));
+    let verdict = 'LỎM';
+    let cls = 'v-bad';
+    if (score >= 75) { verdict = 'NGON'; cls = 'v-good'; }
+    else if (score >= 50) { verdict = 'KHÁ'; cls = 'v-mid'; }
+
+    return {
+      score,
+      verdict,
+      cls,
+      summary: `Chấm điểm: ${score}/100 (${verdict}) • ${lines} dòng\nChi tiết: ${notes.join(' | ') || 'mức cơ bản'}`
+    };
+  }
+
+  let tradeRecords = [];
+  try {
+    const savedT = JSON.parse(localStorage.getItem(TRADE_STORAGE_KEY) || 'null');
+    if (Array.isArray(savedT)) tradeRecords = savedT;
+  } catch {}
+
+  function saveTrades() {
+    try { localStorage.setItem(TRADE_STORAGE_KEY, JSON.stringify(tradeRecords.slice(-30))); } catch {}
+  }
+
+  function renderTrades() {
+    secretTradeFeed.innerHTML = '';
+    if (!tradeRecords.length) {
+      secretTradeFeed.innerHTML = '<div style="font-size:12px;color:var(--muted)">Chưa có phiên trade bí mật nào.</div>';
+      return;
+    }
+
+    for (const r of [...tradeRecords].reverse()) {
+      const box = document.createElement('div');
+      box.className = 'secret-box';
+
+      const head = document.createElement('div');
+      head.className = 'secret-head';
+      head.innerHTML =
+        `<span><b>Bạn ↔ ${escapeHtml(r.partner)}</b> • <span style="color:var(--muted)">${escapeHtml(r.time)}</span></span>` +
+        `<span class="verdict-pill ${r.cls}">${escapeHtml(r.verdict)} (${r.score}/100)</span>`;
+
+      const btnRow = document.createElement('div');
+      btnRow.style.display = 'flex';
+      btnRow.style.gap = '8px';
+      btnRow.style.flexWrap = 'wrap';
+
+      const myBtn = document.createElement('button');
+      myBtn.type = 'button';
+      myBtn.className = 'btn sm cyan';
+      myBtn.textContent = r.revealSelf ? 'Ẩn Bí Mật Của Bạn' : 'Mở Bí Mật Của Bạn';
+
+      const peerBtn = document.createElement('button');
+      peerBtn.type = 'button';
+      peerBtn.className = 'btn sm';
+      peerBtn.textContent = r.revealPeer ? `Ẩn Bí Mật Của ${r.partner}` : `Mở Bí Mật Của ${r.partner}`;
+
+      const detail = document.createElement('div');
+      detail.className = 'secret-body';
+
+      function refreshDetail() {
+        const parts = [];
+        if (r.revealSelf) {
+          parts.push(`[Bí mật gửi về bạn]:\n${r.report}`);
+        }
+        if (r.revealPeer) {
+          parts.push(`[Bí mật gửi về ${r.partner}]:\n${r.report}\nScript đã share:\n${r.scriptPreview}`);
+        }
+        if (!parts.length) {
+          detail.textContent = '🔒 Đã gửi báo cáo bí mật về 2 bên (đang khóa hiển thị). Bấm nút mở bên trên để xem.';
+        } else {
+          detail.textContent = parts.join('\n-----------------------------\n');
+        }
+      }
+
+      myBtn.addEventListener('click', () => {
+        r.revealSelf = !r.revealSelf;
+        saveTrades();
+        renderTrades();
+      });
+      peerBtn.addEventListener('click', () => {
+        r.revealPeer = !r.revealPeer;
+        saveTrades();
+        renderTrades();
+      });
+
+      refreshDetail();
+      btnRow.appendChild(myBtn);
+      btnRow.appendChild(peerBtn);
+      box.appendChild(head);
+      box.appendChild(btnRow);
+      box.appendChild(detail);
+      secretTradeFeed.appendChild(box);
+    }
+  }
+
+  document.getElementById('sendSecretTradeBtn').addEventListener('click', () => {
+    const code = (tradeScriptInput.value || '').trim();
+    if (!code) {
+      showToast('Dán script cần trade trước đã');
+      return;
+    }
+    const partner = getSelectedPartner();
+    const evalRes = scoreScript(code);
+    const nowTime = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+
+    tradeRecords.push({
+      id: Date.now(),
+      partner,
+      time: nowTime,
+      score: evalRes.score,
+      verdict: evalRes.verdict,
+      cls: evalRes.cls,
+      report: evalRes.summary,
+      scriptPreview: code.slice(0, 280) + (code.length > 280 ? '\n...(rút gọn)' : ''),
+      revealSelf: false,
+      revealPeer: false
+    });
+    saveTrades();
+    renderTrades();
+    showToast(`Đã chấm ${evalRes.verdict} (${evalRes.score}/100) & gửi bí mật về bạn và ${partner}`);
+  });
+
+  document.getElementById('clearTradeLogBtn').addEventListener('click', () => {
+    tradeRecords = [];
+    saveTrades();
+    renderTrades();
+    showToast('Đã xóa lịch sử trade');
+  });
+
   pickHub('power');
   renderGlobalChat();
+  renderTrades();
 </script>
 </body>
 </html>
